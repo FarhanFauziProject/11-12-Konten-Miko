@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f0c860"><canvas id="c" width="2400" height="1300"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message)});</script>
+<script type="module">
+import { rick, CAST } from './castbundle.js';
+const c=document.getElementById('c'), g=c.getContext('2d'); g.fillStyle='#f0c860'; g.fillRect(0,0,c.width,c.height);
+const keys=Object.keys(CAST); keys.forEach((k,i)=>{ const x=150+i*262, y=1020; g.save(); g.translate(x,y); g.scale(0.82,0.82); rick(g,CAST[k].o,CAST[k].opts); g.restore();
+ g.fillStyle='#2e211d'; g.font='bold 30px sans-serif'; g.textAlign='center'; g.fillText(k,x,1100); g.font='22px sans-serif'; g.fillText(CAST[k].label,x,1135); });
+g.font='bold 44px sans-serif'; g.textAlign='left'; g.fillText('jagger-scratch — cast baru (rick.js locked style)',40,70);
+window.ready=1;
+</script></body></html>

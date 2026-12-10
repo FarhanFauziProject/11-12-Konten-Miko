@@ -1,7 +1,7 @@
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, BEAT, TABLES, WHEEL } from './story.js';
+import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, WHIPS, BEAT, TABLES, WHEEL } from './story.js';
 import { M as MO, clamp, lerp, ramp } from './motion.js';
 
 const W = 1080, H = 1920;
@@ -563,8 +563,13 @@ const swapForNd = (on) => {
   });
 };
 
-window.renderFrame = (f) => {
+const drawFrame = (f, wx = 0) => {
   const S = shotAt(f), L = lightFor(S, f), C = camAt(f);
+  if (wx) { // whip-pan: swing the view sideways, roll and widen
+    const a = wx * 0.9, dx = C.look[0] - C.pos[0], dz = C.look[2] - C.pos[2];
+    C.look = [C.pos[0] + dx * Math.cos(a) - dz * Math.sin(a), C.look[1], C.pos[2] + dx * Math.sin(a) + dz * Math.cos(a)];
+    C.roll = (C.roll || 0) + wx * 16; C.fov += Math.abs(wx) * 12;
+  }
   applyLight(L, f);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
@@ -588,6 +593,22 @@ window.renderFrame = (f) => {
   // lens
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
+  return true;
+};
+const whipTex = new THREE.FramebufferTexture(renderer.domElement.width, renderer.domElement.height);
+const whipMat = new THREE.ShaderMaterial({ uniforms: { t: { value: whipTex }, a: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: 'uniform sampler2D t; uniform float a; varying vec2 v; void main(){ gl_FragColor = vec4(texture2D(t, v).rgb, a); }' });
+const whipScene = fs(whipMat);
+window.renderFrame = (f) => {
+  const F = WHIPS.find((x) => f >= x - 4 && f < x + 4);
+  if (F === undefined) return drawFrame(f);
+  const k = f - (F - 4), w = MO.smooth ? MO.smooth((k + 0.5) / 8) : (k + 0.5) / 8;
+  drawFrame(Math.min(f, F - 1), (k + 1) / 8);            // old set, whipping out
+  renderer.setRenderTarget(null); renderer.copyFramebufferToTexture(new THREE.Vector2(0, 0), whipTex);
+  drawFrame(Math.max(f, F), -(1 - w));                    // new set, whipping in
+  const ac = renderer.autoClear; renderer.autoClear = false; whipMat.uniforms.a.value = 1 - w;
+  renderer.setRenderTarget(null); renderer.render(whipScene, fsCam); renderer.autoClear = ac;
   return true;
 };
 window.TOTAL = TOTAL;

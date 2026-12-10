@@ -135,6 +135,8 @@ const COMPS = [
 ];
 // cuts: comps that start on a new set get a hard cut on the word onset only where the set changes and no move can bridge it (≤ 2)
 const CUT = new Set([306, 1965]);
+// set changes that are not hard cuts: main.js renders these as a whip-pan with an 8-frame smear
+export const WHIPS = COMPS.filter((c, k) => k > 0 && !CUT.has(c.f) && Math.abs(COMPS[k - 1].pos[0] - c.pos[0]) >= 40).map((c) => c.f);
 const noise = (f, s) => Math.sin(f * 0.21 + s) * 0.6 + Math.sin(f * 0.077 + s * 2.3) * 0.4;
 export const camAt = (f) => {
   let i = COMPS.length - 1; for (let k = 0; k < COMPS.length; k++) if (COMPS[k].f > f) { i = k - 1; break; }

@@ -53,7 +53,7 @@ def norm(name):
 
 def build():
     ins, filt, labels = ["-i", os.path.join(RAW, "voice_tight.wav")], [], []
-    filt.append("[0:a]aresample=48000,aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=3:attack=8:release=120:makeup=4,loudnorm=I=-16:TP=-3:LRA=6[v]")
+    filt.append("[0:a]aresample=48000,aformat=channel_layouts=stereo,acompressor=threshold=-22dB:ratio=3:attack=8:release=120:makeup=4,loudnorm=I=-16:TP=-3:LRA=6,apad=whole_dur="+str(END)+"[v]")
     k = 1
     def cue(t, name, gain, dur=None, bed=False):
         nonlocal k
@@ -63,10 +63,10 @@ def build():
         filt.append(chain); labels.append(f"[c{k}]"); k += 1
     for a, b, n, g in BEDS: cue(a, n, g, b - a, bed=True)
     for h in HITS: cue(h[0], h[1], h[2], h[3] if len(h) > 3 else None)
-    filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:dropout_transition=0[fx]")
+    filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:dropout_transition=0,apad=whole_dur=" + str(END) + "[fx]")
     # duck the effects under the voice a little (sidechain) so every word stays on top
     filt.append("[v]asplit[v1][vk];[fx][vk]sidechaincompress=threshold=0.05:ratio=4:attack=10:release=250[fxd]")
-    filt.append(f"[v1][fxd]amix=inputs=2:normalize=0,atrim=0:{END},loudnorm=I=-14:TP=-2:LRA=9,aresample=48000[out]")
+    filt.append(f"[v1][fxd]amix=inputs=2:normalize=0:duration=first,atrim=0:{END},loudnorm=I=-14:TP=-2:LRA=9,aresample=48000[out]")
     out = os.path.join(RAW, "mix.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", out], check=True)
     print("wrote", out, len(HITS), "hits", f"({len(HITS) / END * 10:.1f} per 10 s)")

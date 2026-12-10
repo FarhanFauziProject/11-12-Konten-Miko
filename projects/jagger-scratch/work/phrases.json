@@ -1,0 +1,460 @@
+{
+ "duration": 96.275708,
+ "frames30": 2888,
+ "source": "whisper",
+ "segments": [
+  [
+   0.0,
+   4.01658
+  ],
+  [
+   4.37477,
+   6.35258
+  ],
+  [
+   6.75031,
+   9.8466
+  ],
+  [
+   10.2492,
+   10.6955
+  ],
+  [
+   10.9443,
+   12.5892
+  ],
+  [
+   13.047,
+   15.8334
+  ],
+  [
+   16.2536,
+   17.5676
+  ],
+  [
+   17.9926,
+   19.6395
+  ],
+  [
+   20.1232,
+   22.577
+  ],
+  [
+   22.9845,
+   25.5938
+  ],
+  [
+   25.971,
+   26.8438
+  ],
+  [
+   27.2862,
+   28.1013
+  ],
+  [
+   28.5527,
+   29.2538
+  ],
+  [
+   29.7537,
+   31.0499
+  ],
+  [
+   31.4225,
+   31.8408
+  ],
+  [
+   32.1614,
+   33.8537
+  ],
+  [
+   34.3353,
+   35.1211
+  ],
+  [
+   35.4337,
+   36.6938
+  ],
+  [
+   36.8201,
+   37.0095
+  ],
+  [
+   37.481,
+   39.2345
+  ],
+  [
+   39.6873,
+   42.1342
+  ],
+  [
+   42.5923,
+   43.4459
+  ],
+  [
+   43.9085,
+   44.2782
+  ],
+  [
+   44.4186,
+   44.6257
+  ],
+  [
+   45.0861,
+   45.8636
+  ],
+  [
+   46.3348,
+   47.0266
+  ],
+  [
+   47.5155,
+   48.2103
+  ],
+  [
+   48.7,
+   51.8872
+  ],
+  [
+   52.0258,
+   52.2027
+  ],
+  [
+   52.6717,
+   55.9216
+  ],
+  [
+   56.3555,
+   58.1917
+  ],
+  [
+   58.6219,
+   59.5401
+  ],
+  [
+   60.0226,
+   60.2495
+  ],
+  [
+   60.6502,
+   61.5304
+  ],
+  [
+   62.1797,
+   62.4632
+  ],
+  [
+   62.9689,
+   65.0882
+  ],
+  [
+   65.5186,
+   65.9423
+  ],
+  [
+   66.3202,
+   67.896
+  ],
+  [
+   68.4093,
+   69.3025
+  ],
+  [
+   69.6261,
+   70.4309
+  ],
+  [
+   70.5646,
+   71.1983
+  ],
+  [
+   71.6749,
+   73.0089
+  ],
+  [
+   73.3856,
+   76.0059
+  ],
+  [
+   76.4897,
+   77.1196
+  ],
+  [
+   77.6467,
+   78.6743
+  ],
+  [
+   79.0704,
+   81.3326
+  ],
+  [
+   81.7157,
+   83.0901
+  ],
+  [
+   83.3667,
+   84.7821
+  ],
+  [
+   85.2705,
+   87.8174
+  ],
+  [
+   88.2271,
+   88.7907
+  ],
+  [
+   89.2502,
+   93.1229
+  ],
+  [
+   93.6049,
+   94.3834
+  ],
+  [
+   94.702,
+   95.2076
+  ],
+  [
+   95.3544,
+   96.275708
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "A cotton mill engineer pays six clerks to sit in a casino and never bet a single coin.",
+   "s": 0.0,
+   "e": 6.04
+  },
+  {
+   "text": "Then he takes Monte Carlo for two million francs.",
+   "s": 6.74,
+   "e": 9.84
+  },
+  {
+   "text": "You see,",
+   "s": 10.22,
+   "e": 10.46
+  },
+  {
+   "text": "it's 1873.",
+   "s": 10.96,
+   "e": 12.08
+  },
+  {
+   "text": "Joseph Jagger fixes spinning machines all day,",
+   "s": 13.0,
+   "e": 15.62
+  },
+  {
+   "text": "and he knows one thing.",
+   "s": 16.2,
+   "e": 17.32
+  },
+  {
+   "text": "Nothing spins perfectly.",
+   "s": 17.94,
+   "e": 19.3
+  },
+  {
+   "text": "So he sends six clerks to Monte Carlo.",
+   "s": 20.08,
+   "e": 22.32
+  },
+  {
+   "text": "Each one sits at a roulette wheel with a pencil.",
+   "s": 23.0,
+   "e": 25.2
+  },
+  {
+   "text": "Every spin,",
+   "s": 25.82,
+   "e": 26.54
+  },
+  {
+   "text": "every number,",
+   "s": 27.14,
+   "e": 27.94
+  },
+  {
+   "text": "all day.",
+   "s": 28.4,
+   "e": 29.08
+  },
+  {
+   "text": "The gamblers laugh.",
+   "s": 29.72,
+   "e": 30.64
+  },
+  {
+   "text": "Mate,",
+   "s": 31.46,
+   "e": 31.64
+  },
+  {
+   "text": "the wheel doesn't read your own work.",
+   "s": 32.08,
+   "e": 33.68
+  },
+  {
+   "text": "Weeks later,",
+   "s": 34.22,
+   "e": 34.92
+  },
+  {
+   "text": "Jagger reads the notebooks.",
+   "s": 35.34,
+   "e": 36.44
+  },
+  {
+   "text": "One wheel is lopsided.",
+   "s": 37.46,
+   "e": 38.88
+  },
+  {
+   "text": "Nine numbers keep landing more than they should.",
+   "s": 39.58,
+   "e": 41.96
+  },
+  {
+   "text": "He sits down.",
+   "s": 42.56,
+   "e": 43.22
+  },
+  {
+   "text": "He bets.",
+   "s": 43.92,
+   "e": 44.18
+  },
+  {
+   "text": "He wins.",
+   "s": 45.06,
+   "e": 45.32
+  },
+  {
+   "text": "Then again.",
+   "s": 46.36,
+   "e": 46.68
+  },
+  {
+   "text": "Then again.",
+   "s": 47.42,
+   "e": 48.48
+  },
+  {
+   "text": "By the first night,",
+   "s": 48.48,
+   "e": 49.44
+  },
+  {
+   "text": "350 ,000 francs,",
+   "s": 49.7,
+   "e": 52.16
+  },
+  {
+   "text": "and the croopiers are sweating more than the champagne glasses.",
+   "s": 52.54,
+   "e": 55.42
+  },
+  {
+   "text": "Then one morning,",
+   "s": 56.38,
+   "e": 57.02
+  },
+  {
+   "text": "he loses.",
+   "s": 57.3,
+   "e": 57.72
+  },
+  {
+   "text": "And loses.",
+   "s": 58.68,
+   "e": 58.96
+  },
+  {
+   "text": "Wait,",
+   "s": 59.96,
+   "e": 60.08
+  },
+  {
+   "text": "did the math break?",
+   "s": 60.52,
+   "e": 61.36
+  },
+  {
+   "text": "No.",
+   "s": 62.02,
+   "e": 62.34
+  },
+  {
+   "text": "The casino swap the wheels overnight.",
+   "s": 63.02,
+   "e": 64.72
+  },
+  {
+   "text": "You see,",
+   "s": 65.52,
+   "e": 65.7
+  },
+  {
+   "text": "it's like your favorite chair.",
+   "s": 66.18,
+   "e": 67.56
+  },
+  {
+   "text": "Someone moves it.",
+   "s": 68.28,
+   "e": 69.26
+  },
+  {
+   "text": "He still know it by the wobble.",
+   "s": 69.58,
+   "e": 71.18
+  },
+  {
+   "text": "Jagger walks the room and spots a tiny scratch on one wheel.",
+   "s": 71.74,
+   "e": 75.8
+  },
+  {
+   "text": "His wheel.",
+   "s": 76.28,
+   "e": 76.92
+  },
+  {
+   "text": "He wins again.",
+   "s": 77.52,
+   "e": 78.36
+  },
+  {
+   "text": "Until the casino rebuilds every wheel and moves the dividers every single day.",
+   "s": 79.14,
+   "e": 84.62
+  },
+  {
+   "text": "Jagger walks out with two million francs.",
+   "s": 85.18,
+   "e": 87.84
+  },
+  {
+   "text": "And today,",
+   "s": 88.26,
+   "e": 88.6
+  },
+  {
+   "text": "every casino still pays people to sit and watch the wheels.",
+   "s": 89.14,
+   "e": 92.66
+  },
+  {
+   "text": "Only now,",
+   "s": 93.6,
+   "e": 94.2
+  },
+  {
+   "text": "they work for the casino.",
+   "s": 94.64,
+   "e": 95.86
+  }
+ ]
+}

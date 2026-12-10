@@ -1,5 +1,5 @@
 // ---------- jagger-scratch cast: NEW outfits/hats/props, same locked Ricks look (thick FC ink, soft shade) ----------
-// Bundled into web/toon.js after rick.js + rick_ext.js by tools/build_toon.py (everything above `export const CAST`).
+// Bundled into web/toon.js after rick.js + rick_ext.js by tools/build_toon.py (everything above the CAST table).
 
 // Victorian waistcoat in shirt sleeves + watch chain (Jagger)
 OUTFIT.waistcoat = (g, b, o) => {

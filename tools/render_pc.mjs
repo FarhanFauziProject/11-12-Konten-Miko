@@ -6,7 +6,8 @@ const [a, b] = spec.split('-').map(Number); const frames = []; for (let f = a; f
 const root = path.resolve('web');
 const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : 'text/html' }); fs.createReadStream(p).pipe(s); }).listen(0);
 await new Promise(r => srv.on('listening', r));
-const ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'];
+// --force_high_performance_gpu: on laptops with two GPUs, ask Windows for the dedicated one (e.g. RTX) instead of the integrated one
+const ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--force_high_performance_gpu'];
 const BRAVE = [process.env['ProgramFiles'] + '\\BraveSoftware\\Brave-Browser\\Application\\brave.exe', process.env['LOCALAPPDATA'] + '\\BraveSoftware\\Brave-Browser\\Application\\brave.exe'];
 let br = null;
 try { br = await chromium.launch({ channel: 'msedge', args: ARGS }); console.log('Using Microsoft Edge'); } catch (e) { console.log('Edge not available, trying Brave...'); }
@@ -16,7 +17,9 @@ const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
 pg.on('pageerror', e => console.log('ERR', e.message));
 await pg.goto(`http://localhost:${srv.address().port}/index.html`);
 await pg.waitForFunction(() => window.ready, null, { timeout: 180000 });
-console.log('GPU:', await pg.evaluate(() => { const g = document.createElement('canvas').getContext('webgl'); const d = g && g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'unknown'; }));
+const gpu = await pg.evaluate(() => { const g = document.createElement('canvas').getContext('webgl'); const d = g && g.getExtension('WEBGL_debug_renderer_info'); return d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'unknown'; });
+console.log('GPU:', gpu);
+if (!/NVIDIA|GeForce|RTX/i.test(gpu)) console.log('NOTE: not on the NVIDIA GPU. Windows Settings > System > Display > Graphics > Microsoft Edge > High performance, then run again.');
 const t0 = Date.now(); let n = 0;
 for (const f of frames) {
   const out = path.join(outdir, `f${String(f).padStart(4, '0')}.jpg`);

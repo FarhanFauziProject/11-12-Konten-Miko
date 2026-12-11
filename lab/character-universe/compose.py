@@ -48,7 +48,7 @@ def panel_row(sheet, d, y, items, kind, W, captions):
     return y + h + 24
 
 def concept_sheet(i, c):
-    W = 3300; sheet = Image.new('RGB', (W, 6200), BG); d = ImageDraw.Draw(sheet); cid = c['id']
+    W = 3300; sheet = Image.new('RGB', (W, 7400), BG); d = ImageDraw.Draw(sheet); cid = c['id']
     label(d, (60, 50), f"{i:02d}  {c['name']}", 96, INK, TITLE)
     label(d, (60, 170), c['idn'], 40, MUTE, BODYB)
     for k, ln in enumerate(wrap(d, 'DNA visual: ' + c['dna'], 2200, 32)): label(d, (60, 230 + k * 44), ln, 32, INK, BODY)

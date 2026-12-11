@@ -1,4 +1,4 @@
-"""Face-aware caption placement (G8 PASS 5).
+"""Face- and action-aware caption placement (G8 PASS 5, G9 Action Readability Gate).
 
 Usage: python3 tools/caption_safe.py captions.ass qa.json out.ass report.json [--fps 30] [--words work/words.json] [--audio Raw/mix.wav]
 
@@ -6,7 +6,9 @@ qa.json is the per-frame output of tools/qa_frames.mjs (faces in NDC: x, y, rx, 
 Every caption event is tested against every face of every frame it is on screen. It keeps the
 house position (y=1250) when that is clear, otherwise takes the first clear candidate row, and
 prefers the previous word's row so captions do not jump around. The report lists, per event,
-the chosen row and the remaining caption-face overlap frames (must be 0), and checks caption
+the chosen row and the remaining caption-face overlap frames (must be 0), the caption overlap with
+story-critical objects (the comp's `need` props, from qa.json `props`; must be 0 unless the object
+fills most of the frame, as in a macro), and checks caption
 timing against the word timings and the audio length.
 """
 import json, re, sys, subprocess
@@ -22,6 +24,18 @@ MARGIN = 18
 qa = json.load(open(qa_path))
 frames = qa if isinstance(qa, list) else qa.get('frames', qa)
 faces = {x['f']: x['faces'] for x in frames}
+props = {x['f']: [p for p in (x.get('props') or []) if p.get('need') is not None and p.get('box')] for x in frames}
+
+def prop_boxes(f):
+    out = []
+    for p in props.get(f, []):
+        x0, y0, x1, y1 = p['box']
+        X0, X1 = max(0, (x0 + 1) / 2 * W), min(W, (x1 + 1) / 2 * W)
+        Y0, Y1 = max(0, (1 - y1) / 2 * H), min(H, (1 - y0) / 2 * H)
+        if X1 <= X0 or Y1 <= Y0: continue
+        if (X1 - X0) * (Y1 - Y0) > 0.6 * W * H: continue   # a frame-filling macro object cannot be dodged; its action is the whole frame
+        out.append(('prop:' + p['name'], X0, Y0, X1, Y1))
+    return out
 
 def face_boxes(f):
     out = []
@@ -41,7 +55,7 @@ def hits(text, y, f0, f1):
     bx = cap_box(text, y); n = 0; who = set()
     for f in range(f0, f1):
         hit = False
-        for (i, x0, y0, x1, y1) in face_boxes(f):
+        for (i, x0, y0, x1, y1) in face_boxes(f) + prop_boxes(f):
             if x0 < bx[2] + MARGIN and x1 > bx[0] - MARGIN and y0 < bx[3] + MARGIN and y1 > bx[1] - MARGIN: hit = True; who.add(i)
         n += hit
     return n, sorted(who)
@@ -88,6 +102,7 @@ if opt('--audio'):
         timing['audio_s'] = round(d, 2); timing['last_caption_end_s'] = report[-1]['t1'] if report else None
         timing['captions_inside_audio'] = bool(report) and report[-1]['t1'] <= d + 0.05
     except Exception as ex: timing['audio_error'] = str(ex)
-summary = {'events': len(report), 'moved': sum(r['moved'] for r in report), 'caption_face_overlap_frames': total_hit, 'timing': timing}
+prop_hit = sum(1 for r in report for w in r['faces'] if w.startswith('prop:'))
+summary = {'events': len(report), 'moved': sum(r['moved'] for r in report), 'caption_face_overlap_frames': total_hit, 'events_touching_action_objects': prop_hit, 'timing': timing}
 json.dump({'summary': summary, 'events': report}, open(rep_path, 'w'), indent=1)
 print(json.dumps(summary))

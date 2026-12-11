@@ -65,3 +65,19 @@ Every mistake that has already happened once, so it never happens twice.
   - an FOV narrowing faster than the dolly swells faces mid-move;
   - a croupier standing straight behind the hero reads as a two-headed character;
   - push direction decides whether two walkers' paths cross; flip the blocking rather than nudge the camera.
+
+## G9 review (jagger-scratch, Dec 2026): action readability
+- The G8 frames passed the camera gate, but the actions could not be read:
+  - the scratch macro showed the felt;
+  - the victory shot was led by the Baron;
+  - the pencil, champagne and divider macros missed their props;
+  - the coins were specks;
+  - the watcher wrote on a 2D pad.
+- Root causes:
+  - macro cameras had no object constraint, so the solver trucked them away;
+  - the scratch was modelled inside the rim;
+  - the aim for the swap used the destination slot, not the carried wheel;
+  - an extra stood in the hero's camera corridor;
+  - the watcher's notebook sat under a keyboard.
+- The fix lives in the engine as RULEBOOK 54: `need` objects, `aim` cameras on live world positions, oriented-box and silhouette occlusion, prop_contact, hero_priority, captions that avoid action objects, and an 18-frame readability hold.
+- Keep the locked baseline: re-solve only the compositions you re-authored and restore the stored fixes for the rest. A from-scratch solve drifted shots that had been fine (745).

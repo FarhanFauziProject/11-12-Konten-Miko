@@ -114,6 +114,7 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 - [ ] Ending = spectacle + reaction/sign, cut ~0.3 s after the last word
 - [ ] Output named so nothing old is overwritten
 - [ ] Camera safety gate: `camsolve.mjs` + `qa_frames.mjs` show 0 critical issues in held frames, and `caption_safe.py` shows 0 caption-face overlaps (52–53)
+- [ ] Action Readability Gate: `python3 tools/g9_readability.py qa.json report.json` → **PASS**, and the stills of every action beat show the object doing the action (54)
 
 ## 48. Nothing ships without the full gate
 Before any RENDER.bat goes to the PC:
@@ -180,3 +181,17 @@ Every project now runs the reusable camera-safety system in `engine/web/camsafe.
 - Actor ids persist across shots (no teleporting extras). Carried props hang on the actor's hand (attachProps) and never lerp on their own.
 - Two actors' walk paths must not cross in the same frames; check `actors_intersect` = 0.
 - Every narration verb gets a readable physical action on screen (pays → coins change hands, records → pencil moves on a notebook, swaps → the wheels are carried).
+
+## 54. Action Readability Gate (G9): the action must be seen, not just be in bounds
+- A projected bounding box inside the screen is NOT proof that an object is readable. Every story-critical beat declares its object in the composition: `need: { name: minSize }`. The object must be registered in `KEEP` in main.js, and the beat is checked on every frame:
+  - **visible:** it is in front of the lens, overlaps the frame and is not more than 40 % occluded. Occlusion is tested with rays against the scene and against the drawn head and torso silhouettes, not the cards' empty rectangles.
+  - **big enough:** its projected size is at least `need`;
+  - **held:** it stays readable for ≥ 18 consecutive frames (`tools/g9_readability.py`).
+- Macro and insert cameras aim at the object's LIVE world position: `aim: 'name'` (+ `aimTrack` to follow it while it moves, `aimDolly` 0..1 to let the body of the camera follow too, `lookOff` to frame a part of it). The provider updates the world, actors and hand-carried props, then the world matrix, before sampling. The solver may then change only the distance, height and lens of an aimed comp. It may never truck the look point off the object (the G8 solver had moved the scratch macro 1 m onto the felt).
+- A carried object is aimed through its carrier: the aim provider runs `attachProps`. Aiming at the destination slot pointed the swap camera at an empty table.
+- Hand–prop contact is a machine check (`prop_contact`): the tool's working end touches its target, and its handle ends in the actor's hand zone.
+- Hero priority (`hero_priority`): outside wides and macros, no extra's face may be more than 1.1× the largest principal face.
+- Captions avoid the comp's `need` objects as well as faces (`caption_safe.py`). The exception is a macro whose object fills most of the frame.
+- Small details must sit ON the surface they belong to. The scratch had been modelled inside the wheel's rim torus and could never be seen.
+- An insert whose action is drawn on a 3D prop (writing in a notebook) needs a clear line from the lens. Check that no desk object or chair back sits over the page.
+- An arrival that sweeps a face across the frame edge becomes a whip-pan (with its whoosh in mix.py), not a slow pass-by.

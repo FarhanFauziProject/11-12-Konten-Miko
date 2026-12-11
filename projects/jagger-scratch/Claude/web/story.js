@@ -40,9 +40,10 @@ export const LIGHTS = {
   plaza: { ...base, az: 160, el: 14, sky: '#c9b6f0', ground: '#6a5070', sun: '#ffb47a', sunI: 2.6, fog: '#e8b8b0', skyTop: '#4c5fc0', skyHor: '#ffb98c', sunDisc: '#fff0c8', sunSize: 0.004, win: '#ffd890' },
   modern: { ...base, sky: '#e6f2ff', ground: '#4a5a70', sun: '#f4fbff', fog: '#c8d8ea', skyTop: '#3b6fd0', skyHor: '#b8d4f0', win: '#9fd0ff', sat: 1.1 },
 };
+const mixHex = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, k) => Math.round(v + (B[k] - v) * t).toString(16).padStart(2, '0')).join(''); };
 export const lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
-  if (S.id === 'sits' && f > 845) { const t = M.smooth(ramp(f, 850, 885)); L.win = t > 0.5 ? LIGHTS.night.win : L.win; L.skyTop = t > 0.5 ? LIGHTS.night.skyTop : L.skyTop; }
+  if (S.id === 'sits' && f > 845) { const t = M.smooth(ramp(f, 850, 885)); L.win = mixHex(L.win, LIGHTS.night.win, t); L.skyTop = mixHex(L.skyTop, LIGHTS.night.skyTop, t); } // dusk fades in, never pops
   return L;
 };
 
@@ -151,7 +152,7 @@ export const COMPS = [
   C(1797, [8.8, 1.95, 8.6], [10.1, 1.6, 6.6], 40, { d: [0.2, 0.1, 0.4], roll: -5, subj: ['jagger'], closeup: true }),
   // "No." the casino swapped the wheels overnight (time-lapse carry, camera follows the scratched wheel)
   C(1860, [0, 6.2, 11.2], [0, 0.8, 0.0], 56, { d: [0.6, -0.2, 0], roll: 1, kick: 0.05, wide: true, whip: true }),
-  C(1891, [13.8, 2.5, 7.4], [11.1, 1.2, 4.2], 46, { roll: -2, subj: ['croupier'], track: 'croupier', dolly: 'croupier', tOff: [0, -0.35, 0] }),
+  C(1891, [13.6, 3.0, 8.6], [11.1, 1.2, 4.2], 46, { roll: -2, subj: ['croupier'], track: 'croupier', dolly: 'croupier', dollyK: 0.55, tOff: [0, -0.35, 0] }), // half-speed dolly + pan: a full dolly at 0.5 m/frame strobed the background
   // like your favourite chair; someone moves it; you still know it by the wobble
   C(1965, [-106.4, 1.75, 3.6], [-110.0, 1.0, -1.2], 44, { d: [-0.6, 0, -0.2], roll: 1.5, subj: ['clerk3'] }),
   C(2003, [-106.6, 1.7, 3.9], [-109.0, 1.0, -0.8], 46, { d: [-0.3, 0.1, 0], roll: -2, subj: ['clerk3'], track: 'clerk3', tOff: [-0.6, -0.4, 0] }),
@@ -204,7 +205,7 @@ const basePose = (A, f) => {
   const nxt = COMPS[COMPS.indexOf(A) + 1], end = nxt ? nxt.f : TOTAL, len = Math.max(1, end - A.f), u = (f - A.f) / len, d = A.d || [0, 0, 0];
   const F = fixed(A);
   let pos = F.pos.map((v, k) => v + d[k] * u), look = F.look.map((v, k) => v + d[k] * u * 0.6);
-  if (A.track) { const h = actorHead(f, A.track), h0 = actorHead(A.f, A.track); if (h && h0) { const o = A.tOff || [0, 0, 0]; look = h.map((v, k) => v + o[k] + (F.look[k] - A.look[k])); if (A.dolly) pos = pos.map((v, k) => v + (h[k] - h0[k]) * (k === 1 ? 0 : 1)); } }
+  if (A.track) { const h = actorHead(f, A.track), h0 = actorHead(A.f, A.track); if (h && h0) { const o = A.tOff || [0, 0, 0]; look = h.map((v, k) => v + o[k] + (F.look[k] - A.look[k])); if (A.dolly) pos = pos.map((v, k) => v + (h[k] - h0[k]) * (k === 1 ? 0 : A.dollyK ?? 1)); } }
   return { pos, look, fov: F.fov * (1 - 0.04 * u), roll: (A.roll || 0) * (2 * u - 1) };
 };
 // heads near an arrival path push the path's midpoint away (keeps the lens out of faces during moves)

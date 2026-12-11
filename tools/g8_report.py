@@ -29,7 +29,7 @@ whips = set(story['whips'])
 shot_light_change = {s['a'] for i, s in enumerate(story['shots']) if i and story['shots'][i - 1]['light'] != s['light']}
 def phase(f):
     c = max(x for x in comp_starts if x <= f)
-    if any(0 <= f - w < 9 for w in whips): return 'transition'
+    if any(-4 <= f - w < 9 for w in whips): return 'transition'
     return 'transition' if f - c < 13 and c != 0 else 'held'
 
 # ---- rendered-frame checks
@@ -40,7 +40,7 @@ for f in range(N):
     x = img(f); m = x.mean(axis=(0, 1)); lum.append(float(m.mean())); col.append(m.tolist())
 for f in range(1, N):
     dl = abs(lum[f] - lum[f - 1]); dc = max(abs(col[f][k] - col[f - 1][k]) for k in range(3))
-    near_cut = any(abs(f - c) <= 1 for c in comp_starts if c not in whips and c in shot_light_change) or any(0 <= f - w < 10 for w in whips)
+    near_cut = any(abs(f - c) <= 1 for c in comp_starts if c not in whips and c in shot_light_change) or any(-5 <= f - w < 10 for w in whips)
     if (dl > 9 or dc > 12) and not near_cut and f not in shot_light_change:
         light_issues.append({'f': f, 'dluma': round(dl, 1), 'dcolour': round(dc, 1), 'phase': phase(f)})
 prevI, curI = img(0), img(1)

@@ -1,7 +1,7 @@
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, WHIPS, BEAT, TABLES, WHEEL, STOOL, SEATS, homeChairX, chairWob, swapState, PAY, COMPS, compIndex, setCamFix } from './story.js';
+import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, WHIPS, BEAT, TABLES, WHEEL, STOOL, SEATS, homeChairX, chairWob, swapState, PAY, COMPS, compIndex, setCamFix, setAim } from './story.js';
 import { CAMFIX } from './camfix.js';
 import * as CS from './camsafe.js';
 setCamFix(CAMFIX);
@@ -179,6 +179,7 @@ for (const [x, z] of [[-10, 0.5], [0, 0.5], [10, 0.5]]) {
 }
 // tables, wheels, chairs, chip trays
 const wheels = []; // {grp, rotor, ball, frets, hot[]}
+const fretHi = new THREE.Color('#fffbe6');
 const mkWheel = (biased) => {
   const grp = new THREE.Group();
   add(cyl(0.55, 0.5, 0.14, 28), Mx.woodD, 0, 0.0, 0, grp);
@@ -193,8 +194,8 @@ const mkWheel = (biased) => {
   for (let i = 0; i < 37; i++) if (HOT.includes(ORDER[i])) { const a = (i + 0.5) / 37 * Math.PI * 2, h = add(new THREE.BoxGeometry(0.05, 0.02, 0.07), emis('#ffe05a'), Math.cos(a) * 0.4, 0.03, -Math.sin(a) * 0.4, rotor, { cast: false }); h.rotation.y = a; h.visible = false; hot.push(h); }
   const ball = add(sph(0.026, 12, 10), Mx.white, 0.48, 0.1, 0, grp, { cast: false });
   let scratch = null;
-  if (biased) { scratch = add(new THREE.BoxGeometry(0.2, 0.014, 0.018), toon({ color: '#f6f1e2' }), 0.36, 0.076, 0.38, grp, { cast: false }); scratch.rotation.y = 0.8; scratch.rotation.z = 0.06;
-    add(new THREE.BoxGeometry(0.08, 0.014, 0.014), toon({ color: '#f6f1e2' }), 0.29, 0.076, 0.43, grp, { cast: false }).rotation.y = 0.3; }
+  if (biased) { scratch = add(new THREE.BoxGeometry(0.2, 0.014, 0.018), toon({ color: '#f6f1e2' }), 0.36, 0.112, 0.38, grp, { cast: false }); scratch.rotation.y = 0.8; scratch.rotation.z = 0.06;
+    add(new THREE.BoxGeometry(0.08, 0.014, 0.014), toon({ color: '#f6f1e2' }), 0.29, 0.112, 0.43, grp, { cast: false }).rotation.y = 0.3; }
   return { grp, rotor, ball, frets, hot, scratch, fretM };
 };
 const chips = []; // pool of chip meshes on T6 (Jagger's pile)
@@ -217,6 +218,9 @@ TABLES.forEach(([tx, tz], i) => {
 });
 // Jagger's chip pile (T6, player side)
 for (let s = 0; s < 8; s++) for (let h = 0; h < 14; h++) { const m = add(cyl(0.05, 0.05, 0.02, 14), chipCols[(s + h) % 6], 9.6 + (s % 4) * 0.13, 0.96 + h * 0.021, 5.55 + Math.floor(s / 4) * 0.13, world, { cast: false }); m.visible = false; m.userData.ord = s * 14 + h; m.userData.h = h; m.userData.base = [m.position.x, m.position.y, m.position.z]; chips.push(m); }
+// proxies the cameras and the readability gate can aim at (invisible boxes): Jagger's pile and the betting spot on the felt
+const proxy = (x, y, z, sx, sy, sz) => { const g = new THREE.Group(); world.add(g); g.position.set(x, y, z); const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial()); m.visible = false; g.add(m); return g; };
+const pileBox = new THREE.Box3(), jPile = proxy(9.8, 1.1, 5.62, 0.6, 0.3, 0.3), feltMark = proxy(10.4, 1.0, 5.32, 0.3, 0.08, 0.3);
 // 350,000 counter plaque (pops on the word)
 const plaque = sign('350,000 F', 1.6, 0.5, { bg: '#1f7a4a', fg: '#fff3c0' }); place(plaque, 10.1, 2.4, 5.0); plaque.visible = false;
 // champagne tray with condensation (3D drops)
@@ -371,7 +375,7 @@ const mkNotebook = (x, y, z, ry, seed, hot) => {
 };
 const nbT2 = mkNotebook(0.9, 0.958, -3.36, 0, 11, false);
 const nbDesk = mkNotebook(-15.55, 0.875, -9.12, 0.15, 23, true);
-const nbWatch = mkNotebook(70.55, 0.885, -2.7, 0, 37, true);
+const nbWatch = mkNotebook(70.85, 0.885, -2.68, 0, 37, true); /* beside the keyboard, not under it */
 // --- the six coins the engineer tosses to his clerks ---
 const payCoins = PAY.map(() => add(cyl(0.075, 0.075, 0.016, 18), Mx.gold, 0, -5, 0, world, { cast: false }));
 // --- a bet stack (hand -> felt), the croupier's payout pile, and a real rake ---
@@ -383,7 +387,7 @@ const numTiles = new THREE.Group(); world.add(numTiles);
 HOT.forEach((n, k) => { const c = cv(128, 128, (g) => { g.fillStyle = '#ffe05a'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#3a2a1e'; g.lineWidth = 10; g.strokeRect(5, 5, 118, 118); g.fillStyle = '#b52a32'; g.font = '900 78px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 64, 70); });
   const m = add(new THREE.BoxGeometry(0.17, 0.17, 0.03), [Mx.woodD, Mx.woodD, Mx.woodD, Mx.woodD, toon({ map: ctex(c) }), Mx.woodD], 0, 0, 0, numTiles, { cast: false }); m.userData.k = k; });
 // --- the scratch: a pulsing ring around the gouge so the eye finds it ---
-const scratchRing = add(new THREE.TorusGeometry(0.085, 0.009, 8, 28), emis('#ffe05a'), 0.35, 0.082, 0.39, bias0(), { cast: false }); scratchRing.rotation.x = -Math.PI / 2; scratchRing.visible = false;
+const scratchRing = add(new THREE.TorusGeometry(0.13, 0.009, 8, 32), emis('#ffe05a'), 0.35, 0.118, 0.39, bias0(), { cast: false }); scratchRing.rotation.x = -Math.PI / 2; scratchRing.visible = false;
 function bias0() { return wheels[5].grp; }
 // --- money sacks for the walk-out ---
 const sackTex = cv(256, 256, (g) => { g.fillStyle = '#d8c08a'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#2f7a4a'; g.font = '900 150px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F', 128, 140); });
@@ -394,14 +398,33 @@ const sacks = [mkSack(1.15), mkSack(0.85), mkSack(0.85)];
 for (const k of ['watch1', 'watch2']) { const [x, y, z] = SEATS[k](), g = new THREE.Group(); place(g, x, 0, z); add(cyl(0.28, 0.28, 0.08, 18), Mx.black, 0, y - 0.04, 0, g); add(new THREE.BoxGeometry(0.5, 0.55, 0.07), Mx.black, 0, y + 0.3, -0.28, g); add(cyl(0.035, 0.035, y - 0.1, 8), Mx.steel, 0, (y - 0.1) / 2 + 0.06, 0, g);
   for (let i = 0; i < 5; i++) { const l = add(new THREE.BoxGeometry(0.04, 0.04, 0.32), Mx.steel, Math.sin(i * 1.257) * 0.16, 0.05, Math.cos(i * 1.257) * 0.16, g); l.rotation.y = i * 1.257; } }
 
+// --- the wrench: a real 3D tool whose jaw sits on the engine bolt while Jagger turns it (contact verified in qaFrame) ---
+const BOLT = [-69.75, 1.28, -1.22];
+const wrench = new THREE.Group(); world.add(wrench);
+add(new THREE.BoxGeometry(0.035, 0.03, 0.52), Mx.steel, 0, 0, 0.26, wrench, { cast: false });
+add(new THREE.TorusGeometry(0.045, 0.016, 6, 12, Math.PI * 1.4), Mx.steel, 0, 0, -0.01, wrench, { cast: false }).rotation.x = Math.PI / 2;
+add(cyl(0.03, 0.03, 0.05, 8), Mx.gold, 0, 0, 0, wrench, { cast: false }); // bolt head under the jaw
+wrench.visible = false;
+payCoins.forEach((c) => c.scale.setScalar(1.6));
 // named props the camera may not cut (camsafe keep boxes)
-const KEEP = { plaque: () => plaque, chair: () => chair, tiles: () => numTiles, scratch: () => scratchRing, nbT2: () => nbT2.g, nbDesk: () => nbDesk.g, nbWatch: () => nbWatch.g, bet: () => betStack };
+const KEEP = { plaque: () => plaque, chair: () => chair, tiles: () => numTiles, scratch: () => scratchRing, nbT2: () => nbT2.g, nbDesk: () => nbDesk.g, nbWatch: () => nbWatch.g, bet: () => betStack,
+  champagneTray: () => tray, rake: () => rake, pile: () => { const v = chips.filter((c) => c.visible && c.parent.visible); if (!v.length) return false; pileBox.makeEmpty(); v.forEach((c) => { c.updateWorldMatrix(true, false); pileBox.expandByObject(c); }); const c = pileBox.getCenter(new THREE.Vector3()), z = pileBox.getSize(new THREE.Vector3()); jPile.position.copy(c); jPile.scale.set(Math.max(z.x, 0.05) / 0.6, Math.max(z.y, 0.02) / 0.3, Math.max(z.z, 0.05) / 0.3); jPile.updateWorldMatrix(true, true); return jPile; }, /* the real chips on the felt, not a stand-in */ wrench: () => wrench.children[0], bolt: () => wrench, /* readability is judged on the handle; the jaw sits inside the bolt mount by design */ frets: () => bias.frets, biasWheel: () => bias.grp, plainWheel: () => plain1.grp,
+  coin: () => { const live = payCoins.filter((c) => c.position.y > -1); if (!live.length) return false; /* false = the action is not happening on this frame */ const v = new THREE.Vector3(); return live.reduce((b, c) => { v.copy(c.position).project(camera); const d = v.z < 1 ? Math.hypot(v.x, v.y) : 9; return d < b[1] ? [c, d] : b; }, [live[0], 99])[0]; }, /* the coin the eye follows: the one nearest frame centre */ sacks: () => sacks[0], felt: () => feltMark };
+// aim provider for story.js: world position (bounding-box centre) of a named prop at frame f, world matrices updated first
+const aimBox = new THREE.Box3(); let aimF = null;
+setAim((name, f) => { if (aimF !== f) { worldState(worldAt(f), f); const P = COMPS[compIndex(f)].pos; attachProps(actorsAt(f, T), f, { position: { x: P[0], z: P[2] } }); aimF = f; } const o = KEEP[name] && KEEP[name](); if (!o) return null;
+  o.updateWorldMatrix(true, true); aimBox.setFromObject(o); if (aimBox.isEmpty()) { const v = new THREE.Vector3(); o.getWorldPosition(v); return [v.x, v.y, v.z]; }
+  const c = aimBox.getCenter(new THREE.Vector3()); return [c.x, c.y, c.z]; });
+window.aimAt = (n, f) => { worldState(worldAt(f), f); { const P = COMPS[compIndex(f)].pos; attachProps(actorsAt(f, T), f, { position: { x: P[0], z: P[2] } }); } const o = KEEP[n] && KEEP[n](); if (!o) return null; o.updateWorldMatrix(true, true); aimBox.setFromObject(o); return [aimBox.min.toArray().map(v=>+v.toFixed(2)), aimBox.max.toArray().map(v=>+v.toFixed(2))]; };
+window.actsAt = (f) => actorsAt(f, T).map((a) => [a.id, +a.x.toFixed(2), +a.y.toFixed(2), +a.z.toFixed(2), a.sit ? 1 : 0]);
+window.occlDbg = (f) => { const { C } = evalFrame(f); const o = wrench.children[0]; tmpBox.setFromObject(o); const c = tmpBox.getCenter(new THREE.Vector3()), e = tmpBox.getSize(new THREE.Vector3()).multiplyScalar(0.3); return [[0,0,0],[1,0,0],[-1,0,0],[0,1,0],[0,0,1]].map(([i,j,k]) => { const sp = [c.x+i*e.x, c.y+j*e.y, c.z+k*e.z]; const d = new THREE.Vector3(sp[0]-C.pos[0], sp[1]-C.pos[1], sp[2]-C.pos[2]), L = d.length(); d.normalize(); ray.set(new THREE.Vector3(...C.pos), d); ray.near = 0.05; ray.far = L - 0.02; const h = ray.intersectObjects(occluders.filter((m) => m.visible && m.parent.visible), false).find((h) => !isPart(h.object, o)); return h ? [h.object.geometry.type, h.distance.toFixed(2), L.toFixed(2), h.object.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(2))] : null; }); };
+
 
 function updateProps(sh, f) {
   // notebooks: one number per spin (24 f), the pencil writes it
   const spin = (f0) => { const t = Math.max(0, f - f0); return [Math.floor(t / 24) + 1, clamp((t % 24) / 10)]; };
   if (f >= 706) { const [n, w] = spin(706); nbT2.set(n, w); } else nbT2.set(0, 0);
-  nbDesk.set(28, 1); nbDesk.flip.visible = sh === 'weeks' && f < 1112; if (nbDesk.flip.visible) nbDesk.flip.rotation.z = Math.PI * MO.smooth(clamp(((f - 1026) % 24) / 14)); nbDesk.pencil.visible = false;
+  nbDesk.set(28, 1); nbDesk.flip.visible = sh === 'weeks' && f < 1120; if (nbDesk.flip.visible) nbDesk.flip.rotation.z = Math.PI * MO.smooth(clamp(((f - 1026) % 24) / 14)); nbDesk.pencil.visible = false;
   if (f >= BEAT.write) { const [n, w] = spin(BEAT.write - 48); nbWatch.set(n, w); } else nbWatch.set(6, 1);
   // pay coins arc from the engineer's hand to each clerk
   payCoins.forEach((c, k) => { const p = PAY[k], t = (f - p.f0) / (p.f1 - p.f0); if (sh !== 'hook' || t < 0 || t > 1) { c.position.y = -5; return; }
@@ -422,6 +445,9 @@ function updateProps(sh, f) {
   // nine numbers pop over the wheel, one by one
   numTiles.visible = sh === 'weeks' && f >= 1187; if (numTiles.visible) { const c = bias.grp.position; numTiles.children.forEach((m) => { const k = m.userData.k, a = -1.05 + k * 0.2625, p = MO.back(clamp((f - 1187 - k * 4) / 8));
     m.position.set(c.x + Math.sin(a) * 0.62, c.y + 0.42 + Math.cos(a) * 0.22 + 0.02 * Math.sin(f * 0.2 + k), c.z + 0.05); m.scale.setScalar(Math.max(0.01, p)); m.rotation.set(0, 0, 0.1 * Math.sin(f * 0.1 + k)); }); }
+  // the wrench turns the bolt: jaw on the bolt, handle swinging toward Jagger's hand
+  wrench.visible = sh === 'mill' && f >= 410 && f < 486;
+  if (wrench.visible) { wrench.position.set(...BOLT); wrench.rotation.set(0, 0, 0); wrench.lookAt(-69.55, 1.16 + 0.1 * Math.sin(f * 0.4), -0.38); /* handle toward Jagger's hands */ }
   // scratch ring pulses while we look at it
   scratchRing.visible = sh === 'scratch' && f >= 2218 && f < 2300; if (scratchRing.visible) scratchRing.scale.setScalar(1 + 0.25 * Math.sin((f - 2218) * 0.4));
 }
@@ -464,7 +490,7 @@ function worldState(W, f) {
     const spin = slow ? 0.02 : 0.09 + i * 0.006;
     w.rotor.rotation.y = f * spin + i;
     // the lopsided wheel visibly wobbles on its spindle (strongly in the close-ups)
-    const wobA = w === bias ? (sh === 'weeks' && f >= 1112 ? 0.075 : 0.025) : 0;
+    const wobA = w === bias ? (sh === 'weeks' && f >= 1112 ? 0.15 : 0.025) : 0; // lopsided: an obvious see-saw in the close-up
     w.rotor.rotation.x = wobA * Math.sin(f * 0.35); w.rotor.rotation.z = wobA * Math.cos(f * 0.35);
     // "rebuilds every wheel": croupiers lift the rotor out of the bowl, turn it, drop it back (T1, then T2)
     const rb = w === bias ? 0 : i === 1 ? 12 : -1;
@@ -474,8 +500,8 @@ function worldState(W, f) {
     w.ball.position.set(Math.cos(ba) * br, 0.1 + 0.01 * Math.sin(f * 0.9 + i), Math.sin(ba) * br);
     w.hot.forEach((h) => { h.visible = false; });
     // dividers move every day (stepwise jumps on the beat)
-    w.frets.rotation.y = f >= BEAT.frets ? Math.floor((f - BEAT.frets) / 10) * 0.17 : 0;
-    w.fretM.color.set(sh === 'rebuild' && f >= BEAT.frets && (f - BEAT.frets) % 10 < 3 ? '#fffbe6' : '#d9a944');
+    w.frets.rotation.y = f >= BEAT.frets ? (Math.floor((f - BEAT.frets) / 10) + MO.smooth(clamp(((f - BEAT.frets) % 10) / 6))) * 0.17 : 0; // dividers slide a full pocket each step
+    w.fretM.color.set('#d9a944').lerp(fretHi, sh === 'rebuild' && f >= BEAT.frets ? Math.sin(Math.PI * ((f - BEAT.frets) % 10) / 10) ** 2 * 0.8 : 0); // a soft pulse per slide, no strobe
   });
   if ((sh === 'weeks' && f >= 1187) || (sh === 'scratch' && f >= 2288)) bias.hot.forEach((h, k) => { const p = MO.back(clamp((f - (sh === 'weeks' ? 1187 : 2288) - k * 3) / 8)); h.visible = p > 0.05; h.scale.setScalar(Math.max(0.01, p)); });
   // Jagger's chips grow with each win, disappear when he loses
@@ -487,6 +513,7 @@ function worldState(W, f) {
     const b = c.userData.base, half = c.userData.ord < 56 ? 0 : 1, w = BEAT.lose[half], t = sh === 'loses' ? MO.smooth(ramp(f, w, w + 18)) : 0;
     c.visible = c.userData.ord < n && t < 0.98; c.position.set(b[0] + RAKE_TO[0] * t, b[1], b[2] + RAKE_TO[2] * t); });
   else chips.forEach((c) => { c.visible = false; });
+  // the pile proxy is fitted to the visible chips in KEEP.pile
   plaque.visible = sh === 'night' && f >= 1491; if (plaque.visible) { const p = MO.back(clamp((f - 1491) / 12)); plaque.scale.setScalar(Math.max(0.01, p)); plaque.position.y = 2.4 + 0.05 * Math.sin(f * 0.1); }
   // condensation drops slide down the glasses
   drops.forEach((d) => { d.position.y = d.userData.y0 - ((f * 0.004 + d.userData.k * 0.07) % 0.16); });
@@ -757,8 +784,24 @@ const objectBetween = (from, to) => {
   const hit = ray.intersectObjects(occluders.filter((o) => o.visible && o.parent.visible), false)[0];
   return hit ? hit.object.geometry.type + '@' + [hit.point.x, hit.point.y, hit.point.z].map((v) => v.toFixed(1)).join(',') : null;
 };
-const keepBoxes = (comp) => (comp.keep || []).map((name) => { const o = KEEP[name] && KEEP[name](); if (!o || !o.visible) return null; o.updateWorldMatrix(true, true); tmpBox.setFromObject(o); if (tmpBox.isEmpty()) return null;
-  const a = tmpBox.min, b = tmpBox.max, pts = []; for (const x of [a.x, b.x]) for (const y of [a.y, b.y]) for (const z of [a.z, b.z]) pts.push([x, y, z]); return { name, pts }; }).filter(Boolean);
+// keep/need props: 8 bbox corners + how much of the prop is hidden (raycast against solid meshes + actor cards in front)
+const isPart = (hit, o) => { for (let q = hit; q; q = q.parent) if (q === o) return true; return false; };
+const keepBoxes = (comp, C, acts) => [...new Set([...(comp.keep || []), ...Object.keys(comp.need || {})])].map((name) => { const o = KEEP[name] && KEEP[name](); if (o === false) return { name, idle: true }; if (!o || !o.visible) return null; o.updateWorldMatrix(true, true); tmpBox.setFromObject(o); if (tmpBox.isEmpty()) return null;
+  const a = tmpBox.min, b = tmpBox.max, pts = []; for (const x of [a.x, b.x]) for (const y of [a.y, b.y]) for (const z of [a.z, b.z]) pts.push([x, y, z]);
+  let occl = 0;
+  if (C) { const c = tmpBox.getCenter(new THREE.Vector3()), e = tmpBox.getSize(new THREE.Vector3()).multiplyScalar(0.3), samples = o.isMesh && o.geometry ? (() => { o.geometry.computeBoundingBox(); const lb = o.geometry.boundingBox, lc = lb.getCenter(new THREE.Vector3()), le = lb.getSize(new THREE.Vector3()).multiplyScalar(0.3); // sample inside the mesh's own oriented box, not the empty corners of its world box
+      return [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]].map(([i, j, k]) => new THREE.Vector3(lc.x + i * le.x, lc.y + j * le.y, lc.z + k * le.z).applyMatrix4(o.matrixWorld).toArray()); })()
+      : [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1]].map(([i, j, k]) => [c.x + i * e.x, c.y + j * e.y, c.z + k * e.z]);
+    const faces = acts ? CS.faceMetrics(C, acts) : [], B = CS.basis(C);
+    let blocked = 0;
+    for (const sp of samples) {
+      const d = new THREE.Vector3(sp[0] - C.pos[0], sp[1] - C.pos[1], sp[2] - C.pos[2]), L = d.length(); d.normalize(); ray.set(new THREE.Vector3(...C.pos), d); ray.near = 0.05; ray.far = L - 0.02;
+      const hit = ray.intersectObjects(occluders.filter((m) => m.visible && m.parent.visible), false).find((h) => !isPart(h.object, o));
+      const q = CS.project(C, sp, B), card = faces.some((m) => !m.behind && m.z < q.z - 0.1 && (((q.x - m.x) / m.rx) ** 2 + ((q.y - m.y) / m.ry) ** 2 < 1 || (Math.abs(q.x - m.x) < 0.55 * m.rx && q.y < m.y - m.ry && q.y > m.y - 3.2 * m.ry))); // the drawn head and torso, not the card's empty rectangle
+      if (hit || card) blocked++;
+    }
+    occl = blocked / samples.length; }
+  return { name, pts, occl }; }).filter(Boolean);
 const seatList = (f) => [...TABLES.flatMap((_, i) => [0, 1, 2].map((k) => STOOL(i, k))), ...Object.values(SEATS).map((s) => s(f))];
 const headOf = (a) => [a.x, a.y + (a.sit ? 287 : 542) * a.face.sc * 0.00225, a.z];
 const groundY = (x, z) => (x > 21.1 && x < 23.7 && Math.abs(z) < 3 ? 0.15 : 0);
@@ -770,7 +813,7 @@ const evalFrame = (f, camOverride) => {
   const ci = compIndex(f), set = setOf(COMPS[ci].pos);
   // during the arrival move (and whip/cut settle) the outgoing and incoming subjects share the frame
   let comp = COMPS[ci]; if (ci > 0 && f - comp.f < 13) { const P = COMPS[ci - 1]; comp = { ...comp, arriving: true, arrivalT: (f - comp.f) / 13, inSubj: comp.macro || comp.wide ? [] : (comp.subj || null), subj: [...new Set([...(P.subj || []), ...(comp.subj || [])])], macro: comp.macro && P.macro, wide: comp.wide && P.wide, closeup: comp.closeup || P.closeup }; if (!comp.subj.length) delete comp.subj; }
-  const res = CS.checkFrame({ comp, cam: C, actors: acts, bounds: set && set.b, collide, keep: keepBoxes(comp) });
+  const res = CS.checkFrame({ comp, cam: C, actors: acts, bounds: set && set.b, collide, keep: keepBoxes(comp, C, acts) });
   // objects between the lens and a principal face
   for (const id of res.principals) { const a = acts.find((x) => x.id === id); if (!a) continue; const hit = objectBetween(C.pos, headOf(a)); if (hit) res.issues.push({ type: 'face_occluded_by_object', who: id, detail: hit }); }
   return { C, acts, comp, ci, res };
@@ -790,10 +833,15 @@ window.qaFrame = (f) => {
     prevHeads.set(a.id, { f, h, on: onScreen });
   }
   for (let i = 0; i < acts.length; i++) for (let j = i + 1; j < acts.length; j++) { const a = acts[i], b = acts[j]; if (a.sit || b.sit) continue; if (Math.hypot(a.x - b.x, a.z - b.z) < 0.42) res.issues.push({ type: 'actors_intersect', who: a.id, detail: b.id }); }
+  // hand-prop contact: the wrench jaw sits on the bolt and its handle ends in Jagger's hand zone
+  if (wrench.visible) { const j = acts.find((x) => x.id === 'jagger'), end = new THREE.Vector3(0, 0, 0.52).applyMatrix4(wrench.matrixWorld);
+    const jaw = Math.hypot(wrench.position.x - BOLT[0], wrench.position.y - BOLT[1], wrench.position.z - BOLT[2]), hand = j ? Math.hypot(end.x - j.x, end.z - j.z) : 9;
+    if (jaw > 0.03 || hand > 0.45 || Math.abs(end.y - (j ? j.y + 1.1 : 0)) > 0.35) res.issues.push({ type: 'prop_contact', who: 'wrench', detail: [+jaw.toFixed(2), +hand.toFixed(2), +end.y.toFixed(2)] }); }
   // carried props must stay on the hands
   if (sh === 'swap') { const s = swapState(f); if (s.carry && f >= BEAT.swap[1] && f < BEAT.swap[2]) for (const [w, id] of [[bias, 'croupier'], [plain1, 'croupier2']]) { const a = acts.find((x) => x.id === id), d = Math.hypot(w.grp.position.x - a.x, w.grp.position.z - a.z); if (d > 0.7 || Math.abs(w.grp.position.y - 1.18) > 0.1) res.issues.push({ type: 'prop_detached', who: id, detail: +d.toFixed(2) }); } }
   const faces = res.faces.filter((m) => !m.behind && m.vis > 0).map((m) => ({ id: m.who, x: +m.x.toFixed(3), y: +m.y.toFixed(3), rx: +m.rx.toFixed(3), ry: +m.ry.toFixed(3), vis: +m.vis.toFixed(2), size: +m.size.toFixed(3) }));
-  return { f, shot: sh, comp: comp.f, flags: ['macro', 'wide', 'closeup'].filter((k) => comp[k]), principals: res.principals, faces, issues: res.issues, cam: { pos: C.pos.map((v) => +v.toFixed(2)), look: C.look.map((v) => +v.toFixed(2)), fov: +C.fov.toFixed(1) } };
+  const props = (res.props || []).map((p) => ({ ...p, box: p.box && p.box.map((v) => +v.toFixed(3)) }));
+  return { f, shot: sh, comp: comp.f, flags: ['macro', 'wide', 'closeup'].filter((k) => comp[k]), principals: res.principals, faces, props, need: comp.need || null, issues: res.issues, cam: { pos: C.pos.map((v) => +v.toFixed(2)), look: C.look.map((v) => +v.toFixed(2)), fov: +C.fov.toFixed(1) } };
 };
 // solve every composition: test all of its frames (arrival, drift, tracking, shake, handheld) and nudge it until clean
 window.solveCams = (only, base = {}) => {

@@ -97,8 +97,8 @@ const C = (f, pos, look, fov = 40, o = {}) => ({ f, pos, look, fov, ...o });
 export const COMPS = [
   // hook: clerks scribbling at six tables; the engineer pays them; they never bet
   C(0, [-7.6, 1.5, 8.4], [-9.0, 1.25, 6.1], 40, { d: [1.5, 0.3, 0.4], roll: -2, subj: ['clerk4'] }),
-  C(36, [-0.6, 2.1, 11.2], [-3.0, 1.2, 7.4], 46, { d: [1.4, 0.4, 0], roll: 1.5, subj: ['jagger'] }),
-  C(74, [0, 6.6, 11.2], [0, 0.4, 0.2], 54, { d: [1.6, -0.4, -0.3], roll: -1, wide: true }),
+  C(36, [-5.8, 1.85, 10.9], [-1.4, 1.35, 7.3], 46, { d: [0.8, 0.2, 0], roll: 1.5, subj: ['jagger', 'clerk5'], need: { coin: 0.012 } }),
+  C(74, [-4.6, 2.5, 11.8], [2.6, 1.1, 1.6], 50, { d: [1.0, -0.2, -0.3], roll: -1, wide: true, need: { coin: 0.008 } }),
   C(107, [2.9, 1.7, 9.6], [1.0, 1.25, 6.3], 40, { d: [-0.4, 0, -0.3], roll: 2, subj: ['clerk5'] }),
   C(150, [2.4, 1.85, 9.1], [0.95, 1.5, 6.35], 38, { d: [-0.15, 0.05, -0.1], roll: -2, subj: ['clerk5'], closeup: true }),
   // two million francs
@@ -107,8 +107,8 @@ export const COMPS = [
   // mill, 1873
   C(306, [-66.2, 3.1, 4.8], [-68.0, 3.6, -7.5], 34, { d: [-0.8, -0.3, 0.6], roll: 1.5, wide: true }),
   C(362, [-66.8, 1.7, 2.6], [-69.6, 1.25, 0.2], 42, { d: [-0.6, 0, -0.2], roll: -1.5, subj: ['jagger'] }),
-  C(410, [-67.4, 1.65, 1.9], [-69.8, 1.15, -0.7], 42, { d: [-0.5, 0.1, 0.1], roll: 1.5, subj: ['jagger'] }),
-  C(446, [-72.6, 1.9, 2.2], [-69.9, 1.2, -0.6], 44, { d: [0.5, 0, 0.2], roll: -2, subj: ['jagger'] }),
+  C(410, [-67.4, 1.65, 1.9], [-69.8, 1.15, -0.7], 42, { d: [0.45, 0.1, -0.15], roll: 1.5, subj: ['jagger'], need: { wrench: 0.08 } }),
+  C(446, [-72.6, 1.9, 2.2], [-69.9, 1.2, -0.6], 44, { d: [0.5, 0, 0.2], roll: -2, subj: ['jagger'], need: { wrench: 0.06 } }),
   C(486, [-68.4, 1.6, 2.4], [-69.8, 1.35, -0.4], 40, { d: [0.3, 0, -0.2], roll: 2, subj: ['jagger'] }),
   C(530, [-68.9, 1.65, 0.05], [-69.7, 1.25, -1.3], 40, { d: [0.25, 0.05, 0.1], roll: 3, macro: true }),
   C(570, [-66.9, 1.8, 2.7], [-69.6, 1.3, -0.4], 44, { d: [-0.5, 0.2, 0.3], roll: -1, subj: ['jagger'] }),
@@ -120,7 +120,7 @@ export const COMPS = [
   C(712, [3.6, 1.7, -0.3], [0.8, 1.1, -3.0], 42, { d: [-0.3, 0.1, 0.2], roll: -3, subj: ['clerk2'] }),
   C(745, [2.35, 1.6, -1.55], [0.9, 1.0, -3.15], 42, { d: [0.25, 0, 0.1], roll: 2, subj: ['clerk2'] }),
   C(775, [3.0, 1.75, -1.7], [1.05, 1.05, -3.7], 42, { d: [0.2, 0.2, 0.2], roll: -2, subj: ['clerk2'] }),
-  C(814, [1.55, 1.42, -2.55], [0.95, 0.96, -3.3], 40, { d: [0.3, 0, 0], roll: 2, macro: true, keep: ['nbT2'] }),
+  C(814, [1.22, 1.5, -2.9], [0.9, 0.96, -3.36], 34, { d: [0.12, 0, 0.05], roll: 2, macro: true, aim: 'nbT2', need: { nbT2: 0.22 } }),
   C(850, [-13.0, 3.2, 8.8], [-5.0, 3.6, -11.5], 50, { d: [1.4, 0.2, 0], roll: -1, wide: true }),
   // gamblers laugh: "Mate, the wheel doesn't read your homework."
   C(891, [3.4, 1.8, 1.6], [-0.6, 1.35, -2.4], 44, { d: [-0.5, 0, -0.2], roll: 1.5, subj: ['baron', 'lady'] }),
@@ -128,15 +128,15 @@ export const COMPS = [
   C(984, [2.6, 1.6, 0.0], [0.9, 1.25, -2.65], 40, { d: [-0.2, 0, -0.1], roll: 2, subj: ['clerk2'] }),
   // weeks later: notebooks; one wheel lopsided; nine numbers
   C(1026, [-13.4, 2.3, -5.5], [-16.0, 2.2, -10.8], 40, { d: [-0.5, -0.3, 0.2], roll: -1.5, macro: true }),
-  C(1058, [-13.4, 1.55, -6.9], [-16.0, 1.05, -8.8], 42, { d: [0.25, 0.05, 0.25], roll: 2, subj: ['jagger'] }),
-  C(1090, [-14.6, 1.6, -6.8], [-15.7, 0.95, -9.0], 46, { d: [-0.2, 0, 0.1], roll: -2, subj: ['jagger'], keep: ['nbDesk'] }),
-  C(1120, [12.1, 1.75, 6.9], [11.1, 0.98, 5.0], 34, { d: [0.3, 0.2, 0], roll: -3, macro: true }),
+  C(1058, [-13.4, 1.55, -6.9], [-16.0, 1.05, -8.8], 42, { d: [0.25, 0.05, 0.25], roll: 2, subj: ['jagger'], whip: true }),
+  C(1090, [-14.6, 1.6, -6.8], [-15.7, 0.95, -9.0], 46, { d: [-0.2, 0, 0.1], roll: -2, subj: ['jagger'], need: { nbDesk: 0.07 } }),
+  C(1120, [12.1, 1.12, 6.0], [11.1, 0.98, 5.0], 30, { d: [0.15, 0.03, 0], roll: -2, macro: true, aim: 'biasWheel', need: { biasWheel: 0.28 } }),
   C(1180, [11.15, 3.0, 6.75], [11.1, 1.15, 4.95], 40, { d: [0, -0.3, 0], roll: 6, macro: true, keep: ['tiles'] }),
-  C(1230, [13.9, 2.3, 10.6], [11.0, 1.3, 5.6], 44, { d: [-0.4, 0, 0.2], roll: -1, subj: ['jagger'] }),
+  C(1230, [13.9, 2.3, 10.6], [11.0, 1.3, 5.6], 44, { d: [-0.4, 0, 0.2], roll: -1, subj: ['jagger'], whip: true }),
   // sits down, bets, wins, again, again
   C(1276, [13.0, 1.6, 8.9], [10.2, 1.1, 6.2], 42, { d: [-0.3, 0, -0.2], roll: 1.5, subj: ['jagger'], whip: true }),
-  C(1316, [12.2, 1.8, 7.9], [10.3, 1.0, 5.75], 44, { d: [0.2, 0, 0], roll: -2, subj: ['jagger'], keep: ['bet'] }),
-  C(1350, [7.8, 2.6, 10.6], [10.3, 1.3, 5.4], 46, { d: [0.6, 0.2, 0], roll: 1.5, kick: 0.04, subj: ['jagger'] }),
+  C(1316, [11.2, 1.65, 6.35], [10.4, 1.0, 5.32], 34, { d: [0.1, 0, 0.1], roll: -2, macro: true, aim: 'felt', need: { bet: 0.035 }, whip: true }),
+  C(1350, [7.8, 2.6, 10.6], [10.3, 1.3, 5.4], 46, { d: [0.6, 0.2, 0], roll: 1.5, kick: 0.04, subj: ['jagger'], whip: true }),
   C(1388, [12.7, 1.95, 9.2], [10.5, 1.3, 5.3], 44, { d: [-0.3, 0, 0], roll: -2, kick: 0.04, subj: ['jagger'] }),
   C(1420, [13.4, 2.1, 2.0], [10.4, 1.25, 5.8], 44, { d: [0, 0.2, -0.5], roll: 2, kick: 0.05, subj: ['jagger', 'croupier'] }),
   // by the first night, 350,000 francs; croupiers sweating more than the champagne glasses
@@ -144,15 +144,17 @@ export const COMPS = [
   C(1486, [12.9, 2.25, 10.2], [10.2, 1.85, 5.4], 44, { d: [0.2, 0.3, 0.2], roll: 2, kick: 0.05, subj: ['jagger'], keep: ['plaque'] }),
   C(1540, [11.6, 2.1, 10.4], [10.2, 1.7, 5.2], 46, { d: [0.5, 0, 0], roll: -1.5, subj: ['jagger'], keep: ['plaque'] }),
   C(1578, [12.9, 1.85, 6.9], [11.3, 1.5, 3.85], 40, { d: [-0.2, 0, 0.1], roll: 2, subj: ['croupier'] }),
-  C(1634, [9.5, 1.45, 7.0], [9.05, 1.05, 5.9], 32, { d: [0.2, 0.05, 0.1], roll: -3, macro: true }),
+  C(1634, [9.6, 1.35, 6.75], [9.05, 1.05, 5.85], 32, { d: [0.15, 0.03, 0.08], roll: -3, macro: true, aim: 'champagneTray', need: { champagneTray: 0.16 }, whip: true }),
   // morning: loses, and loses; wait, did the math break?
-  C(1691, [7.9, 2.5, 10.4], [10.4, 1.2, 5.2], 44, { d: [0.5, 0, -0.2], roll: 1.5, subj: ['jagger'] }),
-  C(1716, [9.0, 2.4, 9.8], [10.8, 1.35, 5.0], 46, { d: [0.2, 0, 0], roll: -2, subj: ['jagger', 'croupier'] }),
-  C(1757, [8.6, 1.95, 9.2], [10.5, 1.3, 5.4], 42, { d: [0, 0, 0.2], roll: 2, kick: 0.04, subj: ['jagger'] }),
+  C(1691, [7.9, 2.5, 10.4], [10.4, 1.2, 5.2], 44, { d: [0.5, 0, -0.2], roll: 1.5, subj: ['jagger'], whip: true }),
+  C(1716, [10.0, 1.85, 7.0], [9.8, 1.1, 5.62], 42, { d: [0.15, 0, 0], roll: -2, macro: true, aim: 'pile', aimTrack: true, aimDolly: 0, need: { pile: 0.08 }, whip: true }),
+  C(1757, [12.6, 2.2, 8.8], [10.4, 1.25, 5.7], 44, { d: [0, 0, 0.2], roll: 2, kick: 0.04, subj: ['jagger'], need: { pile: 0.04 }, whip: true }),
   C(1797, [8.8, 1.95, 8.6], [10.1, 1.6, 6.6], 40, { d: [0.2, 0.1, 0.4], roll: -5, subj: ['jagger'], closeup: true }),
   // "No." the casino swapped the wheels overnight (time-lapse carry, camera follows the scratched wheel)
   C(1860, [0, 6.2, 11.2], [0, 0.8, 0.0], 56, { d: [0.6, -0.2, 0], roll: 1, kick: 0.05, wide: true, whip: true }),
-  C(1891, [13.6, 3.0, 8.6], [11.1, 1.2, 4.2], 46, { roll: -2, subj: ['croupier'], track: 'croupier', dolly: 'croupier', dollyK: 0.55, tOff: [0, -0.35, 0] }), // half-speed dolly + pan: a full dolly at 0.5 m/frame strobed the background
+  C(1891, [12.8, 2.0, 7.4], [11.1, 1.1, 5.0], 42, { roll: -2, subj: ['croupier'], aim: 'biasWheel', aimTrack: true, aimDolly: 0, need: { biasWheel: 0.05 } }),
+  C(1915, [8.6, 3.0, 5.6], [6.0, 1.2, 1.3], 46, { roll: 2, subj: ['croupier'], track: 'croupier', dolly: 'croupier', dollyK: 0.55, tOff: [0, -0.35, 0], need: { biasWheel: 0.035 } }),
+  C(1945, [-7.2, 2.0, -1.4], [-8.9, 1.05, -4.0], 42, { whip: true, roll: -1.5, subj: ['croupier'], aim: 'biasWheel', aimTrack: true, aimDolly: 0, need: { biasWheel: 0.05 } }),
   // like your favourite chair; someone moves it; you still know it by the wobble
   C(1965, [-106.4, 1.75, 3.6], [-110.0, 1.0, -1.2], 44, { d: [-0.6, 0, -0.2], roll: 1.5, subj: ['clerk3'] }),
   C(2003, [-106.6, 1.7, 3.9], [-109.0, 1.0, -0.8], 46, { d: [-0.3, 0.1, 0], roll: -2, subj: ['clerk3'], track: 'clerk3', tOff: [-0.6, -0.4, 0] }),
@@ -162,25 +164,25 @@ export const COMPS = [
   // Jagger walks the room, spots a tiny scratch; his wheel
   C(2152, [1.8, 1.9, 3.6], [-1.6, 1.3, 0.2], 46, { roll: -1.5, subj: ['jagger'], track: 'jagger', dolly: 'jagger', tOff: [0, -0.2, 0] }),
   C(2203, [-5.2, 1.8, 0.6], [-7.6, 1.25, -2.3], 44, { d: [-0.3, -0.1, -0.2], roll: 2, subj: ['jagger'] }),
-  C(2222, [-8.2, 1.36, -2.98], [-8.54, 1.03, -3.62], 30, { d: [0.05, 0.02, 0.05], roll: -4, macro: true, keep: ['scratch'] }),
-  C(2252, [-6.2, 1.7, -5.1], [-7.5, 1.2, -2.6], 46, { d: [0.2, 0, 0.2], roll: 2, subj: ['jagger'] }),
-  C(2284, [-5.6, 1.8, 0.2], [-7.9, 1.25, -2.8], 44, { d: [0.3, 0, 0.2], roll: -2, subj: ['jagger'] }),
+  C(2222, [-8.25, 1.4, -3.0], [-8.55, 1.03, -3.61], 30, { d: [0.03, 0.02, 0.03], roll: -4, macro: true, aim: 'scratch', need: { scratch: 0.14 }, whip: true }),
+  C(2252, [-6.2, 1.7, -5.1], [-7.5, 1.2, -2.6], 46, { d: [0.2, 0, 0.2], roll: 2, subj: ['jagger'], whip: true }),
+  C(2284, [-5.6, 1.8, 0.2], [-7.9, 1.25, -2.8], 44, { d: [0.3, 0, 0.2], roll: -2, subj: ['jagger'], whip: true }),
   // he wins again; until the casino rebuilds every wheel and moves the dividers every single day
   C(2325, [-5.8, 2.3, 0.4], [-8.4, 1.25, -3.0], 46, { d: [0.4, 0.3, 0], roll: -1.5, kick: 0.05, subj: ['jagger'] }),
   C(2372, [-13.2, 2.0, 0.6], [-10.6, 1.35, -2.6], 44, { d: [0.6, 0, 0], roll: 1.5, subj: ['director'] }),
   C(2390, [-7.4, 2.1, -0.6], [-10.6, 1.3, -4.2], 44, { d: [0.3, 0.1, 0], roll: -2, subj: ['croupier2'] }),
-  C(2420, [1.9, 2.0, -1.2], [0.6, 1.3, -4.4], 42, { d: [0, 0.2, -0.4], roll: 2, subj: ['croupier'] }),
-  C(2452, [-8.2, 1.5, -3.0], [-8.75, 0.98, -3.8], 34, { d: [0.1, 0.05, 0.1], roll: 3, macro: true }),
+  C(2420, [1.9, 2.0, -1.2], [0.6, 1.3, -4.4], 42, { d: [0, 0.2, -0.4], roll: 2, subj: ['croupier'], whip: true }),
+  C(2452, [-8.66, 1.5, -3.43], [-8.78, 1.08, -3.73], 30, { d: [0.04, 0, 0.04], roll: 3, macro: true, aim: 'biasWheel', lookOff: [0.12, 0.03, 0.27], need: { frets: 0.3 } }),
   C(2488, [-13.5, 2.6, -6.6], [-16.0, 2.8, -11.5], 36, { d: [-0.3, 0, 0.3], roll: -2, macro: true }),
   // walks out with two million francs (biggest spectacle)
-  C(2555, [30.2, 1.9, 5.6], [23.0, 1.6, 0.0], 48, { d: [-0.8, 0, 0], roll: 1.5, subj: ['jagger'] }),
-  C(2600, [31.0, 5.2, 8.2], [24.0, 2.2, 0.0], 54, { d: [0.6, 0.8, 0.2], roll: -2, kick: 0.05, wide: true }),
+  C(2555, [25.4, 1.85, 4.4], [22.4, 1.45, 0.4], 46, { roll: 1.5, subj: ['jagger'], track: 'jagger', dolly: 'jagger', tOff: [0.3, -0.25, 0], need: { sacks: 0.04 }, whip: true }),
+  C(2600, [31.5, 3.6, 8.6], [26.0, 1.9, 0.0], 50, { d: [2.2, 1.6, 1.6], roll: -2, kick: 0.05, wide: true }),
   // today: every casino pays people to sit and watch the wheels... only now, they work for the casino
   C(2648, [74.6, 2.3, 4.8], [71.0, 1.7, -3.0], 48, { d: [-0.6, 0, -0.4], roll: 1.5, wide: true }),
   C(2706, [72.6, 1.75, 2.0], [70.8, 1.2, -2.1], 44, { d: [-0.2, 0, -0.2], roll: -2, subj: ['watcher'] }),
   C(2756, [70.9, 2.0, -0.6], [70.4, 2.2, -5.6], 46, { d: [0.1, 0, 0.2], roll: 2, macro: true }),
-  C(2806, [72.2, 1.65, 1.4], [70.35, 1.05, -2.3], 42, { d: [-0.3, 0.05, -0.2], roll: -1.5, subj: ['watcher'], keep: ['nbWatch'] }),
-  C(2842, [71.8, 1.75, 1.6], [70.2, 1.35, -1.9], 42, { d: [-0.1, 0, -0.2], roll: 2, subj: ['watcher'] }),
+  C(2806, [71.4, 1.62, -2.42], [70.85, 0.9, -2.7], 36, { d: [0.08, 0, 0.04], roll: -2, macro: true, aim: 'nbWatch', need: { nbWatch: 0.22 } }), // insert: the pencil writes the numbers
+  C(2842, [71.8, 1.75, 1.0], [70.3, 1.2, -2.1], 42, { d: [-0.1, 0, -0.2], roll: 2, subj: ['watcher'], need: { nbWatch: 0.04 }, whip: true }),
 ];
 // cuts: comps that start on a new set get a hard cut on the word onset only where the set changes and no move can bridge it (≤ 2)
 const CUT = new Set([306, 1965]);
@@ -188,7 +190,8 @@ const CUT = new Set([306, 1965]);
 const isWhip = (c, k) => k > 0 && !CUT.has(c.f) && (c.whip || Math.abs(COMPS[k - 1].pos[0] - c.pos[0]) >= 40);
 export const WHIPS = COMPS.filter(isWhip).map((c) => c.f);
 // per-composition corrections computed by the camera safety solver (tools/camsolve.mjs -> camfix.js)
-let FIX = {};
+let FIX = {}, AIM = null;
+export const setAim = (fn) => { AIM = fn; };
 export const setCamFix = (t) => { FIX = t || {}; };
 const fixed = (A) => { const x = FIX[A.f]; if (!x) return A; return { ...A, pos: A.pos.map((v, k) => v + x.dpos[k]), look: A.look.map((v, k) => v + x.dlook[k]), fov: A.fov + (x.dfov || 0) }; };
 export const compIndex = (f) => { let i = COMPS.length - 1; for (let k = 0; k < COMPS.length; k++) if (COMPS[k].f > f) { i = k - 1; break; } return Math.max(0, i); };
@@ -205,6 +208,16 @@ const basePose = (A, f) => {
   const nxt = COMPS[COMPS.indexOf(A) + 1], end = nxt ? nxt.f : TOTAL, len = Math.max(1, end - A.f), u = (f - A.f) / len, d = A.d || [0, 0, 0];
   const F = fixed(A);
   let pos = F.pos.map((v, k) => v + d[k] * u), look = F.look.map((v, k) => v + d[k] * u * 0.6);
+  // aim: the look target is the ACTUAL world position of a named prop (main.js registers the provider and updates the
+  // world matrices for frame f first). The camera keeps its authored offset from that prop, so a moved or animated prop
+  // can never leave the shot. aimTrack follows the prop every frame; otherwise the prop's position at the comp's start is used.
+  if (A.aim && AIM) {
+    const o = AIM(A.aim, A.aimTrack ? f : A.f + 1), o0 = A.aimTrack ? AIM(A.aim, A.f + 1) : o;
+    if (o) { const lo = A.lookOff || [0, 0, 0], dl = look.map((v, k) => v - F.look[k]), dp = pos.map((v, k) => v - F.pos[k]);
+      const anchor = (A.aimTrack ? o0 : o).map((v, k) => v + lo[k]);
+      look = anchor.map((v, k) => v + (F.look[k] - A.look[k]) + dl[k] + (o[k] - (A.aimTrack ? o0 : o)[k]));
+      pos = A.pos.map((v, k) => anchor[k] + (v - A.look[k]) + (F.pos[k] - A.pos[k]) + dp[k] + (o[k] - (A.aimTrack ? o0 : o)[k]) * (A.aimDolly ?? 1)); }
+  }
   if (A.track) { const h = actorHead(f, A.track), h0 = actorHead(A.f, A.track); if (h && h0) { const o = A.tOff || [0, 0, 0]; look = h.map((v, k) => v + o[k] + (F.look[k] - A.look[k])); if (A.dolly) pos = pos.map((v, k) => v + (h[k] - h0[k]) * (k === 1 ? 0 : A.dollyK ?? 1)); } }
   return { pos, look, fov: F.fov * (1 - 0.04 * u), roll: (A.roll || 0) * (2 * u - 1) };
 };
@@ -314,7 +327,7 @@ const standUp = (f, f0, seatP, standP) => {
 // chair wobble (home analogy): the short leg rocks the chair and whoever sits in it
 export const chairWob = (f) => (f >= BEAT.sit2 + 6 ? 0.12 * Math.sin((f - BEAT.sit2 - 6) * 0.8) * Math.exp(-(f - BEAT.sit2 - 6) / 60) : f >= 1985 && f < 2000 ? 0.05 * Math.sin((f - 1985) * 0.9) : 0);
 // payment order (hook): near row first, then the far row
-export const PAY = [3, 4, 5, 0, 1, 2].map((i, k) => ({ i, f0: BEAT.pay + k * 6, f1: BEAT.pay + k * 6 + 16 }));
+export const PAY = [3, 4, 5, 0, 1, 2].map((i, k) => ({ i, f0: BEAT.pay + k * 8, f1: BEAT.pay + k * 8 + 24 })); // slower arcs: each coin readable in flight
 
 const clerkRow = (T, f, out, opts = {}) => CLERKS.forEach((c, i) => {
   const s = i + 2, seat = STOOL(i, 2);
@@ -486,14 +499,14 @@ export const actorsAt = (f, T) => {
       const w = travel(f, [[21.8, 0, 0.4], [29.6, 0, 0.4]], 2555, 2660);
       out.push(A(T, 'jagger', { ...life(f, 1), expr: ex(f, [[2555, 'beam'], [2588, 'laugh'], [2620, 'smugsmile']]), walk: w.phase, L: 'hold', propL: 'cash', R: 'wave' }, [w.p[0], bob(f, 1, 0.03), 0.4]));
       CLERKS.forEach((c, i) => { const wc = travel(f, [[21.2 - i * 0.8, 0, 0], [28.4 - i * 0.8, 0, 0]], 2560 + i * 4, 2665 + i * 4); out.push(A(T, c, { ...life(f, i + 2), expr: i % 2 ? 'laugh' : 'beam', walk: wc.phase, L: i % 2 ? 'holdUp' : 'hold', propL: i % 2 ? null : 'cash', R: i % 2 ? 'holdUp' : 'up' }, [wc.p[0], bob(f, i, 0.03), -1.2 + (i % 3) * 1.0])); });
-      out.push(A(T, 'director', { ...life(f, 9), expr: ex(f, [[2555, 'shock'], [2600, 'nervous']]), L: 'mouth', R: 'hang' }, [21.6, 0, -3.0]));
-      guests(T, f, out, [[27.5, 3.5, 'baron', 'shock'], [26.2, -3.4, 'lady', 'shock'], [31.5, -2.0, 'guest1', 'grin'], [32.5, 2.6, 'guest2', 'shock']]);
+      out.push(A(T, 'director', { ...life(f, 9), expr: ex(f, [[2555, 'shock'], [2600, 'nervous']]), L: 'mouth', R: 'hang' }, [19.6, 0, -3.4])); // stands aside, out of the victory corridor
+      guests(T, f, out, [[24.2, -4.4, 'baron', 'shock'], [26.6, -4.0, 'lady', 'shock'], [31.5, -3.2, 'guest1', 'grin'], [33.4, -2.2, 'guest2', 'shock']]); // extras stay off the camera corridor (hero priority)
       break;
     }
     case 'today': {
       // the callback: a modern watcher writes every number in a notebook, exactly like the clerks in the opening
       const writing = f >= BEAT.write;
-      out.push(A(T, 'watcher', { ...life(f, 50, { look: f > 2842 ? 0 : -0.3 }), expr: ex(f, [[2648, 'think'], [2710, 'bored'], [2756, 'think'], [2808, 'smirk'], [2842, 'smugsmile']]), pose: 'sit', L: f > 2842 ? 'thumb' : writing ? 'hang' : 'chin', R: writing ? scribble(f, 50) : 'hold', propR: writing ? 'notebook' : 'coffee' }, SEATS.watch1()));
+      out.push(A(T, 'watcher', { ...life(f, 50, { look: f > 2842 ? 0 : -0.3 }), expr: ex(f, [[2648, 'think'], [2710, 'bored'], [2756, 'think'], [2808, 'smirk'], [2842, 'smugsmile']]), pose: 'sit', L: f > 2842 ? 'thumb' : writing ? 'hang' : 'chin', R: writing ? scribble(f, 50) : 'hold', propR: writing ? null : 'coffee' }, SEATS.watch1())); // writes on the 3D desk notebook
       out.push(A(T, 'clerk4', { ...life(f, 51), expr: ex(f, [[2648, 'bored'], [2808, 'sly']]), L: 'hold', propL: 'phone', R: 'hang' }, [67.4, 0, -1.6]));
       out.push(A(T, 'guest3', { ...life(f, 52), expr: 'think', pose: 'sit', L: 'chin', R: 'hold', propR: 'coffee' }, SEATS.watch2()));
       break;

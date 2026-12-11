@@ -146,12 +146,33 @@ export const checkFrame = (ctx, o = DEFAULTS) => {
     if (c[0] < x0 || c[0] > x1 || c[1] < y0 || c[1] > y1 || c[2] < z0 || c[2] > z1) issues.push({ type: 'camera_out_of_set', detail: c.map((v) => +v.toFixed(2)) });
   }
   if (ctx.collide) { const hit = ctx.collide(cam.pos); if (hit) issues.push({ type: 'camera_in_object', detail: hit }); }
-  for (const k of comp.arriving ? [] : ctx.keep || []) {
-    const B = basis(cam); let n = 0, inn = 0;
-    for (const p of k.pts) { const q = project(cam, p, B, o); n++; if (q.z > 0 && q.x >= o.safe.x0 && q.x <= o.safe.x1 && q.y >= o.safe.y0 && q.y <= o.safe.y1) inn++; }
-    if (inn > 0 && inn < n) issues.push({ type: 'prop_cropped', who: k.name, detail: +(inn / n).toFixed(2) });
+  // hero priority: no background extra may read bigger than the principal(s)
+  if (!comp.macro && !comp.wide && !comp.arriving && P.size) {
+    const pm = Math.max(0, ...faces.filter((m) => P.has(m.who) && !m.behind && m.vis > 0.5).map((m) => m.size));
+    for (const m of faces) if (!P.has(m.who) && !m.behind && m.vis > 0.5 && m.size > 0.05 && m.size > pm * 1.1) issues.push({ type: 'hero_priority', who: m.who, detail: +(m.size / Math.max(pm, 1e-3)).toFixed(2) });
   }
-  return { issues, faces, principals: [...P] };
+  // keep props may not be cut; ACTION READABILITY: story-critical props (comp.need = { name: minSize }) must be fully inside the
+  // safe area, big enough (projected size / frame height) and not hidden (ctx.keep[i].occl = blocked fraction from the caller's raycasts)
+  const props = [];
+  for (const k of ctx.keep || []) {
+    if (k.idle) continue; // the object's action is not running on this frame (e.g. between coin tosses)
+    const B = basis(cam); let n = 0, inn = 0, x0 = 9, x1 = -9, y0 = 9, y1 = -9, front = 0;
+    for (const p of k.pts) { const q = project(cam, p, B, o); n++; if (q.z > 0) { front++; x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+      if (q.z > 0 && q.x >= o.safe.x0 && q.x <= o.safe.x1 && q.y >= o.safe.y0 && q.y <= o.safe.y1) inn++; }
+    const size = front ? Math.max((y1 - y0) / 2, (x1 - x0) / 2 * o.aspect) : 0, need = comp.need && comp.need[k.name];
+    props.push({ name: k.name, box: front ? [x0, y0, x1, y1] : null, size: +size.toFixed(3), inside: +(inn / n).toFixed(2), occl: k.occl ?? 0, need: need ?? null });
+    if (comp.arriving) continue;
+    // a macro may fill the frame with its action object on purpose: once it is big enough, readability is judged by size and occlusion
+    if (inn > 0 && inn < n && !(comp.macro && need != null && size >= need)) issues.push({ type: 'prop_cropped', who: k.name, detail: +(inn / n).toFixed(2) });
+    if (need != null) {
+      const over = front && x1 > o.safe.x0 && x0 < o.safe.x1 && y1 > o.safe.y0 && y0 < o.safe.y1; // a big object can enclose the frame with every corner outside
+      if (inn === 0 && !over) issues.push({ type: 'action_object_missing', who: k.name, detail: 0 });
+      else if (size < need) issues.push({ type: 'action_object_small', who: k.name, detail: +size.toFixed(3), lim: need });
+      if ((inn > 0 || over) && (k.occl ?? 0) > 0.4) issues.push({ type: 'action_object_occluded', who: k.name, detail: +(k.occl).toFixed(2) });
+    }
+  }
+  if (comp.need && !comp.arriving) for (const name of Object.keys(comp.need)) if (!(ctx.keep || []).some((k) => k.name === name)) issues.push({ type: 'action_object_missing', who: name, detail: 'not visible' });
+  return { issues, faces, principals: [...P], props };
 };
 
 /**
@@ -199,7 +220,8 @@ export const solveComps = (n, evalComp, opts = {}) => {
 // tr/pe = truck/pedestal (metres, moves camera and target together), fov = FOV delta. Cost = weighted issues over EVERY frame
 // of the composition + a small penalty for moving away from the authored shot (keeps the cinematic intent).
 export const WEIGHTS = { principal_missing: 6, principal_cropped: 3, face_too_big: 3, face_too_close: 6, camera_in_object: 8, camera_out_of_set: 8,
-  face_occluded_by_object: 3, face_occluded_by_actor: 2.5, foreground_hog: 3, face_cropped: 1.2, prop_cropped: 2.5, principal_too_small: 1, no_face: 2, extra_too_big: 2.5, heads_overlap: 2 };
+  face_occluded_by_object: 3, face_occluded_by_actor: 2.5, foreground_hog: 3, face_cropped: 1.2, prop_cropped: 2.5, principal_too_small: 1, no_face: 2, extra_too_big: 2.5, heads_overlap: 2,
+  hero_priority: 3, action_object_missing: 7, action_object_small: 3, action_object_occluded: 3 };
 export const paramsToFix = (comp, v) => {
   const B = basis(comp), d = sub(comp.look, comp.pos), dist = len(d), th = Math.tan(comp.fov * Math.PI / 360), A = DEFAULTS.aspect;
   const pos = add(add(add(comp.look, mul(d, -v.k)), mul(B.r, v.tr)), [0, v.pe, 0]);
@@ -216,6 +238,8 @@ export const solveCompSearch = (comp, evalFix, opts = {}) => {
   let v = { px: 0, py: 0, k: 1, tr: 0, pe: 0, fov: 0 }, best = cost(v);
   if (best.n === 0) return { fix: paramsToFix(comp, v), v, left: 0 };
   const steps = { px: 0.2, py: 0.2, k: 0.18, tr: 0.5, pe: 0.3, fov: 4 }, lim = { px: [-0.7, 0.7], py: [-0.6, 0.6], k: [0.7, 2.2], tr: [-1.6, 1.6], pe: [-0.6, 0.9], fov: [-6, 12] };
+  // an aimed composition keeps its look point on the object's live world position: only distance, height and lens may change
+  if (comp.aim) Object.assign(lim, { px: [0, 0], py: [-0.15, 0.15], tr: [0, 0], pe: [-0.12, 0.12], k: [0.8, 1.6], fov: [-4, 6] });
   for (let round = 0; round < 5; round++) {
     let improved = true, guard = 0;
     while (improved && guard++ < 12) {

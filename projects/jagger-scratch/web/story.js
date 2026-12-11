@@ -128,7 +128,7 @@ export const COMPS = [
   C(984, [2.6, 1.6, 0.0], [0.9, 1.25, -2.65], 40, { d: [-0.2, 0, -0.1], roll: 2, subj: ['clerk2'] }),
   // weeks later: notebooks; one wheel lopsided; nine numbers
   C(1026, [-13.4, 2.3, -5.5], [-16.0, 2.2, -10.8], 40, { d: [-0.5, -0.3, 0.2], roll: -1.5, macro: true }),
-  C(1058, [-13.4, 1.55, -6.9], [-16.0, 1.05, -8.8], 42, { d: [0.25, 0.05, 0.25], roll: 2, subj: ['jagger'] }),
+  C(1058, [-13.4, 1.55, -6.9], [-16.0, 1.05, -8.8], 42, { d: [0.25, 0.05, 0.25], roll: 2, subj: ['jagger'], whip: true }),
   C(1090, [-14.6, 1.6, -6.8], [-15.7, 0.95, -9.0], 46, { d: [-0.2, 0, 0.1], roll: -2, subj: ['jagger'], need: { nbDesk: 0.07 } }),
   C(1120, [12.1, 1.12, 6.0], [11.1, 0.98, 5.0], 30, { d: [0.15, 0.03, 0], roll: -2, macro: true, aim: 'biasWheel', need: { biasWheel: 0.28 } }),
   C(1180, [11.15, 3.0, 6.75], [11.1, 1.15, 4.95], 40, { d: [0, -0.3, 0], roll: 6, macro: true, keep: ['tiles'] }),
@@ -136,7 +136,7 @@ export const COMPS = [
   // sits down, bets, wins, again, again
   C(1276, [13.0, 1.6, 8.9], [10.2, 1.1, 6.2], 42, { d: [-0.3, 0, -0.2], roll: 1.5, subj: ['jagger'], whip: true }),
   C(1316, [11.2, 1.65, 6.35], [10.4, 1.0, 5.32], 34, { d: [0.1, 0, 0.1], roll: -2, macro: true, aim: 'felt', need: { bet: 0.035 }, whip: true }),
-  C(1350, [7.8, 2.6, 10.6], [10.3, 1.3, 5.4], 46, { d: [0.6, 0.2, 0], roll: 1.5, kick: 0.04, subj: ['jagger'] }),
+  C(1350, [7.8, 2.6, 10.6], [10.3, 1.3, 5.4], 46, { d: [0.6, 0.2, 0], roll: 1.5, kick: 0.04, subj: ['jagger'], whip: true }),
   C(1388, [12.7, 1.95, 9.2], [10.5, 1.3, 5.3], 44, { d: [-0.3, 0, 0], roll: -2, kick: 0.04, subj: ['jagger'] }),
   C(1420, [13.4, 2.1, 2.0], [10.4, 1.25, 5.8], 44, { d: [0, 0.2, -0.5], roll: 2, kick: 0.05, subj: ['jagger', 'croupier'] }),
   // by the first night, 350,000 francs; croupiers sweating more than the champagne glasses
@@ -144,7 +144,7 @@ export const COMPS = [
   C(1486, [12.9, 2.25, 10.2], [10.2, 1.85, 5.4], 44, { d: [0.2, 0.3, 0.2], roll: 2, kick: 0.05, subj: ['jagger'], keep: ['plaque'] }),
   C(1540, [11.6, 2.1, 10.4], [10.2, 1.7, 5.2], 46, { d: [0.5, 0, 0], roll: -1.5, subj: ['jagger'], keep: ['plaque'] }),
   C(1578, [12.9, 1.85, 6.9], [11.3, 1.5, 3.85], 40, { d: [-0.2, 0, 0.1], roll: 2, subj: ['croupier'] }),
-  C(1634, [9.6, 1.35, 6.75], [9.05, 1.05, 5.85], 32, { d: [0.15, 0.03, 0.08], roll: -3, macro: true, aim: 'champagneTray', need: { champagneTray: 0.16 } }),
+  C(1634, [9.6, 1.35, 6.75], [9.05, 1.05, 5.85], 32, { d: [0.15, 0.03, 0.08], roll: -3, macro: true, aim: 'champagneTray', need: { champagneTray: 0.16 }, whip: true }),
   // morning: loses, and loses; wait, did the math break?
   C(1691, [7.9, 2.5, 10.4], [10.4, 1.2, 5.2], 44, { d: [0.5, 0, -0.2], roll: 1.5, subj: ['jagger'], whip: true }),
   C(1716, [10.0, 1.85, 7.0], [9.8, 1.1, 5.62], 42, { d: [0.15, 0, 0], roll: -2, macro: true, aim: 'pile', aimTrack: true, aimDolly: 0, need: { pile: 0.08 }, whip: true }),
@@ -182,7 +182,7 @@ export const COMPS = [
   C(2706, [72.6, 1.75, 2.0], [70.8, 1.2, -2.1], 44, { d: [-0.2, 0, -0.2], roll: -2, subj: ['watcher'] }),
   C(2756, [70.9, 2.0, -0.6], [70.4, 2.2, -5.6], 46, { d: [0.1, 0, 0.2], roll: 2, macro: true }),
   C(2806, [71.4, 1.62, -2.42], [70.85, 0.9, -2.7], 36, { d: [0.08, 0, 0.04], roll: -2, macro: true, aim: 'nbWatch', need: { nbWatch: 0.22 } }), // insert: the pencil writes the numbers
-  C(2842, [71.8, 1.75, 1.0], [70.3, 1.2, -2.1], 42, { d: [-0.1, 0, -0.2], roll: 2, subj: ['watcher'], need: { nbWatch: 0.04 } }),
+  C(2842, [71.8, 1.75, 1.0], [70.3, 1.2, -2.1], 42, { d: [-0.1, 0, -0.2], roll: 2, subj: ['watcher'], need: { nbWatch: 0.04 }, whip: true }),
 ];
 // cuts: comps that start on a new set get a hard cut on the word onset only where the set changes and no move can bridge it (≤ 2)
 const CUT = new Set([306, 1965]);
@@ -247,9 +247,6 @@ export const camAt = (f) => {
       avoidHeads(i, p0, mid, pos); const pEnd = pos;
       pos = spline([p0, mid, pos], e); look = lerp3(l0, look, e); fov = lerp(E.fov, fov, fov < E.fov ? e * e : e); // narrowing lags the dolly so faces do not swell mid-move roll = lerp(E.roll, roll, e);
       // never nearer to a face mid-move than at either end of the move (no face swelling during transitions)
-      for (const h of headsAt(i)) { const lim = 0.225 * 1.22 / (0.21 * Math.tan(fov * Math.PI / 360)), d0 = dist(pos, h), vd = [pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]], vl = Math.hypot(...vd) || 1;
-        const toH = [h[0] - pos[0], h[1] - pos[1], h[2] - pos[2]], fwd = -(toH[0] * vd[0] + toH[1] * vd[1] + toH[2] * vd[2]) / vl;
-        if (fwd > 0.2 && d0 < lim) { const push = Math.min(0.9, lim - d0); pos = pos.map((v, k) => v + vd[k] / vl * push); } }
       for (const h of headsAt(i)) { const m = Math.min(dist(p0, h), dist(pEnd, h)) * 0.97, d = dist(pos, h); if (d < m && d > 1e-3) pos = pos.map((v, k) => clamp(h[k] + (v - h[k]) * (m / d), Math.min(p0[k], pEnd[k]) - 0.25, Math.max(p0[k], pEnd[k]) + 0.25)); }
     }
   } else if (P && !CUT.has(A.f)) {

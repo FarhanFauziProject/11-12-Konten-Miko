@@ -155,6 +155,7 @@ export const checkFrame = (ctx, o = DEFAULTS) => {
   // safe area, big enough (projected size / frame height) and not hidden (ctx.keep[i].occl = blocked fraction from the caller's raycasts)
   const props = [];
   for (const k of ctx.keep || []) {
+    if (k.idle) continue; // the object's action is not running on this frame (e.g. between coin tosses)
     const B = basis(cam); let n = 0, inn = 0, x0 = 9, x1 = -9, y0 = 9, y1 = -9, front = 0;
     for (const p of k.pts) { const q = project(cam, p, B, o); n++; if (q.z > 0) { front++; x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
       if (q.z > 0 && q.x >= o.safe.x0 && q.x <= o.safe.x1 && q.y >= o.safe.y0 && q.y <= o.safe.y1) inn++; }

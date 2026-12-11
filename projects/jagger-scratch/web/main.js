@@ -179,6 +179,7 @@ for (const [x, z] of [[-10, 0.5], [0, 0.5], [10, 0.5]]) {
 }
 // tables, wheels, chairs, chip trays
 const wheels = []; // {grp, rotor, ball, frets, hot[]}
+const fretHi = new THREE.Color('#fffbe6');
 const mkWheel = (biased) => {
   const grp = new THREE.Group();
   add(cyl(0.55, 0.5, 0.14, 28), Mx.woodD, 0, 0.0, 0, grp);
@@ -219,7 +220,7 @@ TABLES.forEach(([tx, tz], i) => {
 for (let s = 0; s < 8; s++) for (let h = 0; h < 14; h++) { const m = add(cyl(0.05, 0.05, 0.02, 14), chipCols[(s + h) % 6], 9.6 + (s % 4) * 0.13, 0.96 + h * 0.021, 5.55 + Math.floor(s / 4) * 0.13, world, { cast: false }); m.visible = false; m.userData.ord = s * 14 + h; m.userData.h = h; m.userData.base = [m.position.x, m.position.y, m.position.z]; chips.push(m); }
 // proxies the cameras and the readability gate can aim at (invisible boxes): Jagger's pile and the betting spot on the felt
 const proxy = (x, y, z, sx, sy, sz) => { const g = new THREE.Group(); world.add(g); g.position.set(x, y, z); const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial()); m.visible = false; g.add(m); return g; };
-const jPile = proxy(9.8, 1.1, 5.62, 0.6, 0.3, 0.3), feltMark = proxy(10.4, 1.0, 5.32, 0.3, 0.08, 0.3);
+const pileBox = new THREE.Box3(), jPile = proxy(9.8, 1.1, 5.62, 0.6, 0.3, 0.3), feltMark = proxy(10.4, 1.0, 5.32, 0.3, 0.08, 0.3);
 // 350,000 counter plaque (pops on the word)
 const plaque = sign('350,000 F', 1.6, 0.5, { bg: '#1f7a4a', fg: '#fff3c0' }); place(plaque, 10.1, 2.4, 5.0); plaque.visible = false;
 // champagne tray with condensation (3D drops)
@@ -407,14 +408,14 @@ wrench.visible = false;
 payCoins.forEach((c) => c.scale.setScalar(1.6));
 // named props the camera may not cut (camsafe keep boxes)
 const KEEP = { plaque: () => plaque, chair: () => chair, tiles: () => numTiles, scratch: () => scratchRing, nbT2: () => nbT2.g, nbDesk: () => nbDesk.g, nbWatch: () => nbWatch.g, bet: () => betStack,
-  champagneTray: () => tray, rake: () => rake, pile: () => jPile, wrench: () => wrench.children[0], bolt: () => wrench, /* readability is judged on the handle; the jaw sits inside the bolt mount by design */ frets: () => bias.frets, biasWheel: () => bias.grp, plainWheel: () => plain1.grp,
-  coin: () => { const live = payCoins.filter((c) => c.position.y > -1); if (!live.length) return payCoins[0]; const v = new THREE.Vector3(); return live.reduce((b, c) => { v.copy(c.position).project(camera); const d = v.z < 1 ? Math.hypot(v.x, v.y) : 9; return d < b[1] ? [c, d] : b; }, [live[0], 99])[0]; }, /* the coin the eye follows: the one nearest frame centre */ sacks: () => sacks[0], felt: () => feltMark };
+  champagneTray: () => tray, rake: () => rake, pile: () => { const v = chips.filter((c) => c.visible && c.parent.visible); if (!v.length) return false; pileBox.makeEmpty(); v.forEach((c) => { c.updateWorldMatrix(true, false); pileBox.expandByObject(c); }); const c = pileBox.getCenter(new THREE.Vector3()), z = pileBox.getSize(new THREE.Vector3()); jPile.position.copy(c); jPile.scale.set(Math.max(z.x, 0.05) / 0.6, Math.max(z.y, 0.02) / 0.3, Math.max(z.z, 0.05) / 0.3); jPile.updateWorldMatrix(true, true); return jPile; }, /* the real chips on the felt, not a stand-in */ wrench: () => wrench.children[0], bolt: () => wrench, /* readability is judged on the handle; the jaw sits inside the bolt mount by design */ frets: () => bias.frets, biasWheel: () => bias.grp, plainWheel: () => plain1.grp,
+  coin: () => { const live = payCoins.filter((c) => c.position.y > -1); if (!live.length) return false; /* false = the action is not happening on this frame */ const v = new THREE.Vector3(); return live.reduce((b, c) => { v.copy(c.position).project(camera); const d = v.z < 1 ? Math.hypot(v.x, v.y) : 9; return d < b[1] ? [c, d] : b; }, [live[0], 99])[0]; }, /* the coin the eye follows: the one nearest frame centre */ sacks: () => sacks[0], felt: () => feltMark };
 // aim provider for story.js: world position (bounding-box centre) of a named prop at frame f, world matrices updated first
 const aimBox = new THREE.Box3(); let aimF = null;
-setAim((name, f) => { const o = KEEP[name] && KEEP[name](); if (!o) return null; if (aimF !== f) { worldState(worldAt(f), f); const P = COMPS[compIndex(f)].pos; attachProps(actorsAt(f, T), f, { position: { x: P[0], z: P[2] } }); aimF = f; }
+setAim((name, f) => { if (aimF !== f) { worldState(worldAt(f), f); const P = COMPS[compIndex(f)].pos; attachProps(actorsAt(f, T), f, { position: { x: P[0], z: P[2] } }); aimF = f; } const o = KEEP[name] && KEEP[name](); if (!o) return null;
   o.updateWorldMatrix(true, true); aimBox.setFromObject(o); if (aimBox.isEmpty()) { const v = new THREE.Vector3(); o.getWorldPosition(v); return [v.x, v.y, v.z]; }
   const c = aimBox.getCenter(new THREE.Vector3()); return [c.x, c.y, c.z]; });
-window.aimAt = (n, f) => { const o = KEEP[n] && KEEP[n](); if (!o) return null; worldState(worldAt(f), f); { const P = COMPS[compIndex(f)].pos; attachProps(actorsAt(f, T), f, { position: { x: P[0], z: P[2] } }); } o.updateWorldMatrix(true, true); aimBox.setFromObject(o); return [aimBox.min.toArray().map(v=>+v.toFixed(2)), aimBox.max.toArray().map(v=>+v.toFixed(2))]; };
+window.aimAt = (n, f) => { worldState(worldAt(f), f); { const P = COMPS[compIndex(f)].pos; attachProps(actorsAt(f, T), f, { position: { x: P[0], z: P[2] } }); } const o = KEEP[n] && KEEP[n](); if (!o) return null; o.updateWorldMatrix(true, true); aimBox.setFromObject(o); return [aimBox.min.toArray().map(v=>+v.toFixed(2)), aimBox.max.toArray().map(v=>+v.toFixed(2))]; };
 window.actsAt = (f) => actorsAt(f, T).map((a) => [a.id, +a.x.toFixed(2), +a.y.toFixed(2), +a.z.toFixed(2), a.sit ? 1 : 0]);
 window.occlDbg = (f) => { const { C } = evalFrame(f); const o = wrench.children[0]; tmpBox.setFromObject(o); const c = tmpBox.getCenter(new THREE.Vector3()), e = tmpBox.getSize(new THREE.Vector3()).multiplyScalar(0.3); return [[0,0,0],[1,0,0],[-1,0,0],[0,1,0],[0,0,1]].map(([i,j,k]) => { const sp = [c.x+i*e.x, c.y+j*e.y, c.z+k*e.z]; const d = new THREE.Vector3(sp[0]-C.pos[0], sp[1]-C.pos[1], sp[2]-C.pos[2]), L = d.length(); d.normalize(); ray.set(new THREE.Vector3(...C.pos), d); ray.near = 0.05; ray.far = L - 0.02; const h = ray.intersectObjects(occluders.filter((m) => m.visible && m.parent.visible), false).find((h) => !isPart(h.object, o)); return h ? [h.object.geometry.type, h.distance.toFixed(2), L.toFixed(2), h.object.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(2))] : null; }); };
 
@@ -500,7 +501,7 @@ function worldState(W, f) {
     w.hot.forEach((h) => { h.visible = false; });
     // dividers move every day (stepwise jumps on the beat)
     w.frets.rotation.y = f >= BEAT.frets ? (Math.floor((f - BEAT.frets) / 10) + MO.smooth(clamp(((f - BEAT.frets) % 10) / 6))) * 0.17 : 0; // dividers slide a full pocket each step
-    w.fretM.color.set(sh === 'rebuild' && f >= BEAT.frets && (f - BEAT.frets) % 10 < 3 ? '#fffbe6' : '#d9a944');
+    w.fretM.color.set('#d9a944').lerp(fretHi, sh === 'rebuild' && f >= BEAT.frets ? Math.sin(Math.PI * ((f - BEAT.frets) % 10) / 10) ** 2 * 0.8 : 0); // a soft pulse per slide, no strobe
   });
   if ((sh === 'weeks' && f >= 1187) || (sh === 'scratch' && f >= 2288)) bias.hot.forEach((h, k) => { const p = MO.back(clamp((f - (sh === 'weeks' ? 1187 : 2288) - k * 3) / 8)); h.visible = p > 0.05; h.scale.setScalar(Math.max(0.01, p)); });
   // Jagger's chips grow with each win, disappear when he loses
@@ -512,7 +513,7 @@ function worldState(W, f) {
     const b = c.userData.base, half = c.userData.ord < 56 ? 0 : 1, w = BEAT.lose[half], t = sh === 'loses' ? MO.smooth(ramp(f, w, w + 18)) : 0;
     c.visible = c.userData.ord < n && t < 0.98; c.position.set(b[0] + RAKE_TO[0] * t, b[1], b[2] + RAKE_TO[2] * t); });
   else chips.forEach((c) => { c.visible = false; });
-  { const t = sh === 'loses' ? MO.smooth(ramp(f, BEAT.lose[f >= BEAT.lose[1] - 4 ? 1 : 0], BEAT.lose[f >= BEAT.lose[1] - 4 ? 1 : 0] + 18)) : 0; jPile.position.set(9.8 + RAKE_TO[0] * t, 1.1, 5.62 + RAKE_TO[2] * t); }
+  // the pile proxy is fitted to the visible chips in KEEP.pile
   plaque.visible = sh === 'night' && f >= 1491; if (plaque.visible) { const p = MO.back(clamp((f - 1491) / 12)); plaque.scale.setScalar(Math.max(0.01, p)); plaque.position.y = 2.4 + 0.05 * Math.sin(f * 0.1); }
   // condensation drops slide down the glasses
   drops.forEach((d) => { d.position.y = d.userData.y0 - ((f * 0.004 + d.userData.k * 0.07) % 0.16); });
@@ -785,7 +786,7 @@ const objectBetween = (from, to) => {
 };
 // keep/need props: 8 bbox corners + how much of the prop is hidden (raycast against solid meshes + actor cards in front)
 const isPart = (hit, o) => { for (let q = hit; q; q = q.parent) if (q === o) return true; return false; };
-const keepBoxes = (comp, C, acts) => [...new Set([...(comp.keep || []), ...Object.keys(comp.need || {})])].map((name) => { const o = KEEP[name] && KEEP[name](); if (!o || !o.visible) return null; o.updateWorldMatrix(true, true); tmpBox.setFromObject(o); if (tmpBox.isEmpty()) return null;
+const keepBoxes = (comp, C, acts) => [...new Set([...(comp.keep || []), ...Object.keys(comp.need || {})])].map((name) => { const o = KEEP[name] && KEEP[name](); if (o === false) return { name, idle: true }; if (!o || !o.visible) return null; o.updateWorldMatrix(true, true); tmpBox.setFromObject(o); if (tmpBox.isEmpty()) return null;
   const a = tmpBox.min, b = tmpBox.max, pts = []; for (const x of [a.x, b.x]) for (const y of [a.y, b.y]) for (const z of [a.z, b.z]) pts.push([x, y, z]);
   let occl = 0;
   if (C) { const c = tmpBox.getCenter(new THREE.Vector3()), e = tmpBox.getSize(new THREE.Vector3()).multiplyScalar(0.3), samples = o.isMesh && o.geometry ? (() => { o.geometry.computeBoundingBox(); const lb = o.geometry.boundingBox, lc = lb.getCenter(new THREE.Vector3()), le = lb.getSize(new THREE.Vector3()).multiplyScalar(0.3); // sample inside the mesh's own oriented box, not the empty corners of its world box

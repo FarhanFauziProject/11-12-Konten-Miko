@@ -52,3 +52,16 @@ Every mistake that has already happened once, so it never happens twice.
 - **Skipping the gate.** "Go" means run the checklist first, then ship.
 - **EEVEE "Shadow buffer full".** Too many shadow-casting lamps on a 6 GB GPU. Raise `shadow_pool_size`, halve `shadow_resolution_scale`,
   and let only key lights cast shadows.
+
+## G8 review (jagger-scratch, Dec 2026): visual glitch correction
+- A ChatGPT frame review found faces cut off, lenses inside heads, cameras through tables, standing "seated" actors, teleporting extras,
+  captions on faces and narration verbs with no action. Root cause: cameras placed by hand and checked on a few stills only.
+- The fix lives in the engine (RULEBOOK 52–53):
+  - camsafe.js plus camsolve/qa_frames run over every frame; caption_safe.py places captions;
+  - real sit poses, `travel()` walks, persistent ids, hand-attached props.
+- Learned along the way:
+  - a partial solve must not wipe the other corrections (camsolve now merges);
+  - a hard-cut composition must not run an arrival spline from the previous set (it flew the camera through the mill);
+  - an FOV narrowing faster than the dolly swells faces mid-move;
+  - a croupier standing straight behind the hero reads as a two-headed character;
+  - push direction decides whether two walkers' paths cross; flip the blocking rather than nudge the camera.

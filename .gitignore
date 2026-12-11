@@ -7,3 +7,5 @@ out/
 *.mp3
 *.mp4
 __pycache__/
+frames_*/
+projects/*/preview/

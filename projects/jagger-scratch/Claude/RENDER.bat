@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 rem ==== set these two per video ====
 set LAST=2889
-set NAME=jagger-scratch_v1
+set NAME=jagger-scratch_v2_G8
 rem =================================
 where node >nul 2>nul || (echo Node.js is missing. Install the LTS version from nodejs.org, then run this again. & pause & exit /b)
 where ffmpeg >nul 2>nul || (echo ffmpeg is missing. Open Command Prompt and run: winget install ffmpeg   then run this again. & pause & exit /b)

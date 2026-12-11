@@ -113,6 +113,7 @@ Every video must pass the **PRE-DELIVERY CHECKLIST** at the bottom before anythi
 - [ ] Audio: one voice take, compressed, music ~20 dB under, ~8 SFX per 10 s at ~-12 dB, -14 LUFS, no clipped words
 - [ ] Ending = spectacle + reaction/sign, cut ~0.3 s after the last word
 - [ ] Output named so nothing old is overwritten
+- [ ] Camera safety gate: `camsolve.mjs` + `qa_frames.mjs` show 0 critical issues in held frames, and `caption_safe.py` shows 0 caption-face overlaps (52–53)
 
 ## 48. Nothing ships without the full gate
 Before any RENDER.bat goes to the PC:
@@ -145,3 +146,37 @@ Never reuse a music track from a previous video. Keep a music log (video → tra
 ## 51. Every camera key stays inside the set
 A camera fitted to "include everyone" can fly backwards through a wall or above a ceiling. Clamp every camera key inside the set's
 walls and ceiling, and scan every frame for it before rendering.
+
+## 52. Camera safety gate (G8): every frame is solved and checked by machine
+Hand-placed cameras failed review over and over (faces cut off, lenses inside heads, cameras inside tables, captions covering faces).
+Every project now runs the reusable camera-safety system in `engine/web/camsafe.js`:
+- Every composition in `COMPS` names its principals (`subj`) or is flagged `macro`, `wide` or `closeup`. `keep: [...]` lists props that
+  must stay readable. `track`/`dolly` make the camera follow an actor. `whip: true` marks an in-set time jump.
+- `node tools/camsolve.mjs <project>/web` tests EVERY frame of every composition: arrival spline, drift, tracking, handheld noise and kicks.
+  It nudges each composition (pan/tilt/dolly/truck/pedestal/fov; widening the FOV is the most heavily penalised fix) and writes `camfix.js`.
+  A partial solve (`… web 1716,2046`) keeps the other corrections.
+- `node tools/qa_frames.mjs <project>/web qa.json` writes the per-frame report:
+  - faces;
+  - principal missing, cropped, too big or too small;
+  - extra face cropped or too big; heads stacking; foreground hog;
+  - occlusion by an actor or an object; camera out of the set or inside an object; keep-prop cropped;
+  - unsupported sit, feet below the floor, floating;
+  - teleport; actors intersecting; carried prop detached.
+- Thresholds (DEFAULTS):
+  - principal face ≤ 22 % of the screen height (≤ 32 % on an approved `closeup`); extras ≤ 16 %;
+  - lens ≥ 0.35 m from any face;
+  - faces inside the safe area x ±0.9, y −0.86…0.84.
+- Arrival moves bend around heads (`avoidHeads`). They never come nearer to a face than at either end of the move, and the FOV narrows only after the dolly.
+- An extra walking in or out across the frame edge is an entrance, not a crop. A standing extra cut by the edge is a defect.
+- Hard cuts only where no move can bridge a set change (≤ 2); every other set change is a whip.
+- **Gate:** before any preview or RENDER.bat, `qa_frames` must show 0 critical issues in held frames. Any transition blip must be listed
+  by frame in the review package; never call it PASS.
+- Then `python3 tools/caption_safe.py captions.ass qa.json captions_safe.ass capqa.json --words work/words_fixed.json --audio Raw/mix.wav`
+  must report `caption_face_overlap_frames: 0` and no clipped words. Burn `captions_safe.ass`, not the raw one.
+
+## 53. Bodies obey the set
+- Seated means a real `pose: 'sit'` on a seat anchor (`SEATS`/`STOOL`) with a crouch-in (sitDown) and a stand-up (standUp). Never `sit ? 'stand' : 'stand'`.
+- Walks use `travel()`: the stride phase is locked to the distance covered, so feet never skate. Keep the speed ≤ 0.12 m per frame unless running is in the script.
+- Actor ids persist across shots (no teleporting extras). Carried props hang on the actor's hand (attachProps) and never lerp on their own.
+- Two actors' walk paths must not cross in the same frames; check `actors_intersect` = 0.
+- Every narration verb gets a readable physical action on screen (pays → coins change hands, records → pencil moves on a notebook, swaps → the wheels are carried).

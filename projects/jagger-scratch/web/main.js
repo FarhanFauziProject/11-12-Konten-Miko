@@ -1,7 +1,10 @@
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, WHIPS, BEAT, TABLES, WHEEL } from './story.js';
+import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt, WHIPS, BEAT, TABLES, WHEEL, STOOL, SEATS, homeChairX, chairWob, swapState, PAY, COMPS, compIndex, setCamFix } from './story.js';
+import { CAMFIX } from './camfix.js';
+import * as CS from './camsafe.js';
+setCamFix(CAMFIX);
 import { M as MO, clamp, lerp, ramp } from './motion.js';
 
 const W = 1080, H = 1920;
@@ -184,15 +187,15 @@ const mkWheel = (biased) => {
   add(cyl(0.44, 0.44, 0.04, 37), [Mx.woodD, toon({ map: ctex(wheelTex) }), Mx.woodD], 0, 0, 0, rotor, { cast: false });
   const turret = add(new THREE.ConeGeometry(0.08, 0.16, 12), Mx.gold, 0, 0.1, 0, rotor); add(sph(0.035), Mx.gold, 0, 0.19, 0, rotor);
   for (let i = 0; i < 4; i++) { const arm_ = add(cyl(0.012, 0.012, 0.22, 6), Mx.gold, Math.cos(i * Math.PI / 2) * 0.1, 0.12, Math.sin(i * Math.PI / 2) * 0.1, rotor); arm_.rotation.z = Math.PI / 2; arm_.rotation.y = -i * Math.PI / 2; }
-  const frets = new THREE.Group(); frets.position.y = 0.035; rotor.add(frets);
-  for (let i = 0; i < 37; i++) { const a = i / 37 * Math.PI * 2, f = add(new THREE.BoxGeometry(0.008, 0.025, 0.09), Mx.gold, Math.cos(a) * 0.36, 0, Math.sin(a) * 0.36, frets, { cast: false }); f.rotation.y = -a; }
+  const frets = new THREE.Group(); frets.position.y = 0.035; rotor.add(frets); const fretM = toon({ color: '#d9a944' });
+  for (let i = 0; i < 37; i++) { const a = i / 37 * Math.PI * 2, f = add(new THREE.BoxGeometry(0.008, 0.025, 0.09), fretM, Math.cos(a) * 0.36, 0, Math.sin(a) * 0.36, frets, { cast: false }); f.rotation.y = -a; }
   const hot = [];
   for (let i = 0; i < 37; i++) if (HOT.includes(ORDER[i])) { const a = (i + 0.5) / 37 * Math.PI * 2, h = add(new THREE.BoxGeometry(0.05, 0.02, 0.07), emis('#ffe05a'), Math.cos(a) * 0.4, 0.03, -Math.sin(a) * 0.4, rotor, { cast: false }); h.rotation.y = a; h.visible = false; hot.push(h); }
   const ball = add(sph(0.026, 12, 10), Mx.white, 0.48, 0.1, 0, grp, { cast: false });
   let scratch = null;
-  if (biased) { scratch = add(new THREE.BoxGeometry(0.16, 0.012, 0.012), Mx.black, 0.36, 0.075, 0.38, grp, { cast: false }); scratch.rotation.y = 0.8; scratch.rotation.z = 0.1;
-    add(new THREE.BoxGeometry(0.06, 0.012, 0.01), Mx.black, 0.3, 0.075, 0.42, grp, { cast: false }).rotation.y = 0.3; }
-  return { grp, rotor, ball, frets, hot, scratch };
+  if (biased) { scratch = add(new THREE.BoxGeometry(0.2, 0.014, 0.018), toon({ color: '#f6f1e2' }), 0.36, 0.076, 0.38, grp, { cast: false }); scratch.rotation.y = 0.8; scratch.rotation.z = 0.06;
+    add(new THREE.BoxGeometry(0.08, 0.014, 0.014), toon({ color: '#f6f1e2' }), 0.29, 0.076, 0.43, grp, { cast: false }).rotation.y = 0.3; }
+  return { grp, rotor, ball, frets, hot, scratch, fretM };
 };
 const chips = []; // pool of chip meshes on T6 (Jagger's pile)
 const chipCols = ['#c0392b', '#2f6fb5', '#f2c14e', '#2f9a5a', '#f4f2ec', '#6b3c8f'].map((c) => toon({ color: c }));
@@ -213,9 +216,9 @@ TABLES.forEach(([tx, tz], i) => {
   const w = mkWheel(i === 5); w.home = i; world.add(w.grp); w.grp.position.set(...WHEEL(i)); wheels.push(w);
 });
 // Jagger's chip pile (T6, player side)
-for (let s = 0; s < 8; s++) for (let h = 0; h < 14; h++) { const m = add(cyl(0.05, 0.05, 0.02, 14), chipCols[(s + h) % 6], 9.6 + (s % 4) * 0.13, 0.96 + h * 0.021, 5.55 + Math.floor(s / 4) * 0.13, world, { cast: false }); m.visible = false; m.userData.ord = s * 14 + h; m.userData.h = h; chips.push(m); }
+for (let s = 0; s < 8; s++) for (let h = 0; h < 14; h++) { const m = add(cyl(0.05, 0.05, 0.02, 14), chipCols[(s + h) % 6], 9.6 + (s % 4) * 0.13, 0.96 + h * 0.021, 5.55 + Math.floor(s / 4) * 0.13, world, { cast: false }); m.visible = false; m.userData.ord = s * 14 + h; m.userData.h = h; m.userData.base = [m.position.x, m.position.y, m.position.z]; chips.push(m); }
 // 350,000 counter plaque (pops on the word)
-const plaque = sign('350,000 F', 1.6, 0.5, { bg: '#1f7a4a', fg: '#fff3c0' }); place(plaque, 10.1, 1.9, 5.4); plaque.visible = false;
+const plaque = sign('350,000 F', 1.6, 0.5, { bg: '#1f7a4a', fg: '#fff3c0' }); place(plaque, 10.1, 2.4, 5.0); plaque.visible = false;
 // champagne tray with condensation (3D drops)
 const tray = new THREE.Group(); place(tray, 9.05, 0.97, 5.85); add(cyl(0.28, 0.28, 0.02, 24), Mx.steel, 0, 0, 0, tray, { cast: false });
 const drops = [];
@@ -228,7 +231,7 @@ for (let i = 0; i < 9; i++) { const b = add(cyl(0.07, 0.07, 0.38, 10), toon({ co
 const desk = new THREE.Group(); place(desk, -16, 0, -9.4); add(new THREE.BoxGeometry(2.2, 0.08, 1.0), Mx.wood, 0, 0.82, 0, desk); for (const [x, z] of [[-1, -0.4], [1, -0.4], [-1, 0.4], [1, 0.4]]) add(new THREE.BoxGeometry(0.08, 0.8, 0.08), Mx.woodD, x, 0.4, z, desk);
 const notebooks = []; for (let i = 0; i < 18; i++) { const nb = add(new THREE.BoxGeometry(0.32, 0.035, 0.24), toon({ color: ['#7a2b2b', '#2f5d8a', '#3d6a3a', '#c9862f'][i % 4] }), 0.4 + (i % 3) * 0.36, 0.88 + Math.floor(i / 3) * 0.037, -0.1 + (i % 2) * 0.05, desk); nb.rotation.y = (R0() - 0.5) * 0.4; notebooks.push(nb); }
 add(cyl(0.12, 0.16, 0.05, 12), Mx.brass, -0.8, 0.88, -0.2, desk); add(cyl(0.015, 0.015, 0.5, 6), Mx.brass, -0.8, 1.13, -0.2, desk); add(new THREE.ConeGeometry(0.2, 0.18, 14, 1, true), toon({ color: '#2f7a4a', side: THREE.DoubleSide }), -0.8, 1.42, -0.2, desk); add(sph(0.06), emis('#fff0b0'), -0.8, 1.36, -0.2, desk);
-add(new THREE.BoxGeometry(0.5, 0.9, 0.5), Mx.woodD, 0, 0.45, 0.8, desk); // chair seat
+{ const ch = new THREE.Group(); place(ch, ...SEATS.desk().map((v, k) => (k === 1 ? 0 : v))); add(new THREE.BoxGeometry(0.52, 0.06, 0.5), Mx.woodD, 0, 0.47, 0, ch); add(new THREE.BoxGeometry(0.52, 0.55, 0.05), Mx.woodD, 0, 0.75, -0.25, ch); for (const [x, z] of [[-0.22, -0.2], [0.22, -0.2], [-0.22, 0.2], [0.22, 0.2]]) add(new THREE.BoxGeometry(0.05, 0.45, 0.05), Mx.woodD, x, 0.22, z, ch); } // desk chair
 const calendar = new THREE.Group(); place(calendar, -16, 2.8, -11.9);
 const calPage = (txt, sub) => cv(256, 320, (g) => { g.fillStyle = '#fbf6e8'; g.fillRect(0, 0, 256, 320); g.fillStyle = '#b52a32'; g.fillRect(0, 0, 256, 80); g.fillStyle = '#fff'; g.font = '900 40px Georgia'; g.textAlign = 'center'; g.fillText(sub, 128, 56); g.fillStyle = '#26242a'; g.font = '900 110px Georgia'; g.fillText(txt, 128, 220); });
 add(new THREE.BoxGeometry(1.5, 1.9, 0.06), toon({ map: ctex(calPage('WEEKS', 'LATER')) }), 0, 0, 0, calendar, { cast: false });
@@ -344,6 +347,105 @@ const drawMonitor = (m, f) => { const g = m.can.getContext('2d'); g.fillStyle = 
 // ---------- per-frame world state ----------
 const bias = wheels[5], plain1 = wheels[0];
 const lerpV = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+// ================= STORY PROPS (real 3D; every important verb has a physical action) =================
+// --- open notebooks that fill with numbers as the wheel spins (T2 clerk, Jagger's desk, the modern watcher) ---
+const NUMSEQ = (seed, hot) => { const r = P.rng(seed), out = []; for (let i = 0; i < 60; i++) out.push(hot && r() < 0.45 ? HOT[Math.floor(r() * 9)] : Math.floor(r() * 37)); return out; };
+const mkNotebook = (x, y, z, ry, seed, hot) => {
+  const can = document.createElement('canvas'); can.width = 512; can.height = 360; const t = ctex(can);
+  const g = new THREE.Group(); place(g, x, y, z, ry);
+  add(new THREE.BoxGeometry(0.46, 0.014, 0.32), Mx.woodD, 0, 0, 0, g, { cast: false });
+  const page = add(new THREE.PlaneGeometry(0.44, 0.3), toon({ map: t }), 0, 0.009, 0, g, { cast: false }); page.rotation.x = -Math.PI / 2; page.userData.noOutline = true;
+  const flip = add(new THREE.PlaneGeometry(0.21, 0.3), toon({ color: '#fbf6e8', side: THREE.DoubleSide }), 0, 0.012, 0, g, { cast: false }); flip.geometry.translate(0.105, 0, 0); flip.rotation.x = -Math.PI / 2; flip.visible = false;
+  const pencil = new THREE.Group(); g.add(pencil); add(cyl(0.007, 0.007, 0.15, 6), toon({ color: '#f2c14e' }), 0, 0.075, 0, pencil, { cast: false }); add(new THREE.ConeGeometry(0.007, 0.02, 6), toon({ color: '#3a2a22' }), 0, -0.01, 0, pencil, { cast: false }).rotation.x = Math.PI;
+  const nums = NUMSEQ(seed, hot); let drawn = -1;
+  const slot = (k) => { const pg = k < 14 ? 0 : 1, row = k % 14, col = Math.floor(row / 7); return [(pg ? 0.03 : -0.2) + col * 0.085, -0.12 + (row % 7) * 0.037]; };
+  return { g, flip, pencil, slot, set(n, writing) {
+    n = Math.max(0, Math.min(28, n)); const key = n * 10 + Math.round(writing * 9);
+    if (key !== drawn) { drawn = key; const c = can.getContext('2d'); c.fillStyle = '#fbf6e8'; c.fillRect(0, 0, 512, 360); c.fillStyle = '#e8dcc0'; c.fillRect(252, 0, 8, 360);
+      c.strokeStyle = '#a8c8e8'; c.lineWidth = 2; for (let l = 0; l < 8; l++) { c.beginPath(); c.moveTo(10, 30 + l * 44); c.lineTo(502, 30 + l * 44); c.stroke(); }
+      c.font = '900 34px Georgia, serif'; c.textAlign = 'left';
+      for (let k = 0; k < n; k++) { const [sx, sy] = slot(k), px = (sx + 0.22) / 0.44 * 512, py = (sy + 0.15) / 0.3 * 360; const v = nums[k]; c.fillStyle = HOT.includes(v) && hot ? '#b52a32' : '#1d1b22';
+        const txt = String(v), frac = k === n - 1 ? writing : 1; c.save(); c.beginPath(); c.rect(px - 4, py - 34, 60 * frac + 4, 44); c.clip(); c.fillText(txt, px, py); c.restore(); }
+      t.needsUpdate = true; }
+    const [sx, sy] = slot(Math.max(0, n - 1)); pencil.position.set(sx + 0.03 + 0.04 * writing, 0.03 + 0.012 * Math.abs(Math.sin(writing * 12)), sy); pencil.rotation.set(0.35, 0, -0.5); } };
+};
+const nbT2 = mkNotebook(0.9, 0.958, -3.36, 0, 11, false);
+const nbDesk = mkNotebook(-15.55, 0.875, -9.12, 0.15, 23, true);
+const nbWatch = mkNotebook(70.55, 0.885, -2.7, 0, 37, true);
+// --- the six coins the engineer tosses to his clerks ---
+const payCoins = PAY.map(() => add(cyl(0.075, 0.075, 0.016, 18), Mx.gold, 0, -5, 0, world, { cast: false }));
+// --- a bet stack (hand -> felt), the croupier's payout pile, and a real rake ---
+const betStack = new THREE.Group(); world.add(betStack); for (let k = 0; k < 5; k++) add(cyl(0.05, 0.05, 0.02, 14), chipCols[k % 6], 0, k * 0.021, 0, betStack, { cast: false });
+const payPile = new THREE.Group(); world.add(payPile); for (let s = 0; s < 3; s++) for (let h = 0; h < 6; h++) add(cyl(0.05, 0.05, 0.02, 14), chipCols[(s + h) % 6], (s - 1) * 0.11, h * 0.021, 0, payPile, { cast: false });
+const rake = new THREE.Group(); world.add(rake); add(cyl(0.012, 0.012, 1.2, 6), Mx.woodD, 0, 0, 0.6, rake, { cast: false }).rotation.x = Math.PI / 2; add(new THREE.BoxGeometry(0.34, 0.04, 0.03), Mx.woodD, 0, 0, 0, rake, { cast: false });
+// --- nine number tiles that pop over the lopsided wheel ---
+const numTiles = new THREE.Group(); world.add(numTiles);
+HOT.forEach((n, k) => { const c = cv(128, 128, (g) => { g.fillStyle = '#ffe05a'; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#3a2a1e'; g.lineWidth = 10; g.strokeRect(5, 5, 118, 118); g.fillStyle = '#b52a32'; g.font = '900 78px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 64, 70); });
+  const m = add(new THREE.BoxGeometry(0.17, 0.17, 0.03), [Mx.woodD, Mx.woodD, Mx.woodD, Mx.woodD, toon({ map: ctex(c) }), Mx.woodD], 0, 0, 0, numTiles, { cast: false }); m.userData.k = k; });
+// --- the scratch: a pulsing ring around the gouge so the eye finds it ---
+const scratchRing = add(new THREE.TorusGeometry(0.085, 0.009, 8, 28), emis('#ffe05a'), 0.35, 0.082, 0.39, bias0(), { cast: false }); scratchRing.rotation.x = -Math.PI / 2; scratchRing.visible = false;
+function bias0() { return wheels[5].grp; }
+// --- money sacks for the walk-out ---
+const sackTex = cv(256, 256, (g) => { g.fillStyle = '#d8c08a'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#2f7a4a'; g.font = '900 150px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('F', 128, 140); });
+const mkSack = (s) => { const g = new THREE.Group(); world.add(g); const b = add(sph(0.3, 18, 14), toon({ map: ctex(sackTex) }), 0, 0, 0, g); b.scale.set(1, 1.1, 0.85); b.rotation.y = -Math.PI / 2;
+  add(cyl(0.08, 0.14, 0.14, 12), toon({ color: '#c9ad74' }), 0, 0.36, 0, g); add(new THREE.TorusGeometry(0.09, 0.02, 6, 14), toon({ color: '#7a4a2a' }), 0, 0.32, 0, g).rotation.x = Math.PI / 2; g.scale.setScalar(s); g.visible = false; return g; };
+const sacks = [mkSack(1.15), mkSack(0.85), mkSack(0.85)];
+// --- office chairs in the watch room (the watchers sit on real seats) ---
+for (const k of ['watch1', 'watch2']) { const [x, y, z] = SEATS[k](), g = new THREE.Group(); place(g, x, 0, z); add(cyl(0.28, 0.28, 0.08, 18), Mx.black, 0, y - 0.04, 0, g); add(new THREE.BoxGeometry(0.5, 0.55, 0.07), Mx.black, 0, y + 0.3, -0.28, g); add(cyl(0.035, 0.035, y - 0.1, 8), Mx.steel, 0, (y - 0.1) / 2 + 0.06, 0, g);
+  for (let i = 0; i < 5; i++) { const l = add(new THREE.BoxGeometry(0.04, 0.04, 0.32), Mx.steel, Math.sin(i * 1.257) * 0.16, 0.05, Math.cos(i * 1.257) * 0.16, g); l.rotation.y = i * 1.257; } }
+
+// named props the camera may not cut (camsafe keep boxes)
+const KEEP = { plaque: () => plaque, chair: () => chair, tiles: () => numTiles, scratch: () => scratchRing, nbT2: () => nbT2.g, nbDesk: () => nbDesk.g, nbWatch: () => nbWatch.g, bet: () => betStack };
+
+function updateProps(sh, f) {
+  // notebooks: one number per spin (24 f), the pencil writes it
+  const spin = (f0) => { const t = Math.max(0, f - f0); return [Math.floor(t / 24) + 1, clamp((t % 24) / 10)]; };
+  if (f >= 706) { const [n, w] = spin(706); nbT2.set(n, w); } else nbT2.set(0, 0);
+  nbDesk.set(28, 1); nbDesk.flip.visible = sh === 'weeks' && f < 1112; if (nbDesk.flip.visible) nbDesk.flip.rotation.z = Math.PI * MO.smooth(clamp(((f - 1026) % 24) / 14)); nbDesk.pencil.visible = false;
+  if (f >= BEAT.write) { const [n, w] = spin(BEAT.write - 48); nbWatch.set(n, w); } else nbWatch.set(6, 1);
+  // pay coins arc from the engineer's hand to each clerk
+  payCoins.forEach((c, k) => { const p = PAY[k], t = (f - p.f0) / (p.f1 - p.f0); if (sh !== 'hook' || t < 0 || t > 1) { c.position.y = -5; return; }
+    const st = STOOL(p.i, 2), a = [-3.1, 1.45, 8.7], b = [st[0] - 0.25, 1.75, st[2]]; c.position.set(lerp(a[0], b[0], t), lerp(a[1], b[1], t) + 1.1 * Math.sin(t * Math.PI), lerp(a[2], b[2], t)); c.rotation.set(f * 0.6, 0, f * 0.3); });
+  // bet: hand -> felt, waits, then rides the payout to Jagger's pile
+  betStack.visible = false; payPile.visible = false; rake.visible = false;
+  const pileAt = [9.85, 0.975, 5.6], felt = [10.4, 0.975, 5.32], crHand = [11.25, 1.12, 4.05];
+  if (sh === 'bets' || sh === 'night') BEAT.bets.forEach((b, k) => {
+    const w = BEAT.wins[k]; if (f < b || f >= w + 18) return; betStack.visible = true;
+    const hand = k === 0 ? [10.25, 1.12, 6.2] : [10.35, 1.25, 6.7], t = clamp((f - b) / 12), tp = clamp((f - w - 2) / 16);
+    if (f < w + 2) betStack.position.set(lerp(hand[0], felt[0], t), lerp(hand[1], felt[1], t) + 0.25 * Math.sin(t * Math.PI), lerp(hand[2], felt[2], t));
+    else betStack.position.set(...lerpV(felt, pileAt, MO.smooth(tp)));
+  });
+  const rakeAt = (head) => { rake.visible = true; rake.position.set(...head); rake.lookAt(crHand[0], crHand[1], crHand[2]); };
+  if (sh === 'bets' || sh === 'night') for (const w of BEAT.wins.slice(0, 3)) if (f >= w + 2 && f < w + 20) {
+    const t = MO.smooth(clamp((f - w - 2) / 16)), p = lerpV([10.95, 0.975, 4.45], pileAt, t); payPile.visible = t < 0.98; payPile.position.set(...p); rakeAt([p[0] + 0.12, 1.0, p[2] - 0.14]); }
+  if (sh === 'loses') for (const w of BEAT.lose) if (f >= w - 2 && f < w + 20) { const t = MO.smooth(ramp(f, w, w + 18)); rakeAt([9.75 + 1.1 * t, 1.0, 5.75 - 1.15 * t]); }
+  // nine numbers pop over the wheel, one by one
+  numTiles.visible = sh === 'weeks' && f >= 1187; if (numTiles.visible) { const c = bias.grp.position; numTiles.children.forEach((m) => { const k = m.userData.k, a = -1.05 + k * 0.2625, p = MO.back(clamp((f - 1187 - k * 4) / 8));
+    m.position.set(c.x + Math.sin(a) * 0.62, c.y + 0.42 + Math.cos(a) * 0.22 + 0.02 * Math.sin(f * 0.2 + k), c.z + 0.05); m.scale.setScalar(Math.max(0.01, p)); m.rotation.set(0, 0, 0.1 * Math.sin(f * 0.1 + k)); }); }
+  // scratch ring pulses while we look at it
+  scratchRing.visible = sh === 'scratch' && f >= 2218 && f < 2300; if (scratchRing.visible) scratchRing.scale.setScalar(1 + 0.25 * Math.sin((f - 2218) * 0.4));
+}
+
+// props that hang on an actor (wheels carried in the swap, money sacks): placed in front of the card, toward the camera
+function attachProps(list, f, cam) {
+  const toCam = (a) => { const dx = cam.position.x - a.x, dz = cam.position.z - a.z, l = Math.hypot(dx, dz) || 1; return [dx / l, dz / l]; };
+  const byId = (id) => list.find((a) => a.id === id);
+  const sh = shotAt(f).id;
+  if (sh === 'swap') {
+    const s = swapState(f);
+    const hang = (w, act, from, to) => {
+      if (!act || !s.carry) return;
+      const [cx, cz] = toCam(act), held = [act.x + cx * 0.42, 1.18, act.z + cz * 0.42];
+      const p = f < BEAT.swap[1] ? lerpV(from, held, s.up) : f >= BEAT.swap[2] ? lerpV(held, to, s.down) : held;
+      w.grp.position.set(...p); const tilt = 0.55 * (f < BEAT.swap[1] ? s.up : 1 - s.down);
+      w.grp.rotation.set(-tilt * cz, 0, tilt * cx);
+    };
+    hang(bias, byId('croupier'), WHEEL(5), WHEEL(0)); hang(plain1, byId('croupier2'), WHEEL(0), WHEEL(5));
+  }
+  sacks.forEach((g) => { g.visible = false; });
+  if (sh === 'out') [['jagger', 0.75, 0.4], ['clerk2', 1.15, 0], ['clerk4', 1.15, 0]].forEach(([id, h, side], k) => { const a = byId(id); if (!a) return;
+    const [cx, cz] = toCam(a); sacks[k].visible = true; sacks[k].position.set(a.x + cx * 0.4 - cz * side, a.y + h + 0.03 * Math.sin(f * 0.5 + k), a.z + cz * 0.4 + cx * side); sacks[k].rotation.y = Math.atan2(cx, cz) + Math.PI / 2; });
+}
 function worldState(W, f) {
   const sh = W.shot, t30 = f / 30;
   // windows follow the light
@@ -353,31 +455,39 @@ function worldState(W, f) {
   chands.forEach((c, i) => { c.rotation.z = 0.015 * Math.sin(f * 0.04 + i); c.rotation.x = 0.01 * Math.sin(f * 0.033 + i * 2); });
   [...palms, ...plazaPalms].forEach((p, i) => { p.userData.crown.rotation.y = 0.05 * Math.sin(f * 0.05 + i); p.userData.crown.rotation.z = 0.04 * Math.sin(f * 0.07 + i * 1.7); });
   // wheel positions: biased wheel starts on T6; swapped with T1 overnight
-  const sw = clamp((f - BEAT.swap[0]) / (BEAT.swap[1] - BEAT.swap[0]));
-  const ease = sw * sw * (3 - 2 * sw);
-  const lift = (t) => Math.sin(t * Math.PI) * 0.75;
+  // (while they are carried, attachProps() hangs the two wheels on the croupiers' hands)
+  bias.grp.rotation.set(0, 0, 0); plain1.grp.rotation.set(0, 0, 0);
   if (f < BEAT.swap[0]) { bias.grp.position.set(...WHEEL(5)); plain1.grp.position.set(...WHEEL(0)); }
-  else if (f < BEAT.swap[1]) { const a = lerpV(WHEEL(5), WHEEL(0), ease), b = lerpV(WHEEL(0), WHEEL(5), ease); a[1] += lift(ease); b[1] += lift(ease); bias.grp.position.set(...a); plain1.grp.position.set(...b); }
   else { bias.grp.position.set(...WHEEL(0)); plain1.grp.position.set(...WHEEL(5)); }
-  bias.grp.rotation.z = f >= BEAT.swap[0] && f < BEAT.swap[1] ? 0.3 * Math.sin(ease * Math.PI) : 0;
   wheels.forEach((w, i) => {
     const slow = (sh === 'weeks' && f > 1112) || (sh === 'scratch' && f > 2222) || (sh === 'rebuild' && f > 2452 && f < 2488);
     const spin = slow ? 0.02 : 0.09 + i * 0.006;
     w.rotor.rotation.y = f * spin + i;
+    // the lopsided wheel visibly wobbles on its spindle (strongly in the close-ups)
+    const wobA = w === bias ? (sh === 'weeks' && f >= 1112 ? 0.075 : 0.025) : 0;
+    w.rotor.rotation.x = wobA * Math.sin(f * 0.35); w.rotor.rotation.z = wobA * Math.cos(f * 0.35);
+    // "rebuilds every wheel": croupiers lift the rotor out of the bowl, turn it, drop it back (T1, then T2)
+    const rb = w === bias ? 0 : i === 1 ? 12 : -1;
+    if (rb >= 0 && sh === 'rebuild') { const [r0, r1] = BEAT.rebuild, up = MO.smooth(ramp(f, r0 + rb, r0 + rb + 10)) * (1 - MO.smooth(ramp(f, r1 + rb - 10, r1 + rb)));
+      w.rotor.position.y = 0.08 + 0.42 * up; w.rotor.rotation.x += 0.45 * up; w.rotor.rotation.y += up * (f - r0) * 0.05; } else w.rotor.position.y = 0.08;
     const ba = -f * (slow ? 0.05 : 0.21) + i * 1.3, br = 0.48 - 0.1 * clamp(((f + i * 37) % 160) / 160);
     w.ball.position.set(Math.cos(ba) * br, 0.1 + 0.01 * Math.sin(f * 0.9 + i), Math.sin(ba) * br);
     w.hot.forEach((h) => { h.visible = false; });
     // dividers move every day (stepwise jumps on the beat)
     w.frets.rotation.y = f >= BEAT.frets ? Math.floor((f - BEAT.frets) / 10) * 0.17 : 0;
+    w.fretM.color.set(sh === 'rebuild' && f >= BEAT.frets && (f - BEAT.frets) % 10 < 3 ? '#fffbe6' : '#d9a944');
   });
   if ((sh === 'weeks' && f >= 1187) || (sh === 'scratch' && f >= 2288)) bias.hot.forEach((h, k) => { const p = MO.back(clamp((f - (sh === 'weeks' ? 1187 : 2288) - k * 3) / 8)); h.visible = p > 0.05; h.scale.setScalar(Math.max(0.01, p)); });
   // Jagger's chips grow with each win, disappear when he loses
-  let n = 0; for (const wv of BEAT.wins) if (f >= wv) n += 14 + (wv === 1427 ? 10 : 0);
+  let n = 0; for (const wv of BEAT.wins) if (f >= wv + 18) n += 14 + (wv === 1427 ? 10 : 0);
   if (sh === 'night') n = Math.round(lerp(38, 112, MO.smooth(ramp(f, 1454, 1545))));
-  if (sh === 'loses') n = Math.round(lerp(112, 0, MO.smooth(ramp(f, 1719, 1775))));
-  if (['bets', 'night', 'loses'].includes(sh)) chips.forEach((c) => { c.visible = c.userData.ord < n; c.position.x = 9.6 + ((c.userData.ord / 14 | 0) % 4) * 0.13 - (sh === 'loses' && f > 1719 && !c.visible ? 1 : 0); });
+  if (sh === 'loses') n = 112;
+  const RAKE_TO = [1.1, 0, -1.15];
+  if (['bets', 'night', 'loses'].includes(sh)) chips.forEach((c) => {
+    const b = c.userData.base, half = c.userData.ord < 56 ? 0 : 1, w = BEAT.lose[half], t = sh === 'loses' ? MO.smooth(ramp(f, w, w + 18)) : 0;
+    c.visible = c.userData.ord < n && t < 0.98; c.position.set(b[0] + RAKE_TO[0] * t, b[1], b[2] + RAKE_TO[2] * t); });
   else chips.forEach((c) => { c.visible = false; });
-  plaque.visible = sh === 'night' && f >= 1491; if (plaque.visible) { const p = MO.back(clamp((f - 1491) / 12)); plaque.scale.setScalar(Math.max(0.01, p)); plaque.position.y = 1.9 + 0.05 * Math.sin(f * 0.1); }
+  plaque.visible = sh === 'night' && f >= 1491; if (plaque.visible) { const p = MO.back(clamp((f - 1491) / 12)); plaque.scale.setScalar(Math.max(0.01, p)); plaque.position.y = 2.4 + 0.05 * Math.sin(f * 0.1); }
   // condensation drops slide down the glasses
   drops.forEach((d) => { d.position.y = d.userData.y0 - ((f * 0.004 + d.userData.k * 0.07) % 0.16); });
   // croupier sweat (3D drops)
@@ -400,10 +510,13 @@ function worldState(W, f) {
   if (sh === 'scratch' && f >= 2225 && f < 2290) { const p = bias.grp.position; sparkle(p[0] ?? p.x, (p.y ?? 0) + 0.09, (p.z ?? 0) + 0.38, 2225 + Math.floor((f - 2225) / 20) * 20, 20, 0.12, 8); }
   for (const wv of BEAT.wins) if (f >= wv && f < wv + 20 && sh !== 'rebuild') sparkle(10.0, 1.3, 5.6, wv, 20, 0.6);
   if (sh === 'rebuild' && f >= 2330 && f < 2352) sparkle(-8.3, 1.3, -3.0, 2330, 22, 0.7);
+  if (sh === 'mill' && f >= 410 && f < 486) sparkle(-69.75, 1.28, -1.22, 410 + Math.floor((f - 410) / 16) * 16, 10, 0.16, 8);
+  if (sh === 'rebuild' && f >= BEAT.rebuild[0] + 10 && f < BEAT.rebuild[1] - 10) sparkle(-8.9, 1.5, -4.0, BEAT.rebuild[0] + 10 + Math.floor((f - BEAT.rebuild[0] - 10) / 14) * 14, 12, 0.25, 8);
+  if (sh === 'rebuild' && f >= BEAT.frets) sparkle(-8.9, 1.05, -4.0, BEAT.frets + Math.floor((f - BEAT.frets) / 10) * 10, 8, 0.4, 10);
   if (sh === 'out' || (sh === 'million' && f >= 257)) { const cx = sh === 'out' ? 30 : 10.4, cy = sh === 'out' ? 9 : 3.6, cz = sh === 'out' ? -2 : 5; for (let k = 0; k < 3; k++) { const f0 = (sh === 'out' ? 2570 : 257) + k * 14; sparkle(cx + (k - 1) * 3, cy + k * 0.8, cz + k, f0, 24, sh === 'out' ? 2.6 : 1.4, 20); } }
   // puffs: chair being dragged, clerks marching dust
   puffs.forEach((p, i) => { const r = p.userData.r; let on = false;
-    if (sh === 'chair' && f >= 2057 && f < 2090) { const t = (f - 2057) / 33; on = true; p.position.set(-110 - 1.4 * clamp(t * 2) + (r[0] - 0.5) * 0.9, 0.1 + t * 0.4 * r[1], -1.0 + (r[2] - 0.5) * 0.8); p.scale.setScalar(Math.max(0.01, (1 - t) * (0.6 + r[0]))); }
+    if (sh === 'chair' && f >= BEAT.move && f < BEAT.move + 33) { const t = (f - BEAT.move) / 33; on = true; p.position.set(-110 - 1.4 * clamp(t * 2) + (r[0] - 0.5) * 0.9, 0.1 + t * 0.4 * r[1], -1.0 + (r[2] - 0.5) * 0.8); p.scale.setScalar(Math.max(0.01, (1 - t) * (0.6 + r[0]))); }
     if (sh === 'send') { const t = ((f * 0.03 + r[0]) % 1); on = true; p.position.set((f < 644 ? -64 : 26) + (r[1] - 0.5) * 4, 0.1 + t * 0.3, 0.6 + (r[2] - 0.5) * 1.6); p.scale.setScalar(Math.max(0.01, (1 - t) * 0.6)); }
     if (!on) p.position.y = -5; });
   // calendar pages fly off ("weeks later", "every single day")
@@ -413,7 +526,7 @@ function worldState(W, f) {
     p.position.set(Math.sin(i) * t * 1.5, -t * t * 2.5 + t * 0.6, 0.1 + t * 2.2); p.rotation.set(-t * 2, t * (i % 2 ? 2 : -2), t * 1.5); p.visible = t < 1.6; });
   calSign.visible = sh === 'weeks';
   // clock: fast-forward on "all day"
-  const cl = sh === 'sits' && f > 845 ? (f - 845) * 0.35 + 845 * 0.002 : f * 0.002;
+  const cl = sh === 'sits' && f > 845 ? (f - 845) * 0.35 + 845 * 0.002 : sh === 'swap' ? (f - 1860) * 0.5 + 3.72 : f * 0.002;
   minH.rotation.z = -cl * 12; hourH.rotation.z = -cl;
   // fly loops around the active table
   const fc = sh === 'laugh' ? [0.6, 1.6, -3] : sh === 'bets' || sh === 'night' ? [10.4, 1.7, 5.4] : [0, 2, 2];
@@ -425,8 +538,8 @@ function worldState(W, f) {
   // home: fire flicker, pendulum, bird hop, chair moves and wobbles
   flames.forEach((fl, i) => { fl.scale.y = 0.8 + 0.4 * Math.abs(Math.sin(f * 0.4 + i * 1.7)); fl.position.y = 0.4 + 0.05 * Math.sin(f * 0.5 + i); });
   bob_.rotation.z = 0.35 * Math.sin(f * 0.16); bird.position.y = 1.85 + 0.06 * Math.abs(Math.sin(f * 0.3));
-  const mv = MO.smooth(ramp(f, BEAT.move, BEAT.move + 18)); chair.position.x = -110 - (f >= BEAT.move ? 1.4 * mv : 0) - (sh !== 'chair' ? 0 : 0);
-  chair.rotation.z = sh === 'chair' && f >= 2087 ? 0.06 * Math.sin((f - 2087) * 0.9) * Math.exp(-(f - 2087) / 40) : 0;
+  const mv = MO.smooth(ramp(f, BEAT.move, BEAT.move + 22)); chair.position.x = homeChairX(f);
+  chair.rotation.z = sh === 'chair' ? chairWob(f) : 0;
   chair.rotation.y = sh === 'chair' ? 0.25 * mv : 0;
   // plaza: doors open for the walk-out, fountain jets
   const op = sh === 'out' ? MO.smooth(ramp(f, 2555, 2570)) : sh === 'send' ? 1 : 0; doorL.rotation.y = op * 1.2; doorR.rotation.y = -op * 1.2;
@@ -436,6 +549,7 @@ function worldState(W, f) {
   leds.forEach((l, i) => { l.visible = ((f >> 3) + i) % 4 !== 0; });
   camDome.forEach((c, i) => { c.rotation.y = 0.6 * Math.sin(f * 0.03 + i); });
   waterU.t.value = t30;
+  updateProps(sh, f);
 }
 
 // ---------- cards ----------
@@ -575,7 +689,8 @@ const drawFrame = (f, wx = 0) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const W_ = worldAt(f); worldState(W_, f);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
-  drawActors([...actorsAt(f, T), ...fxAt(f, T)], camera);
+  const ACT = actorsAt(f, T); attachProps(ACT, f, camera);
+  drawActors([...ACT, ...fxAt(f, T)], camera);
   helmetState(W_.helmet);
   sky.position.copy(camera.position);
   for (const c of clouds) c.quaternion.copy(camera.quaternion);
@@ -611,5 +726,89 @@ window.renderFrame = (f) => {
   renderer.setRenderTarget(null); renderer.render(whipScene, fsCam); renderer.autoClear = ac;
   return true;
 };
+// ================= QA + CAMERA SAFETY (no rendering: steps the timeline and measures) =================
+const SETS = [
+  { name: 'home', x: [-118, -101], b: [-117.7, 0.25, -5.7, -102.3, 5.6, 5.7] },
+  { name: 'mill', x: [-83, -57], b: [-81.7, 0.25, -7.7, -58.3, 6.5, 7.7] },
+  { name: 'casino', x: [-21, 20.5], b: [-19.7, 0.25, -11.7, 19.7, 8.7, 11.7] },
+  { name: 'plaza', x: [20.5, 55], b: [21.0, 0.25, -14, 50, 16, 14] },
+  { name: 'watch', x: [58, 82], b: [60.3, 0.25, -5.7, 79.7, 5.7, 5.7] },
+];
+const setOf = (p) => SETS.find((s) => p[0] >= s.x[0] && p[0] < s.x[1]);
+const SKIP = new Set([...payCoins, betStack, payPile, rake, numTiles, scratchRing, ...sacks, ...coins, ...bills, ...sparks, ...sweat, qmark, flyCoin, ...puffs, ...jets, ...drops, ...millDust, fly]);
+const skipped = (o) => { for (let p = o; p; p = p.parent) if (SKIP.has(p)) return true; return false; };
+const solidMeshes = [], occluders = [];
+world.updateMatrixWorld(true);
+world.traverse((o) => { if (!o.isMesh || skipped(o)) return; const t = o.geometry.type; if (o.position.y < -2) return;
+  o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 0.06) occluders.push(o);
+  if (t === 'BoxGeometry' || t === 'CylinderGeometry') solidMeshes.push(o); });
+const boxCache = new Map(), tmpBox = new THREE.Box3();
+const isDynamic = (o) => { for (let p = o; p; p = p.parent) if (p === chair || p === doorL || p === doorR || wheels.some((w) => w.grp === p)) return true; return false; };
+const collide = (pos) => {
+  for (const o of solidMeshes) { if (!o.visible) continue;
+    let b = boxCache.get(o); if (!b || isDynamic(o)) { o.updateWorldMatrix(true, false); b = new THREE.Box3().setFromObject(o); boxCache.set(o, b); }
+    if (pos[0] > b.min.x - 0.08 && pos[0] < b.max.x + 0.08 && pos[1] > b.min.y - 0.08 && pos[1] < b.max.y + 0.08 && pos[2] > b.min.z - 0.08 && pos[2] < b.max.z + 0.08) return (o.geometry.type[0]) + '@' + [b.min.x, b.min.y, b.min.z].map((v) => v.toFixed(1)).join(','); }
+  return null;
+};
+const ray = new THREE.Raycaster();
+const objectBetween = (from, to) => {
+  const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]), L = d.length(); d.normalize();
+  ray.set(new THREE.Vector3(...from), d); ray.far = Math.max(0.01, L - 0.32); ray.near = 0.1;
+  const hit = ray.intersectObjects(occluders.filter((o) => o.visible && o.parent.visible), false)[0];
+  return hit ? hit.object.geometry.type + '@' + [hit.point.x, hit.point.y, hit.point.z].map((v) => v.toFixed(1)).join(',') : null;
+};
+const keepBoxes = (comp) => (comp.keep || []).map((name) => { const o = KEEP[name] && KEEP[name](); if (!o || !o.visible) return null; o.updateWorldMatrix(true, true); tmpBox.setFromObject(o); if (tmpBox.isEmpty()) return null;
+  const a = tmpBox.min, b = tmpBox.max, pts = []; for (const x of [a.x, b.x]) for (const y of [a.y, b.y]) for (const z of [a.z, b.z]) pts.push([x, y, z]); return { name, pts }; }).filter(Boolean);
+const seatList = (f) => [...TABLES.flatMap((_, i) => [0, 1, 2].map((k) => STOOL(i, k))), ...Object.values(SEATS).map((s) => s(f))];
+const headOf = (a) => [a.x, a.y + (a.sit ? 287 : 542) * a.face.sc * 0.00225, a.z];
+const groundY = (x, z) => (x > 21.1 && x < 23.7 && Math.abs(z) < 3 ? 0.15 : 0);
+const prevHeads = new Map();
+const evalFrame = (f, camOverride) => {
+  const W_ = worldAt(f); const C = camOverride || camAt(f);
+  camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0)); camera.updateMatrixWorld();
+  worldState(W_, f); const acts = actorsAt(f, T); attachProps(acts, f, camera); world.updateMatrixWorld(true);
+  const ci = compIndex(f), set = setOf(COMPS[ci].pos);
+  // during the arrival move (and whip/cut settle) the outgoing and incoming subjects share the frame
+  let comp = COMPS[ci]; if (ci > 0 && f - comp.f < 13) { const P = COMPS[ci - 1]; comp = { ...comp, arriving: true, arrivalT: (f - comp.f) / 13, inSubj: comp.macro || comp.wide ? [] : (comp.subj || null), subj: [...new Set([...(P.subj || []), ...(comp.subj || [])])], macro: comp.macro && P.macro, wide: comp.wide && P.wide, closeup: comp.closeup || P.closeup }; if (!comp.subj.length) delete comp.subj; }
+  const res = CS.checkFrame({ comp, cam: C, actors: acts, bounds: set && set.b, collide, keep: keepBoxes(comp) });
+  // objects between the lens and a principal face
+  for (const id of res.principals) { const a = acts.find((x) => x.id === id); if (!a) continue; const hit = objectBetween(C.pos, headOf(a)); if (hit) res.issues.push({ type: 'face_occluded_by_object', who: id, detail: hit }); }
+  return { C, acts, comp, ci, res };
+};
+window.qaFrame = (f) => {
+  const { C, acts, comp, ci, res } = evalFrame(f);
+  const sh = shotAt(f).id, cut = WHIPS.some((w) => Math.abs(f - w) < 5) || [306, 1965].includes(f);
+  // actor physics: floor contact, seats, intersections, teleports
+  const seats = seatList(f);
+  for (const a of acts) {
+    const gy = groundY(a.x, a.z);
+    if (a.sit) { const s = seats.reduce((m, p) => Math.min(m, Math.hypot(p[0] - a.x, p[2] - a.z) + 3 * Math.abs(p[1] - (a.y - (a.roll ? Math.abs(a.roll) * 0.25 : 0)))), 9); if (s > 0.3) res.issues.push({ type: 'unsupported_sit', who: a.id, detail: +s.toFixed(2) }); }
+    else { if (a.y < gy - 0.01) res.issues.push({ type: 'feet_below_floor', who: a.id, detail: +(a.y - gy).toFixed(3) }); if (a.y > gy + 0.1) res.issues.push({ type: 'floating', who: a.id, detail: +(a.y - gy).toFixed(3) }); }
+    const h = headOf(a), p = prevHeads.get(a.id);
+    const onScreen = res.faces.some((m) => m.who === a.who && !m.behind && m.vis > 0);
+    if (p && p.f === f - 1 && !cut && (onScreen || p.on)) { const d = Math.hypot(h[0] - p.h[0], h[1] - p.h[1], h[2] - p.h[2]); if (d > (sh === 'swap' ? 1.0 : 0.3)) res.issues.push({ type: 'actor_teleport', who: a.id, detail: +d.toFixed(2) }); }
+    prevHeads.set(a.id, { f, h, on: onScreen });
+  }
+  for (let i = 0; i < acts.length; i++) for (let j = i + 1; j < acts.length; j++) { const a = acts[i], b = acts[j]; if (a.sit || b.sit) continue; if (Math.hypot(a.x - b.x, a.z - b.z) < 0.42) res.issues.push({ type: 'actors_intersect', who: a.id, detail: b.id }); }
+  // carried props must stay on the hands
+  if (sh === 'swap') { const s = swapState(f); if (s.carry && f >= BEAT.swap[1] && f < BEAT.swap[2]) for (const [w, id] of [[bias, 'croupier'], [plain1, 'croupier2']]) { const a = acts.find((x) => x.id === id), d = Math.hypot(w.grp.position.x - a.x, w.grp.position.z - a.z); if (d > 0.7 || Math.abs(w.grp.position.y - 1.18) > 0.1) res.issues.push({ type: 'prop_detached', who: id, detail: +d.toFixed(2) }); } }
+  const faces = res.faces.filter((m) => !m.behind && m.vis > 0).map((m) => ({ id: m.who, x: +m.x.toFixed(3), y: +m.y.toFixed(3), rx: +m.rx.toFixed(3), ry: +m.ry.toFixed(3), vis: +m.vis.toFixed(2), size: +m.size.toFixed(3) }));
+  return { f, shot: sh, comp: comp.f, flags: ['macro', 'wide', 'closeup'].filter((k) => comp[k]), principals: res.principals, faces, issues: res.issues, cam: { pos: C.pos.map((v) => +v.toFixed(2)), look: C.look.map((v) => +v.toFixed(2)), fov: +C.fov.toFixed(1) } };
+};
+// solve every composition: test all of its frames (arrival, drift, tracking, shake, handheld) and nudge it until clean
+window.solveCams = (only, base = {}) => {
+  const live = { ...base }; setCamFix(live);
+  const ends = COMPS.map((c, i) => (COMPS[i + 1] ? COMPS[i + 1].f : TOTAL));
+  const evalComp = (i, fix) => { live[COMPS[i].f] = fix; setCamFix(live); const out = []; for (let f = COMPS[i].f; f < ends[i]; f += 1) { const r = evalFrame(f); out.push({ issues: r.res.issues, cam: r.C }); } return out; };
+  const out = {};
+  COMPS.forEach((c, i) => {
+    if (only && !only.includes(c.f)) { if (live[c.f]) out[c.f] = live[c.f]; return; }
+    const r = CS.solveCompSearch(c, (fix) => evalComp(i, fix));
+    live[c.f] = r.fix; setCamFix(live); out[c.f] = { ...r.fix, left: r.left, v: r.v };
+  });
+  setCamFix(out); return out;
+};
+window.setCamFix = setCamFix;
+window.CAMFIX_LIVE = CAMFIX; // partial solves start from the stored corrections
 window.TOTAL = TOTAL;
 window.ready = true;

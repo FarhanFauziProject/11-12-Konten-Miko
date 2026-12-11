@@ -859,3 +859,31 @@ window.setCamFix = setCamFix;
 window.CAMFIX_LIVE = CAMFIX; // partial solves start from the stored corrections
 window.TOTAL = TOTAL;
 window.ready = true;
+// ================= CHARACTER LAB (experimental, additive only) =================
+// window.renderLabStill(spec) renders ONE still of the existing world, light, ink, DOF and grade with external character cards.
+// It never touches drawFrame()/renderFrame(): it is a separate copy of the same pass order, called only by the lab page.
+// spec = { frame, cam?: {pos, look, fov, roll}, dof?: {focus, cinf, near}, actors: [{x, y, z, s, flip, yaw, key, draw(pen)}] }
+window.renderLabStill = (spec) => {
+  const f = spec.frame ?? 0, S = shotAt(f), L = lightFor(S, f), C = { ...camAt(f), flash: 0, ...(spec.cam || {}) };
+  applyLight(L, f);
+  camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
+  camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const W_ = worldAt(f); worldState(W_, f);
+  placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
+  attachProps(actorsAt(f, T), f, camera);              // world props stay where the story keeps them
+  drawActors(spec.actors || [], camera);               // only the lab cast is drawn
+  helmetState(null);
+  sky.position.copy(camera.position);
+  for (const c of clouds) c.quaternion.copy(camera.quaternion);
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
+  const fog = scene.fog; scene.fog = null; const sm = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false;
+  swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
+  scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
+  const D = { ...dofAt(f), ...(spec.dof || {}) };
+  inkU.px.value = 2.5; inkU.flash.value = 0; inkU.vig.value = L.vig ?? 0.22;
+  renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
+  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
+  renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
+  return true;
+};
+window.labCamAt = (f) => camAt(f);

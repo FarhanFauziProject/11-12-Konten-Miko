@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#e9e4da}canvas{display:block}</style></head>
+<body><canvas id="f" width="3000" height="1100"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message);console.log('ERR '+e.message)});</script>
+<script type="module">
+// 2D design-check page (no engine): draws figures straight onto a flat canvas for quick iteration and the silhouette sheet.
+import { drawFigure } from './rig.js';
+import { byId, CONCEPTS } from './concepts.js';
+import * as CAST from './cast.js';
+window.CAST = CAST; window.CONCEPTS = CONCEPTS;
+const cv = document.getElementById('f'), g = cv.getContext('2d');
+// row of figures: list of {concept, spec}; cell width in px; sil = silhouette
+window.flatRow = (items, cell = 300, sil = false, bg = '#efe9df') => {
+  cv.width = Math.max(1, items.length) * cell; cv.height = Math.round(cell * 820 / 600);
+  g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
+  items.forEach((it, i) => {
+    const c = document.createElement('canvas'); c.width = 600; c.height = 1000; const cg = c.getContext('2d');
+    drawFigure(cg, byId[it.concept], it.spec);
+    if (sil) { cg.globalCompositeOperation = 'source-in'; cg.fillStyle = '#16141a'; cg.fillRect(0, 0, 600, 1000); }
+    const k = cell / 600; g.drawImage(c, 0, 180, 600, 820, i * cell, 0, cell, 820 * k);
+  });
+  return cv.toDataURL('image/png');
+};
+window.labJob = (j) => window.flatRow(j.items, j.cell || 300, j.sil, j.bg); window.labReady = true;
+</script></body></html>

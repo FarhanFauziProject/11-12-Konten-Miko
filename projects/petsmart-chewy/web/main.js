@@ -2,8 +2,14 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { SETS, buildWorld, paintCounter, paintChart, paintBig, paintTicker } from './world.js';
+import * as S from './story.js';
+import { CAMFIX } from './camfix.js';
+import * as CS from './camsafe.js';
+import { M as MO } from './motion.js';
+CS.DEFAULTS.aspect = 1920 / 1080; // 16:9 long-form
 
-const W = 1920, H = 1080; // long-form 16:9
+const PX = /proxy/.test(location.hash) ? 0.25 : 1; // #proxy = quarter-res moving proxy for the QA gate
+const W = Math.round(1920 * PX), H = Math.round(1080 * PX); // long-form 16:9
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
@@ -267,7 +273,7 @@ window.renderSpec = (spec) => {
   swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
   scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
   const D = { focus: 6, cinf: 6, near: 1, ...(spec.dof || {}) };
-  inkU.px.value = 2.5; inkU.flash.value = 0; inkU.vig.value = L.vig ?? 0.2;
+  inkU.px.value = Math.max(1, 2.5 * PX); inkU.flash.value = 0; inkU.vig.value = L.vig ?? 0.2;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
@@ -290,4 +296,93 @@ window.checkSpec = (spec) => {
   }
   return { camInSet: cin, faces: out };
 };
+// ================= PRODUCTION (story.js timeline): renderFrame + camera safety QA =================
+S.setCamFix(CAMFIX);
+const lightOf = (sh) => ({ ...LIGHTS[sh.light], ...(sh.lightX || {}) });
+const pose = (C, wx) => { camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0)); camera.fov = C.fov + Math.abs(wx) * 12; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); };
+// draw frame f; pi/ci force the panel/composition (outgoing half of a dissolve), wx swings the view for a whip
+const drawFrame = (f, pi = null, ci = null, wx = 0) => {
+  const i = pi ?? S.panelAt(f), sh = S.SHOTS[i], L = lightOf(sh), C = S.camAt(f, ci);
+  if (wx) { const a = wx * 0.9, dx = C.look[0] - C.pos[0], dz = C.look[2] - C.pos[2]; C.look = [C.pos[0] + dx * Math.cos(a) - dz * Math.sin(a), C.look[1], C.pos[2] + dx * Math.sin(a) + dz * Math.cos(a)]; C.roll = (C.roll || 0) + wx * 16; }
+  applyLight(L); pose(C, wx);
+  worldState(S.worldAt(f, pi), f);
+  placeSun(L, new THREE.Vector3(...C.look));
+  drawActors(S.actorsAt(f, T, pi), camera);
+  sky.position.copy(camera.position); for (const c of clouds) c.quaternion.copy(camera.quaternion);
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
+  const fog = scene.fog; scene.fog = null; const sm = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false;
+  swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
+  scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
+  const D = S.dofAt(f, ci);
+  inkU.px.value = Math.max(1, 2.5 * PX); inkU.flash.value = 0; inkU.vig.value = L.vig ?? 0.2;
+  renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
+  dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = 1;
+  renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
+};
+const blendTex = new THREE.FramebufferTexture(W, H);
+const blendMat = new THREE.ShaderMaterial({ uniforms: { t: { value: blendTex }, a: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: 'uniform sampler2D t; uniform float a; varying vec2 v; void main(){ gl_FragColor = vec4(texture2D(t, v).rgb, a); }' });
+const blendScene = fs(blendMat);
+const overlay = (alpha) => { const ac = renderer.autoClear; renderer.autoClear = false; blendMat.uniforms.a.value = alpha; renderer.setRenderTarget(null); renderer.render(blendScene, fsCam); renderer.autoClear = ac; };
+window.renderFrame = (f) => {
+  const W0 = S.WHIPS.find((x) => f >= x - 4 && f < x + 4);
+  if (W0 !== undefined) { const k = f - (W0 - 4), w = MO.smooth((k + 0.5) / 8);
+    drawFrame(Math.min(f, W0 - 1), null, null, (k + 1) / 8); renderer.copyFramebufferToTexture(new THREE.Vector2(0, 0), blendTex);
+    drawFrame(Math.max(f, W0), null, null, -(1 - w)); overlay(1 - w); return true; }
+  const D0 = S.DISSOLVES.find((x) => f >= x && f < x + S.DIS_LEN);
+  if (D0 !== undefined) { const pi = S.panelAt(D0) - 1, ci = S.compIndex(D0 - 1), w = MO.smooth((f - D0 + 0.5) / S.DIS_LEN);
+    drawFrame(f, pi, ci); renderer.copyFramebufferToTexture(new THREE.Vector2(0, 0), blendTex);
+    drawFrame(f); overlay(1 - w); return true; }
+  drawFrame(f); return true;
+};
+// ---------- QA + camera safety ----------
+const BOUNDS = { APT: [-149.6, 0.2, -5.6, -138.4, 2.85, 5.8], WH: [-129.4, 0.2, -13.4, -86.5, 9.0, 18], STORE: [-71.4, 0.2, -13.4, -30.6, 6.6, 13.4],
+  LOT: [-30, 0.2, -18, 14, 30, 18], BOARD: [28.5, 0.2, -7.5, 53.5, 3.4, 7.5], EXCH: [66.5, 0.2, -13.4, 113.5, 11.5, 24], STREET: [128, 0.2, -16, 172, 30, 16] };
+const solidMeshes = [], occluders = [];
+world.updateMatrixWorld(true);
+world.traverse((o) => { if (!o.isMesh || o.userData.ndSkip) return; o.geometry.computeBoundingSphere();
+  if (o.geometry.boundingSphere.radius * Math.max(o.scale.x, o.scale.y, o.scale.z) > 0.06) occluders.push(o);
+  const t = o.geometry.type; if (t === 'BoxGeometry' || t === 'CylinderGeometry') solidMeshes.push(o); });
+const boxCache = new Map();
+const collide = (p) => { for (const o of solidMeshes) { if (!o.visible || !o.parent.visible) continue; let b = boxCache.get(o); if (!b) { o.updateWorldMatrix(true, false); b = new THREE.Box3().setFromObject(o); boxCache.set(o, b); }
+  if (p[0] > b.min.x - 0.08 && p[0] < b.max.x + 0.08 && p[1] > b.min.y - 0.08 && p[1] < b.max.y + 0.08 && p[2] > b.min.z - 0.08 && p[2] < b.max.z + 0.08) return o.geometry.type[0] + '@' + [b.min.x, b.min.y, b.min.z].map((v) => v.toFixed(1)).join(','); } return null; };
+const ray2 = new THREE.Raycaster();
+const objectBetween = (from, to) => { const d = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]), Lr = d.length(); d.normalize();
+  ray2.set(new THREE.Vector3(...from), d); ray2.far = Math.max(0.01, Lr - 0.32); ray2.near = 0.1;
+  const hit = ray2.intersectObjects(occluders.filter((o) => o.visible && o.parent.visible), false)[0]; return hit ? hit.object.geometry.type + '@' + [hit.point.x, hit.point.y, hit.point.z].map((v) => v.toFixed(1)).join(',') : null; };
+const headOf = (a) => [a.x, a.y + (a.sit ? 287 : 542) * (a.face?.sc ?? 1.22) * (a.s || 1) * 0.00225, a.z];
+const prevHeads = new Map();
+const evalFrame = (f, camOverride) => {
+  const C = camOverride || S.camAt(f); pose(C, 0);
+  worldState(S.worldAt(f), f); const acts = S.actorsAt(f, T).filter((a) => !a.noface); world.updateMatrixWorld(true);
+  const ci = S.compIndex(f); let comp = S.COMPS[ci];
+  if (ci > 0 && f - comp.f < 13 && comp.arrive === 'move') { const P = S.COMPS[ci - 1]; comp = { ...comp, arriving: true, subj: [...new Set([...(P.subj || []), ...(comp.subj || [])])], macro: comp.macro && P.macro, wide: comp.wide && P.wide, closeup: comp.closeup || P.closeup }; if (!comp.subj.length) delete comp.subj; }
+  const res = CS.checkFrame({ comp, cam: C, actors: acts, bounds: BOUNDS[comp.set], collide, keep: [] });
+  for (const id of res.principals) { const a = acts.find((x) => x.id === id); if (!a) continue; const hit = objectBetween(C.pos, headOf(a)); if (hit) res.issues.push({ type: 'face_occluded_by_object', who: id, detail: hit }); }
+  return { C, acts, comp, ci, res };
+};
+window.qaFrame = (f) => {
+  const { C, acts, comp, res } = evalFrame(f), sh = S.shotAt(f), cut = S.transitionNear(f);
+  for (const a of acts) {
+    if (!a.sit && a.y < -0.01) res.issues.push({ type: 'feet_below_floor', who: a.id, detail: +a.y.toFixed(3) });
+    const h = headOf(a), p = prevHeads.get(a.id), onScreen = res.faces.some((m) => m.who === a.who && !m.behind && m.vis > 0);
+    if (p && p.f === f - 1 && !cut && (onScreen || p.on)) { const d = Math.hypot(h[0] - p.h[0], h[1] - p.h[1], h[2] - p.h[2]); if (d > 0.3) res.issues.push({ type: 'actor_teleport', who: a.id, detail: +d.toFixed(2) }); }
+    prevHeads.set(a.id, { f, h, on: onScreen });
+  }
+  for (let i = 0; i < acts.length; i++) for (let j = i + 1; j < acts.length; j++) { const a = acts[i], b = acts[j]; if (Math.abs(a.y - b.y) > 0.5) continue; if (Math.hypot(a.x - b.x, a.z - b.z) < 0.42) res.issues.push({ type: 'actors_intersect', who: a.id, detail: b.id }); }
+  const faces = res.faces.filter((m) => !m.behind && m.vis > 0).map((m) => ({ id: m.who, x: +m.x.toFixed(3), y: +m.y.toFixed(3), rx: +m.rx.toFixed(3), ry: +m.ry.toFixed(3), vis: +m.vis.toFixed(2), size: +m.size.toFixed(3) }));
+  return { f, shot: sh.id, comp: comp.f, flags: ['macro', 'wide', 'closeup'].filter((k) => comp[k]), principals: res.principals, faces, props: [], need: null, issues: res.issues, cam: { pos: C.pos.map((v) => +v.toFixed(2)), look: C.look.map((v) => +v.toFixed(2)), fov: +C.fov.toFixed(1) } };
+};
+window.solveCams = (only, base = {}) => {
+  const live = { ...base }; S.setCamFix(live);
+  const ends = S.COMPS.map((c, i) => (S.COMPS[i + 1] ? S.COMPS[i + 1].f : S.TOTAL));
+  const evalComp = (i, fix) => { live[S.COMPS[i].f] = fix; S.setCamFix(live); const out = []; for (let f = S.COMPS[i].f; f < ends[i]; f += 1) { const r = evalFrame(f); out.push({ issues: r.res.issues, cam: r.C }); } return out; };
+  const out = {};
+  S.COMPS.forEach((c, i) => { if (only && !only.includes(c.f)) { if (live[c.f]) out[c.f] = live[c.f]; return; }
+    const r = CS.solveCompSearch(c, (fix) => evalComp(i, fix)); live[c.f] = r.fix; S.setCamFix(live); out[c.f] = { ...r.fix, left: r.left, v: r.v }; });
+  S.setCamFix(out); return out;
+};
+window.setCamFix = S.setCamFix; window.CAMFIX_LIVE = CAMFIX; window.TOTAL = S.TOTAL;
+window.STORY = { COMPS: S.COMPS.map((c) => ({ f: c.f, panel: c.panel, set: c.set, arrive: c.arrive, subj: c.subj, wide: c.wide, macro: c.macro })), WHIPS: S.WHIPS, DISSOLVES: S.DISSOLVES, CUTS: [...S.CUTS] };
 window.ready = true;

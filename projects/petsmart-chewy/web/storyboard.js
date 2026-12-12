@@ -182,7 +182,7 @@ export const PANELS = [
     actors: [a('lender2', 47.0, -2.8, { expr: 'smirk', R: 'holdUp', propR: 'contract' }), a('manager', 50.4, -2.6, { expr: 'shock', L: 'up', R: 'up' }, { flip: true })], st: BRD({ loans: 40, ladder: true, chart: 'web' }) },
   { set: 'STORE', vo: 'So now PetSmart owns the store, the website, the fish tanks, the birdseed...', act: 'Manajer berjalan di toko memeluk peti biru; setiap barang yang disebut berkilau saat dilewati.',
     move: 'Dolly mundur panjang di depan manajer (follow), akuarium di belakang.', cam: c([-62.0, 1.5, 1.4], 80, 6.0, 0.4, 44),
-    actors: [a('manager', -62.0, 1.4, { expr: 'smugsmile', R: 'hold', propR: 'box', walk: 0.4 }), a('clerk2', -58.6, 2.2, { expr: 'smile', R: 'hold', propR: 'kibble' })], st: {} },
+    actors: [a('manager', -62.0, 1.4, { expr: 'smugsmile', R: 'hold', propR: 'box', walk: 0.4 }, { flip: true }), a('clerk2', -64.6, -1.2, { expr: 'smile', R: 'hold', propR: 'kibble' })], st: {} },
   { set: 'BOARD', vo: 'and a pile of loans so tall the bankers need a ladder to read the top one.', act: 'Kreditor 1 memanjat tangga, kacamata menempel ke map paling atas.',
     move: 'Tilt-up besar dari kaki tangga ke kreditor di puncak.', cam: c([48.6, 2.0, -4.0], -45, 6.0, -0.3, 48),
     actors: [a('lender1', 48.0, -4.4, { expr: 'think', L: 'up', R: 'hold', propR: 'magnifier' }, { y: 1.1 }), a('manager', 49.6, -2.6, { expr: 'nervous' })], st: BRD({ loans: 40, ladder: true, chart: 'web' }) },

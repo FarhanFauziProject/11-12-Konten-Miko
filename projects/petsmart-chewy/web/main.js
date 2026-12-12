@@ -224,7 +224,7 @@ function worldState(st, f) {
   WH.loanSign.position.y = 0.9;
   const tr = clamp01(st.trap ?? 0); WH.trap.rotation.z = tr * Math.PI * 0.985;
   const s1 = clamp01(st.slice20 ?? 0), s2 = clamp01(st.slice16 ?? 0);
-  WH.slice20.position.set(0.85 + s1 * 2.6, 0.6 + s1 * 3.4, 0); WH.slice20.rotation.z = -s1 * 0.2;
+  WH.slice20.position.set(0.85 + s1 * 2.6, 0.6 + s1 * 2.5, -s1 * 1.6); WH.slice20.rotation.z = -s1 * 0.2;
   // 16.5 % slides toward the trapdoor (crate at x=-6 local, trap at x=+5) and drops
   const sx = 1.3 + Math.min(1, s2 * 1.4) * 13.4, drop = Math.max(0, s2 * 1.4 - 1) / 0.4; WH.slice16.position.set(sx, 0.6 - drop * 1.9, 0); WH.slice16.visible = drop < 1;
   WH.crate.visible = st.crate !== false;

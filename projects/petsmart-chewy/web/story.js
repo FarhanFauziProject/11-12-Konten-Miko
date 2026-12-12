@@ -55,7 +55,7 @@ PANELS.forEach((p, i) => {
       pos = c2.pos; fov = cm.fov - 2;
     }
     // drift: a truck plus a dolly; every other composition pulls back (reveals) instead of pushing in
-    const back = (COMPS.length % 2 === 0) ? -1 : 1, drift = 0.08 * D + 0.35;
+    const back = (COMPS.length % 2 === 0) ? -1 : 1, drift = 0.1 * D + 0.4;
     const d = right.map((x, j) => x * drift * sgn * (k % 2 ? -1 : 1) + (j === 1 ? 0.1 : 0) + v[j] / (D || 1) * (back > 0 ? 0.06 : -0.12) * D);
     COMPS.push({ f, panel: i, set, pos, look, fov, roll: (cm.roll || 0) + sgn * 1.6 * (k % 2 ? -1 : 1), d, subj: subj && subj.length ? subj : undefined,
       wide: !!p.wide || undefined, macro: !!p.macro || undefined, closeup: D < 4.0 || undefined, kick: p.kick, arrive: k === 0 ? staged[i] : 'move' });
@@ -164,7 +164,7 @@ export const actorsAt = (f, T, pi = null) => {
     if (o.walk != null) { // walk through the panel: the storyboard position is the middle of the stride path
       const sp = 0.032, dd = (f - (p.t0 + len / 2)) * sp * (e.flip ? -1 : 1); X = x + dd; op.walk = q(((Math.abs(dd) / 1.24) % 1), 2);
       Y += 0.02 * Math.abs(Math.sin((f - p.t0) * 0.3));
-    } else { Y += 0.018 * Math.abs(Math.sin((f + s * 7) * 0.12)); X += 0.05 * Math.sin((f + s * 11) * 0.05); op.squash = q(0.03 * Math.sin((f + s * 3) * 0.14), 2); } // weight shifts
+    } else { Y += 0.018 * Math.abs(Math.sin((f + s * 7) * 0.12)); X += 0.07 * Math.sin((f + s * 11) * 0.06); op.squash = q(0.03 * Math.sin((f + s * 3) * 0.14), 2); } // weight shifts
     out.push(A(T, w, op, [X, Y, Z], { ...e, walking: o.walk != null }));
   }
   return out;

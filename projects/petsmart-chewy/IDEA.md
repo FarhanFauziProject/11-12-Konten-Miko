@@ -44,11 +44,11 @@ Total: **922 kata ≈ 4,2 menit** pada 3,7 kata/detik.
 | Cohen 25 th, mulai 2011, awalnya mau toko perhiasan, ide dari pudel Tylee | ✔ | Wikipedia (Chewy, Ryan Cohen), Inc. |
 | >100 investor menolak | ✔ (jumlah persis beda-beda: "lebih dari 100") | Wikipedia, Inc., ProductMint |
 | Dana pertama 2013 US$15 jt (Volition Capital) | ✔ | Volition Capital, Wikipedia |
-| Kirim bunga saat hewan mati, lukisan hewan buatan tangan, layanan telepon ramah | **PERLU CEK** (terkenal, tapi belum ada sumber di cek ini) | — |
+| Chewy dikenal mengirim bunga saat hewan pelanggan mati dan lukisan hewan buatan tangan | ✔ (laporan viral 2022; asal-usul praktik tidak diketahui, jadi naskah tidak menyebut tahun) | Fortune 17 Jun 2022, NBC, Apartment Therapy |
 | Penjualan Chewy US$2,1 M tahun 2017 | ✔ | Wikipedia (Chewy) |
 | PetSmart berdiri 1986, toko pertama 1987 di Phoenix sebagai PetFood Warehouse | ✔ | Wikipedia, FundingUniverse |
 | "Lebih dari 1.500 toko" | ✔ (Wikipedia 2020: >1.650) | Wikipedia |
-| BC Partners membeli PetSmart 2015 ±US$8,7 M, sebagian besar utang | **PERLU CEK** angka & tahun penutupan | — |
+| BC Partners membeli PetSmart (ditutup 11 Mar 2015) ±US$8,7 M, sebagian besar utang | ✔ (pinjaman US$4,3 M + obligasi US$1,9 M ≈ 71%) | Fox Business, IFR, Fortune 2014 |
 | April 2017 beli Chewy US$3,35 M tunai, akuisisi e-commerce terbesar saat itu | ✔ | Fortune, Inc., TechCrunch |
 | Utang tambahan ±US$2 M untuk akuisisi | ✔ | Reuters via Fortune |
 | Juni 2018: 20% ke induk (Argos/BC Partners) + 16,5% ke anak usaha tak terbatas = 36,5% | ✔ | King & Spalding, Digital Commerce 360 |

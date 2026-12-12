@@ -1,0 +1,17 @@
+{
+  "preview": {
+    "engine": "EEVEE",
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "samples": 32
+  },
+  "final": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "samples": 64
+  }
+}

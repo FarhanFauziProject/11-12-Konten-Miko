@@ -1,0 +1,98 @@
+[
+  {
+    "id": "S01",
+    "start_s": 0,
+    "end_s": 30,
+    "beat": "Rescue invoice; Oliver powerless; transfer cliffhanger",
+    "open_question": "Why does heroism generate debt?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S02",
+    "start_s": 30,
+    "end_s": 75,
+    "beat": "Oliver at home; patched lunchbox; bank corridor flashback shows emergency clause",
+    "open_question": "Why was he selected?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S03",
+    "start_s": 75,
+    "end_s": 120,
+    "beat": "Oliver discovers gravity: mop, coffee, elevator; tries to hide it",
+    "open_question": "Can he control it?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S04",
+    "start_s": 120,
+    "end_s": 165,
+    "beat": "Public rescue attracts cameras; bank advertises him",
+    "open_question": "Who profits from his fame?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S05",
+    "start_s": 165,
+    "end_s": 215,
+    "beat": "Victoria shows contract and usage fee ledger; Oliver sees fees rising",
+    "open_question": "Can he ever escape?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S06",
+    "start_s": 215,
+    "end_s": 265,
+    "beat": "Mandatory hero shifts; Victoria misses family event; Oliver tries to refuse",
+    "open_question": "What does refusal cost?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S07",
+    "start_s": 265,
+    "end_s": 310,
+    "beat": "Bank archives reveal failing hero portfolio and transfer clause",
+    "open_question": "Was the transfer deliberate?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S08",
+    "start_s": 310,
+    "end_s": 365,
+    "beat": "Ledger reveals funding dependence; default would freeze critical city services",
+    "open_question": "How can he win without hurting others?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S09",
+    "start_s": 365,
+    "end_s": 410,
+    "beat": "Another transit emergency; Oliver and ordinary workers coordinate evacuation",
+    "open_question": "Will he risk using his last available power?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S10",
+    "start_s": 410,
+    "end_s": 465,
+    "beat": "Oliver brings evidence to independent overseer; bank negotiations while city stabilizes",
+    "open_question": "Will owners accept losses?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S11",
+    "start_s": 465,
+    "end_s": 510,
+    "beat": "Restructuring approved in fictional setting; debt and power unwind, public safeguards shown",
+    "open_question": "What will he choose when power is gone?",
+    "status": "DRAFT"
+  },
+  {
+    "id": "S12",
+    "start_s": 510,
+    "end_s": 540,
+    "beat": "Oliver picks up fallen mop; Victoria holds door; quiet callback",
+    "open_question": "Emotional and comedic closure",
+    "status": "DRAFT"
+  }
+]

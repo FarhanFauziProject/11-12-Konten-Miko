@@ -1,0 +1,8 @@
+{
+  "engine_root": null,
+  "blender_executable": null,
+  "ffmpeg_executable": null,
+  "gpu_expected": "NVIDIA RTX 4050",
+  "existing_lock_registry": null,
+  "integration_status": "NOT_INSPECTED"
+}

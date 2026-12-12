@@ -1,0 +1,15 @@
+{
+  "shot_id": null,
+  "character": null,
+  "objective": null,
+  "obstacle": null,
+  "subtext": null,
+  "eye_target": null,
+  "anticipation": null,
+  "action": null,
+  "reaction": null,
+  "settle": null,
+  "mouth_timing": [],
+  "contact_targets": [],
+  "review_clip": null
+}

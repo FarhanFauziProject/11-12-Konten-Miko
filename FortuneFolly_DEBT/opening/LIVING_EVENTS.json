@@ -1,0 +1,30 @@
+{
+  "fps": 30,
+  "events": [
+    {
+      "shot": "OP003",
+      "event": "street_idle",
+      "actors": [
+        "queue A: checks phone",
+        "queue B: reads ad",
+        "guard: observes entrance",
+        "traffic: lane loop"
+      ],
+      "seed": 101
+    },
+    {
+      "shot": "OP007",
+      "event": "gravity_anomaly",
+      "local_frames": {
+        "paper_lift": 12,
+        "keys_lift": 27,
+        "coffee_lift": 42,
+        "oliver_gaze": 48,
+        "nearby_customer_reacts": 57,
+        "heavier_prop_shift": 72
+      },
+      "seed": 102,
+      "note": "Draft beats; actual timing validated visually."
+    }
+  ]
+}

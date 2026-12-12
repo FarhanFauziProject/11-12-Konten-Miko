@@ -1,0 +1,14 @@
+{
+  "shot_id": null,
+  "sample_rate": 48000,
+  "cues": [
+    {
+      "start_s": null,
+      "end_s": null,
+      "stem": "dialogue|vo|foley|ambience|sfx|music",
+      "asset_id": null,
+      "gain_db": null,
+      "license_id": null
+    }
+  ]
+}

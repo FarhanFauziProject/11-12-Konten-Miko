@@ -1,0 +1,13 @@
+{
+  "shot_id": null,
+  "scene_id": null,
+  "frame_start": 1,
+  "frame_end": null,
+  "camera": null,
+  "character_actions": [],
+  "world_events": [],
+  "continuity": {},
+  "dependencies": [],
+  "review_evidence": [],
+  "status": "DRAFT"
+}

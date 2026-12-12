@@ -1,0 +1,69 @@
+{
+  "diagnostic": false,
+  "jobs": [
+    {
+      "id": "OP001",
+      "blend": "blender/shots/OP001.blend",
+      "start": 1,
+      "end": 120,
+      "output": "renders/OP001/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP002",
+      "blend": "blender/shots/OP002.blend",
+      "start": 1,
+      "end": 90,
+      "output": "renders/OP002/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP003",
+      "blend": "blender/shots/OP003.blend",
+      "start": 1,
+      "end": 120,
+      "output": "renders/OP003/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP004",
+      "blend": "blender/shots/OP004.blend",
+      "start": 1,
+      "end": 120,
+      "output": "renders/OP004/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP005",
+      "blend": "blender/shots/OP005.blend",
+      "start": 1,
+      "end": 120,
+      "output": "renders/OP005/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP006",
+      "blend": "blender/shots/OP006.blend",
+      "start": 1,
+      "end": 120,
+      "output": "renders/OP006/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP007",
+      "blend": "blender/shots/OP007.blend",
+      "start": 1,
+      "end": 120,
+      "output": "renders/OP007/v001",
+      "dependencies": []
+    },
+    {
+      "id": "OP008",
+      "blend": "blender/shots/OP008.blend",
+      "start": 1,
+      "end": 90,
+      "output": "renders/OP008/v001",
+      "dependencies": []
+    }
+  ]
+}

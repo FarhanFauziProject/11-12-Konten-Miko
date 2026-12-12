@@ -1,0 +1,14 @@
+{
+  "shot_id": null,
+  "debt_before": null,
+  "usage_fee": null,
+  "interest_accrual": null,
+  "debt_after": null,
+  "power_cap": 999999999999,
+  "wardrobe": null,
+  "prop_ownership": {},
+  "location": null,
+  "screen_direction": null,
+  "emotional_state": null,
+  "notes": []
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "BANK_LOBBY",
+    "type": "environment",
+    "source_url": null,
+    "license": null,
+    "commercial_use": "UNKNOWN",
+    "author": null,
+    "local_path": null,
+    "sha256": null,
+    "status": "BLOCKED_PENDING_LICENSE"
+  },
+  {
+    "id": "OLIVER",
+    "type": "original_character",
+    "source_url": null,
+    "license": null,
+    "commercial_use": "PENDING_OWNERSHIP",
+    "local_path": null,
+    "sha256": null,
+    "status": "NOT_BUILT"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "engine_root": "../ (repo 11-12-konten-miko, branch main: L00_visual_identity, L01_character_design, L02_rig, L03_motion, tools)",
+  "blender_executable": "/opt/blender/blender-5.3.1-linux-x64/blender (sesi cloud). Di laptop: isi path blender.exe sendiri",
+  "ffmpeg_executable": "ffmpeg (ada di sesi cloud)",
+  "gpu_expected": "NVIDIA RTX 4050 (laptop, BELUM diverifikasi)",
+  "existing_lock_registry": "../LOCKS.md",
+  "integration_status": "AUDITED_G00_DRAFT"
+}

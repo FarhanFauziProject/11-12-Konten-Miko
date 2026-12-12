@@ -1,0 +1,13 @@
+{
+  "diagnostic": true,
+  "jobs": [
+    {
+      "id": "SMOKE",
+      "blend": "work/smoke.blend",
+      "start": 1,
+      "end": 3,
+      "output": "work/smoke_render/v001",
+      "dependencies": []
+    }
+  ]
+}

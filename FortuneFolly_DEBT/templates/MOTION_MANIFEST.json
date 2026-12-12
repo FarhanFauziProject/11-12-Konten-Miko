@@ -1,0 +1,82 @@
+[
+  {
+    "id": "walk_side",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "walk_3q",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "run",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "stop_turn",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "sit_stand",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "grab_prop",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "talk_gesture",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "listen",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "gravity_react",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  },
+  {
+    "id": "door_contact",
+    "rig": null,
+    "action": null,
+    "clip": null,
+    "tested": false,
+    "status": "DRAFT"
+  }
+]

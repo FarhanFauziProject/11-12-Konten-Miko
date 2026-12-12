@@ -1,0 +1,22 @@
+Kamu adalah technical animator / rigger animasi 2D senior (cutout rig, anime TV, Blender Grease Pencil, sprite game). Review paket ini dalam BAHASA INDONESIA dan beri koreksi KONKRET.
+
+KONTEKS
+- Karakter tes ORIGINAL di Blender 5.3 Grease Pencil (2D murni). Produksi dikunci bertahap L00–L11. L00 (visual identity) dan L01 (desain karakter) SUDAH DIKUNCI. Paket ini L02 = CHARACTER RIG (tulang, sendi, pivot, deformasi).
+- Prioritas pemilik proyek: CARA KERJA PIPELINE harus benar dan bisa diulang. Jangan menyarankan memoles gambar karakter; fokus ke rig, timing, dan pipeline.
+- Tes: pukulan 12 gambar on 2s (12 fps), gerak sekunder pegas teredam (syal, rambut, mantel), output PNG alpha → sprite sheet 4×3 + JSON.
+- Setelah L02 dikunci: L03 = mendarat jongkok, berdiri (rambut/mantel/syal berkibar), dash, pukul.
+
+ISI ZIP
+- 1_gambar/punch_sheet.png (+ versi latar terang punch_sheet_cek.png) dan punch_sheet_preview.gif.
+- 1_gambar/punch_sheet.json — format data sprite.
+- 2_konteks/L02_character_rig.md — hirarki, urutan lapis, tabel pegas, kelemahan yang sudah diketahui. secondary.json = sudut sekunder per frame. LOCKS.md.
+- 3_kode/ — rig_punch.py (rig + animasi + simulasi + render), rig_34.json (grup + pivot), make_spritesheet.py, gp_lib.py.
+
+YANG SAYA MINTA (jawab per nomor; tiap poin: MASALAH → KENAPA → PERBAIKAN dengan angka konkret: derajat per frame, Hz/ζ, posisi pivot, struktur data)
+1. Struktur rig: apakah hirarki tulang dan urutan lapis benar untuk cutout 2D? Grup apa yang wajib dipecah sebelum L03 (kaki, tangan, mantel, syal)?
+2. Pivot & sendi: sambungan mana yang akan kelihatan patah/terbuka saat sudut ekstrem, dan teknik apa (overlap bulat, swap gambar, deform GP lattice/armature) yang paling cocok?
+3. Timing pukulan: apakah antisipasi–kena–pulih di 12 gambar sudah terbaca? Ubah nilai derajat per frame mana?
+4. Gerak sekunder: apakah parameter pegas (tabel di doc) realistis? Bagian mana terlalu kaku/terlalu liar? Angka baru?
+5. Multi-sudut: bagaimana sebaiknya rig menangani ganti sudut (depan/3-4/samping) untuk dash dan berbalik — swap set gambar per sudut, atau rig terpisah per sudut?
+6. Pipeline output: apakah format sprite sheet + JSON (anchor kaki, frame tetap, 83 ms) siap dipakai di engine/editor video? Apa yang kurang (trim per frame, pivot per frame, event "hit")?
+7. Penilaian akhir: L02 LAYAK DIKUNCI / PERLU REVISI, dengan 5 perbaikan terpenting diurutkan dari dampak terbesar untuk pipeline.

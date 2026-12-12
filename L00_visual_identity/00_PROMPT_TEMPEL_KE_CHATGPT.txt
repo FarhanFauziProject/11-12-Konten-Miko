@@ -1,0 +1,22 @@
+Kamu adalah art director animasi 2D senior (Grease Pencil / cel shading / anime-style TV production). Tolong review paket ini dalam BAHASA INDONESIA dan beri koreksi KONKRET.
+
+KONTEKS
+- Saya sedang membuat karakter tes ORIGINAL di Blender 5.3 Grease Pencil (2D murni). Tingkat detailnya ditargetkan setara channel YouTube "Miko" (@MikoIf), tapi karakternya bukan karakter Miko.
+- Produksi dikunci bertahap L00–L11 (lihat 2_konteks/LOCKS.md). Paket ini untuk L00 = VISUAL IDENTITY (identitas visual & referensi). Lembar desain karakter (depan/3/4/samping) baru dibuat di L01, setelah L00 dikunci.
+- Brief karakter: rambut putih-perak sebahu 12–16 gumpalan runcing berlapis + 2 helai antena + poni menutup satu mata; mantel panjang hitam sampai betis, kerah tinggi, lapisan dalam merah tua, ujung robek; rompi abu tempur dengan 2 tali silang; kaos hitam; ikat pinggang ganda + 2 kantong + rantai; celana kargo; bot tinggi + pelindung lutut; syal merah 2 ekor; sarung tangan tanpa jari; ban lengan simbol original; anting satu sisi; kalung taring; perban lengan bawah; mata emas glow saat siap serang. Animasi on 2s (12 fps): mendarat jongkok, berdiri, dash, pukul, dengan gerak sekunder rambut/mantel/syal.
+
+ISI ZIP
+- 1_gambar/L00_spesimen_gaya.png — papan spesimen yang dirender langsung di Blender GP: palet 3 tone, 4 tebal garis, tes gumpalan rambut, tes kain mantel, tes mata glow.
+- 2_konteks/catatan_gaya_miko.md — catatan riset dari ±600 frame 5 video Miko (frame referensi tidak disertakan).
+- 2_konteks/L00_visual_identity.md — aturan yang diajukan untuk dikunci.
+- 3_kode/ — skrip Python Blender (gp_lib.py, l00_spesimen.py, label_l00.py).
+
+YANG SAYA MINTA (jawab per nomor, dan untuk tiap poin tulis: MASALAH → KENAPA → PERBAIKAN dengan angka/hex/radius konkret)
+1. Palet: apakah 12 baris palet harmonis dan terbaca di latar malam ungu (#2a2550–#4b3f78) DAN latar siang lavender (#b9adc9)? Warna mana yang terlalu dekat/terlalu gelap (khususnya mantel hitam vs kaos hitam vs celana vs bot)? Usulkan hex pengganti.
+2. Tebal garis: apakah rasio 0.011 / 0.007 / 0.004 / 0.0035 cocok untuk karakter setinggi ±900 px di 1080p? Perlu taper atau tidak?
+3. Rambut: apakah tes gumpalan rambut (3 tone + highlight irisan + helai) sudah setara/di atas detail Miko? Apa yang membuatnya masih terlihat "datar" atau "seperti tanduk", dan bagaimana bentuk gumpalan sebaiknya diubah?
+4. Kain mantel: apakah ujung robek dan lipatan terlihat seperti kain, bukan kertas bergerigi? Beri aturan bentuk robekan yang lebih organik.
+5. Mata glow: apakah glow 2 lapis cukup "menyala" tanpa terlihat blur murahan?
+6. Aturan di L00_visual_identity.md: ada aturan yang kurang, bertentangan, atau terlalu longgar untuk dikunci? Apa yang wajib ditambahkan sebelum L00 dikunci?
+7. Kode: ada kesalahan/risiko di gp_lib.py untuk Blender 5.3 Grease Pencil (fill via fill_id + hide_stroke, use_lights=False, konversi sRGB→linear)?
+8. Penilaian akhir: L00 LAYAK DIKUNCI / PERLU REVISI, dengan daftar 3 revisi paling penting.

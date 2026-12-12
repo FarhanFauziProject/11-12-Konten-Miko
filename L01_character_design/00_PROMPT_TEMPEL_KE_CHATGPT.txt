@@ -1,0 +1,23 @@
+Kamu adalah character designer + art director animasi 2D senior (anime TV, cel shading, Blender Grease Pencil). Review paket ini dalam BAHASA INDONESIA dan beri koreksi KONKRET.
+
+KONTEKS
+- Karakter tes ORIGINAL di Blender 5.3 Grease Pencil (2D murni). Tingkat detail ditargetkan setara channel YouTube "Miko" (@MikoIf); karakternya bukan karakter Miko.
+- Produksi dikunci bertahap L00–L11. L00 (Visual Identity: palet, tebal garis, shading 3 tone, cahaya kiri atas) SUDAH DIKUNCI. Paket ini L01 = CHARACTER DESIGN (kepala, mata, badan, proporsi, outline). Setelah L01 dikunci baru masuk L02 rig dan L03 animasi (mendarat jongkok, berdiri dengan rambut/mantel/syal berkibar, dash, pukul, on 2s 12 fps).
+- Brief: rambut putih-perak sebahu 12–16 gumpalan runcing berlapis, poni menutup satu mata, 2 helai antena; mantel hitam sampai betis, kerah tinggi, dalam merah tua, ujung robek; rompi abu tempur + 2 tali silang; kaos hitam; sabuk ganda + 2 kantong + rantai; celana kargo; bot tinggi bertali + pelindung lutut; syal merah 2 ekor; sarung tangan tanpa jari; ban lengan simbol original; anting satu sisi; kalung taring; perban satu lengan bawah; mata emas.
+
+ISI ZIP
+- 1_gambar/L01_lembar_karakter.png — lembar 4K: depan 0°, 3/4 40°, samping 90° (render Grease Pencil asli).
+- 1_gambar/L01_detail.png — crop detail kepala 3 sudut, rompi/sabuk, lengan, lutut/bot.
+- 2_konteks/L01_character_design.md — proporsi, lapisan kostum, asimetri, kelemahan yang sudah saya ketahui.
+- 2_konteks/L00_visual_identity.md + LOCKS.md — aturan yang sudah dikunci.
+- 3_kode/ — char_geo.py (geometri 3D→2D + shading shapely), gp_from_json.py, gp_lib.py.
+
+YANG SAYA MINTA (jawab per nomor; tiap poin: MASALAH → KENAPA → PERBAIKAN dengan angka konkret: koordinat z/φ, lebar, jumlah, hex, radius)
+1. Siluet: apakah siluet hitam pekat ketiga sudut langsung terbaca & khas? Bagian mana yang menggumpal jadi satu blok gelap (mantel + lengan + celana)? Usulkan cara memecah blok gelap itu.
+2. Proporsi (≈5.8 kepala, bahu 2× lebar kepala): cocok untuk karakter aksi gaya anime-YouTube? Angka yang kamu sarankan?
+3. Kepala & rambut: kenapa puncak rambut terlihat seperti topi datar, dan bagaimana menyusun 16 gumpalan agar siluet kepala runcing dan dinamis di 3 sudut? Apakah poni dan 2 antena sudah terbaca?
+4. Wajah & mata: apakah ekspresi netral, bentuk mata, dan posisi fitur sudah menarik? Bagaimana memperbaiki profil samping yang hampir tertutup rambut?
+5. Kostum: apakah tingkat detail setara/di atas Miko tanpa jadi berantakan? Detail mana yang hilang/tidak terbaca (rantai, kantong, kalung taring, simbol ban lengan, sarung tangan)?
+6. Konsistensi 3 sudut: ada bagian yang berpindah/berubah ukuran secara salah antar sudut?
+7. Kesiapan untuk animasi (L02/L03): bagian mana yang akan sulit di-rig atau bermasalah saat bergerak sekunder (ekor syal, ujung mantel, gumpalan rambut, lengan digulung)? Apa yang sebaiknya diubah SEKARANG sebelum desain dikunci?
+8. Penilaian akhir: L01 LAYAK DIKUNCI / PERLU REVISI, dengan 5 revisi paling penting diurutkan dari dampak terbesar.

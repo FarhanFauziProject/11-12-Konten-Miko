@@ -1,0 +1,119 @@
+{
+ "shadow_dir": [
+  -0.299,
+  -1.296,
+  -1.0
+ ],
+ "shadow_opacity": 0.5,
+ "cam": {
+  "name": "cam_OP008",
+  "pos": [
+   -2.35,
+   -26.6,
+   7.3
+  ],
+  "yaw_deg": 14.04,
+  "pitch_deg": 9.53,
+  "lens": 45,
+  "fstop": 2.0,
+  "focus": "OLIVER_root"
+ },
+ "cast": [
+  {
+   "name": "oliver",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g04/out/frames/freeze_hands/freeze_hands_props.blend",
+   "clip": "freeze_hands",
+   "pos": [
+    -3.0,
+    -24.0,
+    6.0
+   ],
+   "yaw_deg": 0.0,
+   "offset": -8
+  }
+ ],
+ "props": [],
+ "scene": "G05_lobby",
+ "frames": [
+  1,
+  72
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP008.blend",
+ "hide": [
+  "OLIVER_pickup_mop",
+  "OLIVER_bayangan"
+ ],
+ "prop_keys": {},
+ "expr": [
+  {
+   "char": "oliver",
+   "heads": [
+    [
+     1,
+     "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g08/heads/oliver_frightened/head_still.blend"
+    ]
+   ]
+  }
+ ],
+ "reuse": [
+  {
+   "name": "prop_mop",
+   "pose_frame": 96,
+   "loc": [
+    -2.78,
+    -24.0,
+    7.3
+   ],
+   "rot": [
+    0,
+    84,
+    0
+   ],
+   "move": [
+    [
+     1,
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     10,
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     60,
+     [
+      -0.1,
+      0,
+      2.6
+     ]
+    ],
+    [
+     72,
+     [
+      -0.1,
+      0,
+      2.6
+     ]
+    ]
+   ],
+   "tilt": [
+    [
+     10,
+     0.0
+    ],
+    [
+     60,
+     14.0
+    ]
+   ]
+  }
+ ],
+ "tween": "BEZIER"
+}

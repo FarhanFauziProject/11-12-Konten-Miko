@@ -1,0 +1,13 @@
+00:02.281  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05\blend\G05_lobby_master_v003.blend"
+BlenderMCP addon registered
+OLIVER_SHIFT ['prop_mopAction', 'rigAction'] -70
+OLIVER_ACTION C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g08/src/oliver_step_aside/oliver_step_aside.blend rigAction.002
+PLACED NASABAH objs 23 shadow 25
+EXPR OLIVER [(1, 'gp_head'), (44, 'OLIVER_head_oliver_restrained_smile')]
+TWEEN BEZIER ['OLIVER_head_oliver_restrained_smileAction', 'gp_headAction', 'prop_mopAction', 'rigAction.002', 'rigAction.003']
+Info: Saved copy as "OP005.blend"
+SAVED C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP005.blend
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

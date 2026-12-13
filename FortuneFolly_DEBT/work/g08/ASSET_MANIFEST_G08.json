@@ -1,0 +1,350 @@
+{
+ "gate": "G08",
+ "note": "Polesan opening S01 30 s: on 1s (tween BEZIER di file shot), ekspresi tukar kepala, klip langkah Oliver & reaksi figuran, pel master dipakai ulang, staging OP001, SFX rekaman asli CC0. Render review 50%. DRAF.",
+ "third_party_assets": [
+  {
+   "name": "jalan_kota",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/2722.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "kereta_rem",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/3043.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "kertas",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/0785.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "keyboard",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/1734.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "langkah_sepatu",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/0514.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "murmur_lobi",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/3542.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "pel_ember",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/1579.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  },
+  {
+   "name": "tepuk_tangan",
+   "source": "https://bigsoundbank.com/UPLOAD/mp3/0019.mp3",
+   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)"
+  }
+ ],
+ "shot_blends_local": [
+  "blender/shots/v002/OP001.blend",
+  "blender/shots/v002/OP002.blend",
+  "blender/shots/v002/OP003.blend",
+  "blender/shots/v002/OP004.blend",
+  "blender/shots/v002/OP005.blend",
+  "blender/shots/v002/OP006.blend",
+  "blender/shots/v002/OP007.blend",
+  "blender/shots/v002/OP008.blend"
+ ],
+ "files": [
+  {
+   "path": "work/G08_NOTES.md",
+   "sha256": "4dcb5d064b8a6cf260dde488cf97ae8f1f83d99ce744050a2e72c49a22c8dced"
+  },
+  {
+   "path": "work/g08/ab_tween.py",
+   "sha256": "ba0fd64a6dd7c43f9b443b5ae4e6799deff214f643c82d570d1eacf8033acdd7"
+  },
+  {
+   "path": "work/g08/audio/G08_S01_mix.wav",
+   "sha256": "0a3ae01017dca61a472afc8047bce64f7f9d099c4e4afca667da57f88565e2b1"
+  },
+  {
+   "path": "work/g08/audio/cues.json",
+   "sha256": "58beb796e7ca8058e4fa145771546535abdc5817538a72743693a7c8f86a83f0"
+  },
+  {
+   "path": "work/g08/audio/sfx/INDEX.json",
+   "sha256": "a43bd614637f9ff88111f5c130bce4c79dbc2768a97e8ff04c9f57facae65671"
+  },
+  {
+   "path": "work/g08/audio/sfx/jalan_kota.wav",
+   "sha256": "149700e194c35c72612f38d703022a811e15ebd8ecdfbf4d334dbf094c0f8f82"
+  },
+  {
+   "path": "work/g08/audio/sfx/kereta_rem.wav",
+   "sha256": "c66b8d85f7353bad3cf3f79f37b60b95253ddd558ec7518ca8bb78402cb04c85"
+  },
+  {
+   "path": "work/g08/audio/sfx/kertas.wav",
+   "sha256": "23139ac55aab7421ae7b0d12426ab7240eb522c531a443005a6e08020e8ba3e4"
+  },
+  {
+   "path": "work/g08/audio/sfx/keyboard.wav",
+   "sha256": "4ca2007f702605651aac639ff588637af637406ad21a340ad44eff650af87e6d"
+  },
+  {
+   "path": "work/g08/audio/sfx/langkah_sepatu.wav",
+   "sha256": "c685944d66a7999bcfffa85b180e38bdd32d01977fedef7b8a0bb5e9bfda1231"
+  },
+  {
+   "path": "work/g08/audio/sfx/murmur_lobi.wav",
+   "sha256": "1f77fcfafcd2a4c1c33f5f0954cce8fcc173e43f370e484ac1cb229a22dae71d"
+  },
+  {
+   "path": "work/g08/audio/sfx/pel_ember.wav",
+   "sha256": "513f9537aa93dfdddd6e940aae77ea35879115d613f2a40c650575ddd9652736"
+  },
+  {
+   "path": "work/g08/audio/sfx/tepuk_tangan.wav",
+   "sha256": "1b9df2212a8ad0aaa3488effd9883a75fbe70c1f0e41c7e46cc64b45724a2381"
+  },
+  {
+   "path": "work/g08/build_shot.py",
+   "sha256": "3fdaa6915b460989c6c45ce739e5c6b2f41789808b42bfd0ff97268a866273dc"
+  },
+  {
+   "path": "work/g08/clips/extra_react.json",
+   "sha256": "3f58f472c061af023e57b5ca767394d69e9d3c3c290d89211001c4f7eae79683"
+  },
+  {
+   "path": "work/g08/clips/extra_react.py",
+   "sha256": "c4f12e0b983b7d5537035ed79568f38aedeb8c7ac143c097e30cd8f8d8bdfea7"
+  },
+  {
+   "path": "work/g08/clips/oliver_step_aside.json",
+   "sha256": "e598cb52c0f6301e392a14fff42e29d89374003558c079842100b14b9d4a78c9"
+  },
+  {
+   "path": "work/g08/clips/oliver_step_aside.py",
+   "sha256": "1fa74cdf329caba149ccbd28af1de1d243c7d90cbae0094d935deca1d62985d4"
+  },
+  {
+   "path": "work/g08/clips_g08.py",
+   "sha256": "addcfb94128abf5b342efe9762f8dbb9e086a01a1e57dd70acc6f4ecb06f5b47"
+  },
+  {
+   "path": "work/g08/expr_heads.py",
+   "sha256": "2929c671effb66616b9871dec496a03edce15cd92e10d49b6b6a39f6add840b9"
+  },
+  {
+   "path": "work/g08/heads/head_still.py",
+   "sha256": "528e8f7e35b5dc63f0b1f42d2ea1d4caeedcce294f65b04c9b69f593fa59e964"
+  },
+  {
+   "path": "work/g08/heads/oliver_frightened.log",
+   "sha256": "da88e3183d50d9ac62b7d97768dc551a8f2f6fe1b09d6da4718004d13d134917"
+  },
+  {
+   "path": "work/g08/heads/oliver_frightened_rig_40.json",
+   "sha256": "4299c0cbec81a7685cb2bcfe96030f690cf081ab946baeb6a7146133ef1fc770"
+  },
+  {
+   "path": "work/g08/heads/oliver_restrained_smile.log",
+   "sha256": "72f1f9f22c2f0a548963160d3961fea078dbd6b3b5040bae0b1a57cfa6385e97"
+  },
+  {
+   "path": "work/g08/heads/oliver_restrained_smile_rig_40.json",
+   "sha256": "7fb9465f5eb0971b7fa3a94814945bdadf9e3e43acf5126f7ff0e9e7a59c99f4"
+  },
+  {
+   "path": "work/g08/heads/victoria_public_smile.log",
+   "sha256": "37e0c4c6d35b9f3d8d33eddf41cdff9431ecaf9044e549dbf7c255b66d26f9e3"
+  },
+  {
+   "path": "work/g08/heads/victoria_public_smile_rig_40.json",
+   "sha256": "c67f2d4da0410d1e961d34172c45008634ef08b5bfaf65c19d770d803824690e"
+  },
+  {
+   "path": "work/g08/heads/victoria_smile_falters.log",
+   "sha256": "79febf282feda852b494c99d744d4c331d235897323983a76c0ebe9bda07dbb2"
+  },
+  {
+   "path": "work/g08/heads/victoria_smile_falters_rig_40.json",
+   "sha256": "e01641574864d5cce65539995d6232141e4f41d10ae6b74f88024184b5104a53"
+  },
+  {
+   "path": "work/g08/logs/OP001.build.log",
+   "sha256": "57bf898c0b7bdc45af9f9b6d756818d72cf3bb092d4e4cc4afdcb6cd18aaee96"
+  },
+  {
+   "path": "work/g08/logs/OP001.render.log",
+   "sha256": "b2577a01fe7634a70760d164377ec2a0f242b0badf51e093d112f4e343c1fb34"
+  },
+  {
+   "path": "work/g08/logs/OP002.build.log",
+   "sha256": "cd6e870de97007b54604a30f51a7ffa40be150ab98fe759425f0a5f1a224a89e"
+  },
+  {
+   "path": "work/g08/logs/OP002.render.log",
+   "sha256": "d1dd47e0f353611fa9b04c817097e9b866cac75b215d3e4c7b9322aa23e91873"
+  },
+  {
+   "path": "work/g08/logs/OP003.build.log",
+   "sha256": "85b394ca2d4b975bf916e4291f42bd400f91b8d4a6d131a1845d224690df6a71"
+  },
+  {
+   "path": "work/g08/logs/OP003.render.log",
+   "sha256": "7b611b6bc8cbc247a2418fcddf5b82bc54b0dbbf5f53c160fd5501df9f45aa2f"
+  },
+  {
+   "path": "work/g08/logs/OP004.build.log",
+   "sha256": "31a55892b00732619471999441b7c82fe8a6a2daa3534656188946111b466dc8"
+  },
+  {
+   "path": "work/g08/logs/OP004.render.log",
+   "sha256": "1ba46bd4c2f3a44f4e7a5e2f53e392acf8d1acd6b8279f072426a4f387123bd2"
+  },
+  {
+   "path": "work/g08/logs/OP005.build.log",
+   "sha256": "73c5b35a88c981c75b6a1b4237291fe63884ccc2209bebf7a90462bf163cb268"
+  },
+  {
+   "path": "work/g08/logs/OP005.render.log",
+   "sha256": "0fbb89ca99a30d617a67b6cc0f68034ef79994ecb7df17ead33c89d06e577c1e"
+  },
+  {
+   "path": "work/g08/logs/OP006.build.log",
+   "sha256": "ae8694ece12c1f5635af326e9774dadfe2b645aec6e6228bdadac3d7884d8e51"
+  },
+  {
+   "path": "work/g08/logs/OP006.render.log",
+   "sha256": "5bfb45ed5ecfc4c4eeea8bc25b7b176a4060b42d6c39b1c5d22e29baea02afe2"
+  },
+  {
+   "path": "work/g08/logs/OP007.build.log",
+   "sha256": "703daf507e7668b1d547b1732a6c6156771e555b37503513d842a7557cbd0cd8"
+  },
+  {
+   "path": "work/g08/logs/OP007.render.log",
+   "sha256": "5c2aec80c847eb6b55db7cf9515a097dce6db54dbed2c02c06c2ddc597baa1a0"
+  },
+  {
+   "path": "work/g08/logs/OP008.build.log",
+   "sha256": "f23c9b7c5f37a023fd29a53ee2dea30a9d9a4f62ca786e4089c4828bb831ddef"
+  },
+  {
+   "path": "work/g08/logs/OP008.render.log",
+   "sha256": "e8514adfc641bf811b6d125673f9e88c7d3b6436f05194c392e669a0620d8bf6"
+  },
+  {
+   "path": "work/g08/post.py",
+   "sha256": "be3d21523d4b8f47b957fc1cc2156a3b19af290cf86b25adb4a7aae4143b6754"
+  },
+  {
+   "path": "work/g08/preview/G08_AB_OP004_on2s_vs_on1s.mp4",
+   "sha256": "307052ea55a7285e3d4f7e0a57a2efb82b67f792bb1cd8225036fd8eeca2bbea"
+  },
+  {
+   "path": "work/g08/preview/G08_AB_OP004_on2s_vs_on1s_lambat.mp4",
+   "sha256": "60f5d1f70c72caf8b4219eba5e3419f2224f66f86c51061907184cde92e8b93a"
+  },
+  {
+   "path": "work/g08/preview/G08_kontak_S01.png",
+   "sha256": "705e9d645539e191ad5cfef26f735ebd5a16c49fb4294dca0e613fe56c4228dd"
+  },
+  {
+   "path": "work/g08/preview/G08_opening_S01.mp4",
+   "sha256": "fde90e6b00eab3916923deb617fc0da768bd55a9dd3f3b8eca5ea8c753895d84"
+  },
+  {
+   "path": "work/g08/preview/clip_antre1_react/extra_react.mp4",
+   "sha256": "ca0255532727fa2933d2d1681ca3d44028b70555e69d96714604e42c1e1ba1b9"
+  },
+  {
+   "path": "work/g08/preview/clip_antre1_react/extra_react_kontak.png",
+   "sha256": "17e083eef423bc548ab6feab2d83682f6945751eec699d0e7d30999202fb2f48"
+  },
+  {
+   "path": "work/g08/preview/clip_antre1_react/extra_react_onion.png",
+   "sha256": "e3a2e7a8c25061d72f6f480a2e01e7b4ee9d1db96a014c034fd97f3762995dbb"
+  },
+  {
+   "path": "work/g08/preview/clip_antre2_react/extra_react.mp4",
+   "sha256": "b49e9178f9ec3ab095f6fac686dff2b90a13af7ec9742a8a100f5168de534031"
+  },
+  {
+   "path": "work/g08/preview/clip_antre2_react/extra_react_kontak.png",
+   "sha256": "e7d8c52533cb282e0699d5c26d418562b97690dab6dc6416af0cfe57d2fb6af5"
+  },
+  {
+   "path": "work/g08/preview/clip_antre2_react/extra_react_onion.png",
+   "sha256": "03f8024bb89e94ca9b125982c7d30f992a5cc27487edbfff9e3e3b4ef9a82e9f"
+  },
+  {
+   "path": "work/g08/preview/clip_oliver_step_aside/oliver_step_aside.mp4",
+   "sha256": "f29ebae3c55c53841961b934c86d27073ebc9d3beaa4d32503523cd77bbf9b64"
+  },
+  {
+   "path": "work/g08/preview/clip_oliver_step_aside/oliver_step_aside_kontak.png",
+   "sha256": "01daa633ce46aa3542f7c26301527cae9d6f8dde90682d417c7802fd6ce22b21"
+  },
+  {
+   "path": "work/g08/preview/clip_oliver_step_aside/oliver_step_aside_onion.png",
+   "sha256": "060d0b4c9a5244772eae88ab0ef10aab11ca9b16ea5b0ce1b49bb43d3ef22218"
+  },
+  {
+   "path": "work/g08/preview/post_report.json",
+   "sha256": "95bdbe884320656b8ce3804817e87a864123f13a7455bc6c4ceb160228018691"
+  },
+  {
+   "path": "work/g08/run_g08.sh",
+   "sha256": "d0084acce6ad69c163264adc310980c59dbf49ed70781f80e9947bcb3f500891"
+  },
+  {
+   "path": "work/g08/sfx.py",
+   "sha256": "24d1adf8a575bee3defed96b9156c1d5ef96f6078fedd8159d4ea8661f3767c0"
+  },
+  {
+   "path": "work/g08/shots/OP001.json",
+   "sha256": "e1861cf878692ff43d1e9224b893c0dd93649a364632ca57d842131ff544f879"
+  },
+  {
+   "path": "work/g08/shots/OP002.json",
+   "sha256": "89c28f556e1256dd1fe88a7749592f21a32059df51267c340265cd377f906c2b"
+  },
+  {
+   "path": "work/g08/shots/OP003.json",
+   "sha256": "41ed5afabdb55c63c58b0aa0ac613c4ff52004930a6b398d45875630cd4012f8"
+  },
+  {
+   "path": "work/g08/shots/OP004.json",
+   "sha256": "458029fcac3a616b7c25333437cd9bc3959fe668999a06c1117d2962e688f0c2"
+  },
+  {
+   "path": "work/g08/shots/OP005.json",
+   "sha256": "477c452a5c2b4debe4084fde30594b7aac23607e9e9bc1b588e35cd64e2af335"
+  },
+  {
+   "path": "work/g08/shots/OP006.json",
+   "sha256": "4bdfbd643ded66743f53e999cb25718706319402b24e9ad1a6ab9cc9a9bebbe5"
+  },
+  {
+   "path": "work/g08/shots/OP007.json",
+   "sha256": "ca10c74c4a21f0f2ab28c2198a4f22fa92495141b50114faa79f4aa0527a7b5d"
+  },
+  {
+   "path": "work/g08/shots/OP008.json",
+   "sha256": "e733af3bac543879c4616065b13070206aef748d6561a4b0e39896056fe7c161"
+  },
+  {
+   "path": "work/g08/shots/jobs.json",
+   "sha256": "69cb7645723c2d5901016b76783fc131bf132fb9dfe238c8b0666c304d742872"
+  },
+  {
+   "path": "work/g08/shots_g08.py",
+   "sha256": "dc5662ef90a1884a6c2bd33f993f8ce879e4d914c9564405ae57328217659f18"
+  },
+  {
+   "path": "work/g08/validate_g08.py",
+   "sha256": "a81d5e734216913778e741a46aab4bfcd41287361e84a360c20274100012c47a"
+  }
+ ]
+}

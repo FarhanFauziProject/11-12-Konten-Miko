@@ -1,0 +1,114 @@
+{
+ "render_method": {
+  "aiStandardSurface3SG": "DITHERED"
+ },
+ "shadow_dir": [
+  0.12,
+  -0.93,
+  -0.35
+ ],
+ "cam": {
+  "name": "cam_OP001a",
+  "pos": [
+   -40.0,
+   90.0,
+   3.0
+  ],
+  "yaw_deg": -52.88,
+  "pitch_deg": 21.74,
+  "lens": 24,
+  "fstop": 8.0,
+  "focus": null
+ },
+ "cast": [
+  {
+   "name": "victoria",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/victoria_brace.blend",
+   "clip": "brace",
+   "pos": [
+    0.0,
+    127.8,
+    19.3
+   ],
+   "yaw_deg": -52.88,
+   "shadow": false,
+   "billboard": true
+  }
+ ],
+ "scene": "G05_viaduk",
+ "frames": [
+  1,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP001.blend",
+ "slide": [
+  {
+   "name": "kereta_01",
+   "dir": [
+    0.0,
+    0.992546151641322,
+    -0.12186934340514748
+   ],
+   "keys": [
+    [
+     1,
+     -8.0
+    ],
+    [
+     60,
+     0.0
+    ],
+    [
+     64,
+     0.12
+    ],
+    [
+     70,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "cam_keys": [
+  [
+   1,
+   {
+    "pos": [
+     -40.0,
+     90.0,
+     3.0
+    ],
+    "yaw_deg": -52.88,
+    "pitch_deg": 21.74,
+    "lens": 24
+   }
+  ],
+  [
+   60,
+   {
+    "pos": [
+     -26.0,
+     102.0,
+     12.0
+    ],
+    "yaw_deg": -57.38,
+    "pitch_deg": 16.87,
+    "lens": 28
+   }
+  ],
+  [
+   96,
+   {
+    "pos": [
+     -20.5,
+     105.52,
+     13.98
+    ],
+    "yaw_deg": -57.38,
+    "pitch_deg": 16.87,
+    "lens": 32
+   }
+  ]
+ ],
+ "tween": "BEZIER"
+}

@@ -1,0 +1,50 @@
+{
+ "jalan_kota": {
+  "bigsoundbank_id": "2722",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 12.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/2722.mp3"
+ },
+ "kereta_rem": {
+  "bigsoundbank_id": "3043",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 8.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/3043.mp3"
+ },
+ "kertas": {
+  "bigsoundbank_id": "0785",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 4.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/0785.mp3"
+ },
+ "keyboard": {
+  "bigsoundbank_id": "1734",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 4.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/1734.mp3"
+ },
+ "langkah_sepatu": {
+  "bigsoundbank_id": "0514",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 4.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/0514.mp3"
+ },
+ "murmur_lobi": {
+  "bigsoundbank_id": "3542",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 12.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/3542.mp3"
+ },
+ "pel_ember": {
+  "bigsoundbank_id": "1579",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 3.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/1579.mp3"
+ },
+ "tepuk_tangan": {
+  "bigsoundbank_id": "0019",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 4.0,
+  "url": "https://bigsoundbank.com/UPLOAD/mp3/0019.mp3"
+ }
+}

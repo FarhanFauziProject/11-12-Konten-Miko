@@ -1,0 +1,1 @@
+CLIP = {'name': 'head_still', 'n': 1, 'loop': 0, 'events': {}, 'hip': [[0.0, -0.01]], 'root': [[0, 0]], 'feet': {'R': [[0.07, 0, 0]], 'L': [[-0.08, 0, 0]]}, 'key': {'torso': [-0.5657], 'head': [-1.5], 'arm_R_up': [0.0], 'arm_R_fore': [10.0], 'arm_R_hand': [0.0], 'arm_L_up': [0.0], 'arm_L_fore': [12.0], 'arm_L_hand': [0.0]}}

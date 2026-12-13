@@ -1,0 +1,17 @@
+{
+ "scene": "G05_backoffice",
+ "cast": [],
+ "use_cam": "cam_OP006",
+ "cam_push": 0.12,
+ "frames": [
+  1,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP006.blend",
+ "shadow_dir": [
+  0,
+  0,
+  -1
+ ],
+ "tween": "BEZIER"
+}

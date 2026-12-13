@@ -1,0 +1,57 @@
+{
+ "total_frames": 720,
+ "shots": [
+  {
+   "id": "OP001",
+   "frames": 96,
+   "rendered": 96
+  },
+  {
+   "id": "OP002",
+   "frames": 72,
+   "rendered": 72
+  },
+  {
+   "id": "OP003",
+   "frames": 96,
+   "rendered": 96
+  },
+  {
+   "id": "OP004",
+   "frames": 96,
+   "rendered": 96
+  },
+  {
+   "id": "OP005",
+   "frames": 96,
+   "rendered": 96
+  },
+  {
+   "id": "OP006",
+   "frames": 96,
+   "rendered": 96
+  },
+  {
+   "id": "OP007",
+   "frames": 96,
+   "rendered": 96
+  },
+  {
+   "id": "OP008",
+   "frames": 72,
+   "rendered": 72
+  }
+ ],
+ "level_db_per_3s": [
+  -19.9,
+  -22.9,
+  -23.4,
+  -23.2,
+  -22.6,
+  -24.4,
+  -23.4,
+  -26.3,
+  -26.7,
+  -19.9
+ ]
+}

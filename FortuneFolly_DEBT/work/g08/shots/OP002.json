@@ -1,0 +1,101 @@
+{
+ "render_method": {
+  "aiStandardSurface3SG": "DITHERED"
+ },
+ "level": [
+  {
+   "name": "kereta_01",
+   "front_y": 107.0,
+   "floor_z": 19.25,
+   "x": 0.0
+  }
+ ],
+ "shadow_dir": [
+  0.12,
+  -0.93,
+  -0.35
+ ],
+ "cam": {
+  "name": "cam_OP002",
+  "pos": [
+   4.883699999999999,
+   105.3202,
+   20.5
+  ],
+  "yaw_deg": -234.98,
+  "pitch_deg": -1.25,
+  "lens": 40,
+  "fstop": 2.0,
+  "focus": "victoria"
+ },
+ "cast": [
+  {
+   "name": "victoria",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/src/victoria_public_wave.blend",
+   "clip": "public_wave",
+   "pos": [
+    3.0,
+    104.0,
+    19.0
+   ],
+   "yaw_deg": -234.98,
+   "offset": -40
+  }
+ ],
+ "scene": "G05_viaduk",
+ "frames": [
+  1,
+  72
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP002.blend",
+ "cam_keys": [
+  [
+   1,
+   {
+    "name": "cam_OP002",
+    "pos": [
+     4.883699999999999,
+     105.3202,
+     20.5
+    ],
+    "yaw_deg": -234.98,
+    "pitch_deg": -1.25,
+    "lens": 40,
+    "fstop": 2.0,
+    "focus": "victoria"
+   }
+  ],
+  [
+   72,
+   {
+    "name": "cam_OP002",
+    "pos": [
+     4.6577,
+     105.1618,
+     20.494
+    ],
+    "yaw_deg": -234.98,
+    "pitch_deg": -1.25,
+    "lens": 40,
+    "fstop": 2.0,
+    "focus": "victoria"
+   }
+  ]
+ ],
+ "expr": [
+  {
+   "char": "victoria",
+   "heads": [
+    [
+     1,
+     "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g08/heads/victoria_public_smile/head_still.blend"
+    ],
+    [
+     36,
+     "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g08/heads/victoria_smile_falters/head_still.blend"
+    ]
+   ]
+  }
+ ],
+ "tween": "BEZIER"
+}

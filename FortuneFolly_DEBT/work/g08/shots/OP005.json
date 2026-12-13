@@ -1,0 +1,86 @@
+{
+ "shadow_dir": [
+  -0.299,
+  -1.296,
+  -1.0
+ ],
+ "shadow_opacity": 0.5,
+ "cam": {
+  "name": "cam_OP005",
+  "pos": [
+   -0.626,
+   -27.739,
+   7.55
+  ],
+  "yaw_deg": 32.41,
+  "pitch_deg": -4.52,
+  "lens": 40,
+  "fstop": 2.0,
+  "focus": "OLIVER_root"
+ },
+ "cast": [
+  {
+   "name": "nasabah",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/nasabah_punggung.blend",
+   "clip": "punggung",
+   "pos": [
+    -1.7,
+    -26.6,
+    6.0
+   ],
+   "yaw_deg": 32.41
+  }
+ ],
+ "scene": "G05_lobby",
+ "frames": [
+  1,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP005.blend",
+ "oliver": {
+  "offset": -70,
+  "action_from": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g08/src/oliver_step_aside/oliver_step_aside.blend",
+  "move": [
+   [
+    1,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    56,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    74,
+    [
+     0.32,
+     0,
+     0
+    ]
+   ]
+  ]
+ },
+ "expr": [
+  {
+   "char": "OLIVER",
+   "heads": [
+    [
+     1,
+     null
+    ],
+    [
+     44,
+     "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g08/heads/oliver_restrained_smile/head_still.blend"
+    ]
+   ]
+  }
+ ],
+ "tween": "BEZIER"
+}

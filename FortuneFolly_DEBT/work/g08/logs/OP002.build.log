@@ -1,0 +1,12 @@
+00:02.219  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05\blend\G05_viaduk_master_v001.blend"
+00:02.281  reports          | WARNING Library file, loading empty scene
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+BlenderMCP addon registered
+PLACED VICTORIA objs 23 shadow 25
+EXPR victoria [(1, 'victoria_head_victoria_public_smile'), (36, 'victoria_head_victoria_smile_falters')]
+TWEEN BEZIER ['gp_headAction', 'rigAction.001', 'victoria_head_victoria_public_smileAction', 'victoria_head_victoria_smile_faltersAction']
+Info: Saved copy as "OP002.blend"
+SAVED C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/v002/OP002.blend
+BlenderMCP addon unregistered
+
+Blender quit

@@ -17,3 +17,9 @@ FortuneFolly_DEBT/work/g06/sb/jobs*.txt
 FortuneFolly_DEBT/blender/shots/*.blend
 FortuneFolly_DEBT/work/g07/frames/
 FortuneFolly_DEBT/work/g07/shots/jobs.txt
+FortuneFolly_DEBT/blender/shots/**/*.blend
+FortuneFolly_DEBT/work/g08/frames/
+FortuneFolly_DEBT/work/g08/src/
+FortuneFolly_DEBT/work/g08/ab/
+FortuneFolly_DEBT/work/g08/heads/*/
+FortuneFolly_DEBT/work/g08/shots/jobs.txt

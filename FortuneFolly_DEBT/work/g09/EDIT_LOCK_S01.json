@@ -1,0 +1,302 @@
+{
+ "scene": "S01",
+ "fps": 24,
+ "frames": 720,
+ "duration_s": 30.0,
+ "source_mp4": "work/g08/preview/G08_opening_S01.mp4",
+ "source_mp4_sha256": "fde90e6b00eab3916923deb617fc0da768bd55a9dd3f3b8eca5ea8c753895d84",
+ "shots": [
+  {
+   "id": "OP001",
+   "frames": 96,
+   "global_in": 1,
+   "global_out": 96,
+   "tc_in": "00:00:00:00",
+   "tc_out": "00:00:04:00",
+   "script_in": 1,
+   "script_out": 96,
+   "lines": [
+    {
+     "kind": "vo",
+     "speaker": "NARRATOR",
+     "line": "In this world, power wasn't earned through training.",
+     "local_in": 13,
+     "local_out": 91,
+     "global_in": 13,
+     "global_out": 91
+    }
+   ],
+   "sync": [
+    {
+     "frame": 60,
+     "what": "kereta berhenti (victoria_brace gambar 30)",
+     "rule": "di dalam VO OP001"
+    }
+   ],
+   "source_blend": "blender/shots/v002/OP001.blend"
+  },
+  {
+   "id": "OP002",
+   "frames": 72,
+   "global_in": 97,
+   "global_out": 168,
+   "tc_in": "00:00:04:00",
+   "tc_out": "00:00:07:00",
+   "script_in": 97,
+   "script_out": 168,
+   "lines": [
+    {
+     "kind": "vo",
+     "speaker": "NARRATOR",
+     "line": "It was borrowed.",
+     "local_in": 20,
+     "local_out": 53,
+     "global_in": 116,
+     "global_out": 149
+    }
+   ],
+   "sync": [
+    {
+     "frame": 20,
+     "what": "gelang berbunyi + mock UI biaya muncul",
+     "rule": "sama dengan awal VO OP002"
+    },
+    {
+     "frame": 36,
+     "what": "senyum Victoria runtuh",
+     "rule": "sesudah awal VO OP002"
+    }
+   ],
+   "source_blend": "blender/shots/v002/OP002.blend"
+  },
+  {
+   "id": "OP003",
+   "frames": 96,
+   "global_in": 169,
+   "global_out": 264,
+   "tc_in": "00:00:07:00",
+   "tc_out": "00:00:11:00",
+   "script_in": 169,
+   "script_out": 264,
+   "lines": [
+    {
+     "kind": "vo",
+     "speaker": "NARRATOR",
+     "line": "The more you owed, the stronger you became.",
+     "local_in": 13,
+     "local_out": 84,
+     "global_in": 181,
+     "global_out": 252
+    }
+   ],
+   "sync": [],
+   "source_blend": "blender/shots/v002/OP003.blend"
+  },
+  {
+   "id": "OP004",
+   "frames": 96,
+   "global_in": 265,
+   "global_out": 360,
+   "tc_in": "00:00:11:00",
+   "tc_out": "00:00:15:00",
+   "script_in": 265,
+   "script_out": 360,
+   "lines": [
+    {
+     "kind": "vo",
+     "speaker": "NARRATOR",
+     "line": "Oliver owed nothing.",
+     "local_in": 37,
+     "local_out": 72,
+     "global_in": 301,
+     "global_out": 336
+    }
+   ],
+   "sync": [
+    {
+     "frame": 32,
+     "what": "Oliver meraih pel",
+     "rule": "—"
+    }
+   ],
+   "source_blend": "blender/shots/v002/OP004.blend"
+  },
+  {
+   "id": "OP005",
+   "frames": 96,
+   "global_in": 361,
+   "global_out": 456,
+   "tc_in": "00:00:15:00",
+   "tc_out": "00:00:19:00",
+   "script_in": 361,
+   "script_out": 456,
+   "lines": [
+    {
+     "kind": "dialogue",
+     "speaker": "CUSTOMER",
+     "line": "Could you move?",
+     "local_in": 25,
+     "local_out": 53,
+     "global_in": 385,
+     "global_out": 413
+    }
+   ],
+   "sync": [
+    {
+     "frame": 56,
+     "what": "Oliver mulai melangkah ke samping",
+     "rule": "sesudah dialog \"Could you move?\" selesai"
+    },
+    {
+     "frame": 44,
+     "what": "senyum tertahan Oliver",
+     "rule": "selama dialog (bereaksi pada kalimat)"
+    }
+   ],
+   "source_blend": "blender/shots/v002/OP005.blend"
+  },
+  {
+   "id": "OP006",
+   "frames": 96,
+   "global_in": 457,
+   "global_out": 552,
+   "tc_in": "00:00:19:00",
+   "tc_out": "00:00:23:00",
+   "script_in": 457,
+   "script_out": 552,
+   "lines": [
+    {
+     "kind": "vo",
+     "speaker": "NARRATOR",
+     "line": "Until one Tuesday morning…",
+     "local_in": 25,
+     "local_out": 84,
+     "global_in": 481,
+     "global_out": 540
+    }
+   ],
+   "sync": [],
+   "source_blend": "blender/shots/v002/OP006.blend"
+  },
+  {
+   "id": "OP007",
+   "frames": 96,
+   "global_in": 553,
+   "global_out": 648,
+   "tc_in": "00:00:23:00",
+   "tc_out": "00:00:27:00",
+   "script_in": 553,
+   "script_out": 648,
+   "lines": [],
+   "sync": [
+    {
+     "frame": 45,
+     "what": "antre1 bereaksi",
+     "rule": "berurutan"
+    },
+    {
+     "frame": 55,
+     "what": "antre2 bereaksi",
+     "rule": "berurutan"
+    },
+    {
+     "frame": 46,
+     "what": "Oliver ketakutan",
+     "rule": "—"
+    }
+   ],
+   "source_blend": "blender/shots/v002/OP007.blend"
+  },
+  {
+   "id": "OP008",
+   "frames": 72,
+   "global_in": 649,
+   "global_out": 720,
+   "tc_in": "00:00:27:00",
+   "tc_out": "00:00:30:00",
+   "script_in": 649,
+   "script_out": 720,
+   "lines": [
+    {
+     "kind": "vo",
+     "speaker": "NARRATOR",
+     "line": "…he became the most powerful man alive.",
+     "local_in": 3,
+     "local_out": 67,
+     "global_in": 651,
+     "global_out": 715
+    }
+   ],
+   "sync": [
+    {
+     "frame": 16,
+     "what": "saldo mock UI muncul",
+     "rule": "sesudah awal VO OP008"
+    },
+    {
+     "frame": 67,
+     "what": "potong hitam",
+     "rule": "tidak sebelum VO OP008 selesai"
+    }
+   ],
+   "source_blend": "blender/shots/v002/OP008.blend"
+  }
+ ],
+ "sfx_cues": [
+  [
+   0.0,
+   "kereta_rem",
+   0.55,
+   4.0
+  ],
+  [
+   4.0,
+   "tepuk_tangan",
+   0.4,
+   0.85
+  ],
+  [
+   7.0,
+   "jalan_kota",
+   0.25,
+   4.0
+  ],
+  [
+   11.0,
+   "murmur_lobi",
+   0.16,
+   8.0
+  ],
+  [
+   11.125,
+   "langkah_sepatu",
+   0.3,
+   1.6
+  ],
+  [
+   12.291666666666666,
+   "pel_ember",
+   0.5,
+   1.5
+  ],
+  [
+   19.208333333333332,
+   "keyboard",
+   0.32,
+   3.2
+  ],
+  [
+   23.0,
+   "murmur_lobi",
+   0.1,
+   0.9
+  ],
+  [
+   23.208333333333332,
+   "kertas",
+   0.6,
+   3.4
+  ]
+ ],
+ "note": "Kunci potongan opening (lingkup 30 dtk). Mengubah durasi shot sesudah kunci = buka ulang G09."
+}

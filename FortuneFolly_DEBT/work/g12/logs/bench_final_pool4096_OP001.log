@@ -1,0 +1,13 @@
+00:04.765  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\blender\shots\v002\OP001.blend"
+00:11.406  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g12\bench\final_pool4096\OP001\f001.png'
+00:13.578  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g12\bench\final_pool4096\OP001\f048.png'
+00:15.625  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g12\bench\final_pool4096\OP001\f096.png'
+BlenderMCP addon registered
+SHADOW_POOL_FAIL bpy_struct: item.attr = val: enum "4096" not found in ('16', '32', '64', '128', '256', '512', '1024', '1536', '2048')
+ENGINE BLENDER_EEVEE res 1920 1080 smp 64 pool 512 frames 1 96
+FRAME_TIMES [6.44, 2.18, 2.05]
+RENDER_OK 3 frames 10.7s
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,13 @@
+{
+ "scene": "G05_lobby",
+ "camera": "cam_OP007",
+ "start": 1,
+ "end": 96,
+ "fps": 24,
+ "engine": "BLENDER_EEVEE",
+ "libraries": [],
+ "images_external": [],
+ "n_objects": 1049,
+ "n_gp": 179,
+ "animated": 19
+}

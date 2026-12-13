@@ -1,0 +1,26 @@
+{
+ "scene": "G05_eksterior",
+ "camera": "cam_OP003.001",
+ "start": 1,
+ "end": 96,
+ "fps": 24,
+ "engine": "BLENDER_EEVEE",
+ "libraries": [],
+ "images_external": [
+  {
+   "name": "billboard_borrow_superpower.png",
+   "path": "C:\\Users\\fauzi\\11-12-konten-miko\\FortuneFolly_DEBT\\work\\g05\\textures\\billboard_borrow_superpower.png",
+   "exists": true,
+   "users": 1
+  },
+  {
+   "name": "papan_nama_halden_crown.png",
+   "path": "C:\\Users\\fauzi\\11-12-konten-miko\\FortuneFolly_DEBT\\work\\g05\\textures\\papan_nama_halden_crown.png",
+   "exists": true,
+   "users": 1
+  }
+ ],
+ "n_objects": 295,
+ "n_gp": 176,
+ "animated": 9
+}

@@ -1,0 +1,38 @@
+{
+ "gate": "G10",
+ "note": "Lingkup opening S01: file shot v002 (G08) sebagai shot master animasi untuk antrean final. Biner lokal, tidak di git; hash dicatat di sini.",
+ "shot_blends": [
+  {
+   "path": "blender/shots/v002/OP001.blend",
+   "sha256": "140416a9b46306fd13168d26e8508103a0fb1572a2b306ece1b0d49f3d3822c4"
+  },
+  {
+   "path": "blender/shots/v002/OP002.blend",
+   "sha256": "14698555a983dcd9490aa14cc94918c11f83de7f909a3bb8689168c62f3ace27"
+  },
+  {
+   "path": "blender/shots/v002/OP003.blend",
+   "sha256": "2677fdf649d9f68f7b7262155367567768470386295f586e6ea312e01df9979f"
+  },
+  {
+   "path": "blender/shots/v002/OP004.blend",
+   "sha256": "eec5cfb610f748a36ccb292a2327319a441f7e540f94d5d73b9fea0ca93938b3"
+  },
+  {
+   "path": "blender/shots/v002/OP005.blend",
+   "sha256": "83a90d68cfca8321b268e816a000c95a9dc7748fea9776a0e0de9c52afab2c56"
+  },
+  {
+   "path": "blender/shots/v002/OP006.blend",
+   "sha256": "2e4eefb20866fe1639c2790ad387213531a462cfd0cc217a0ac03f4d841eafc7"
+  },
+  {
+   "path": "blender/shots/v002/OP007.blend",
+   "sha256": "c0baa035f60848007f9bd142e0cc27ad0443354d10003ce672dfcf6686d03ceb"
+  },
+  {
+   "path": "blender/shots/v002/OP008.blend",
+   "sha256": "0f0ffc8a977abdda70c8d9dc5f7dbf95ab3f1be445c5c2c9a7786026e98b6c38"
+  }
+ ]
+}

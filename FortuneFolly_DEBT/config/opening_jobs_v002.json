@@ -1,0 +1,74 @@
+{
+  "diagnostic": false,
+  "jobs": [
+    {
+      "id": "OP001",
+      "blend": "blender/shots/v002/OP001.blend",
+      "start": 1,
+      "end": 96,
+      "output": "renders/OP001/v002",
+      "dependencies": []
+    },
+    {
+      "id": "OP002",
+      "blend": "blender/shots/v002/OP002.blend",
+      "start": 1,
+      "end": 72,
+      "output": "renders/OP002/v002",
+      "dependencies": []
+    },
+    {
+      "id": "OP003",
+      "blend": "blender/shots/v002/OP003.blend",
+      "start": 1,
+      "end": 96,
+      "output": "renders/OP003/v002",
+      "dependencies": [
+        "work/g05/textures/billboard_borrow_superpower.png",
+        "work/g05/textures/papan_nama_halden_crown.png"
+      ]
+    },
+    {
+      "id": "OP004",
+      "blend": "blender/shots/v002/OP004.blend",
+      "start": 1,
+      "end": 96,
+      "output": "renders/OP004/v002",
+      "dependencies": []
+    },
+    {
+      "id": "OP005",
+      "blend": "blender/shots/v002/OP005.blend",
+      "start": 1,
+      "end": 96,
+      "output": "renders/OP005/v002",
+      "dependencies": []
+    },
+    {
+      "id": "OP006",
+      "blend": "blender/shots/v002/OP006.blend",
+      "start": 1,
+      "end": 96,
+      "output": "renders/OP006/v002",
+      "dependencies": [
+        "work/g05/textures/layar_log_transfer_op006.png"
+      ]
+    },
+    {
+      "id": "OP007",
+      "blend": "blender/shots/v002/OP007.blend",
+      "start": 1,
+      "end": 96,
+      "output": "renders/OP007/v002",
+      "dependencies": []
+    },
+    {
+      "id": "OP008",
+      "blend": "blender/shots/v002/OP008.blend",
+      "start": 1,
+      "end": 72,
+      "output": "renders/OP008/v002",
+      "dependencies": []
+    }
+  ]
+}

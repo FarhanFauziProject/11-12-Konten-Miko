@@ -1,0 +1,13 @@
+{
+ "scene": "G05_viaduk",
+ "camera": "cam_OP002",
+ "start": 1,
+ "end": 72,
+ "fps": 24,
+ "engine": "BLENDER_EEVEE",
+ "libraries": [],
+ "images_external": [],
+ "n_objects": 175,
+ "n_gp": 46,
+ "animated": 6
+}

@@ -1,0 +1,36 @@
+{
+ "scene": "G05_lobby",
+ "shadow_dir": [
+  -0.299,
+  -1.296,
+  -1.0
+ ],
+ "shadow_opacity": 0.5,
+ "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/src/ledger_cuff.blend",
+ "name": "ledger",
+ "clip": "cuff",
+ "pos": [
+  0.5,
+  -22.0,
+  6.0
+ ],
+ "yaw_deg": 13.75,
+ "cam": {
+  "name": "cam_S08x",
+  "pos": [
+   1.593,
+   -26.468,
+   7.2
+  ],
+  "yaw_deg": 13.75,
+  "pitch_deg": -2,
+  "lens": 35,
+  "fstop": 2.0
+ },
+ "frames": [
+  1,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/blend/G05b_S08x_ledger_v001.blend",
+ "note": "SEMENTARA: S08 \"Ledger straightens his cuff\" seharusnya di kantor eksekutif (belum dibangun); diuji di lobi"
+}

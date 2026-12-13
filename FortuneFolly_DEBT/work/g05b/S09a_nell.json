@@ -1,0 +1,47 @@
+{
+ "scene": "G05_viaduk",
+ "level": [
+  {
+   "name": "kereta_01",
+   "front_y": 107.0,
+   "floor_z": 19.25,
+   "x": 0.0
+  }
+ ],
+ "render_method": {
+  "aiStandardSurface3SG": "DITHERED"
+ },
+ "shadow_dir": [
+  0.12,
+  -0.93,
+  -0.35
+ ],
+ "shadow_opacity": 0.55,
+ "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/src/nell_shout.blend",
+ "name": "nell",
+ "clip": "shout",
+ "pos": [
+  3.0,
+  97.0,
+  19.0
+ ],
+ "yaw_deg": 125,
+ "cam": {
+  "name": "cam_S09a",
+  "pos": [
+   7.096,
+   99.868,
+   20.2
+  ],
+  "yaw_deg": 125,
+  "pitch_deg": -2,
+  "lens": 30,
+  "fstop": 2.8
+ },
+ "frames": [
+  1,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/blend/G05b_S09a_nell_v001.blend",
+ "note": "S09 371.5 NELL: \"Power's cut. Brakes are on reserve!\" di jalur pejalan samping kereta mogok"
+}

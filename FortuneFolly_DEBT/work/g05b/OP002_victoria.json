@@ -1,0 +1,47 @@
+{
+ "scene": "G05_viaduk",
+ "level": [
+  {
+   "name": "kereta_01",
+   "front_y": 107.0,
+   "floor_z": 19.25,
+   "x": 0.0
+  }
+ ],
+ "render_method": {
+  "aiStandardSurface3SG": "DITHERED"
+ },
+ "shadow_dir": [
+  0.12,
+  -0.93,
+  -0.35
+ ],
+ "shadow_opacity": 0.55,
+ "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/src/victoria_public_wave.blend",
+ "name": "victoria",
+ "clip": "public_wave",
+ "pos": [
+  3.0,
+  104.0,
+  19.0
+ ],
+ "yaw_deg": 125,
+ "cam": {
+  "name": "cam_OP002",
+  "pos": [
+   7.26,
+   106.983,
+   20.25
+  ],
+  "yaw_deg": 125,
+  "pitch_deg": -2,
+  "lens": 30,
+  "fstop": 2.8
+ },
+ "frames": [
+  25,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/blend/G05b_OP002_victoria_v001.blend",
+ "note": "OP002 \"her smile falters\": setelah menghentikan kereta, melambai ke publik, gelang berbunyi"
+}

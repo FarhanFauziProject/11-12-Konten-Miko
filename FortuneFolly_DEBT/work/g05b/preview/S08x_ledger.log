@@ -1,0 +1,44 @@
+00:01.828  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05\blend\G05_lobby_master_v003.blend"
+BlenderMCP addon registered
+Info: Saved copy as "G05b_S08x_ledger_v001.blend"
+PLACED LEDGER objs 23 shadow 25 SAVED C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/blend/G05b_S08x_ledger_v001.blend
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:01.843  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\blend\G05b_S08x_ledger_v001.blend"
+00:09.078  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\preview\S08x_ledger_f001.png'
+BlenderMCP addon registered
+ENGINE BLENDER_EEVEE
+RENDER_OK C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/preview/S08x_ledger_f001.png 6.6s
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:02.156  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\blend\G05b_S08x_ledger_v001.blend"
+00:09.609  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\preview\S08x_ledger_f031.png'
+BlenderMCP addon registered
+ENGINE BLENDER_EEVEE
+RENDER_OK C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/preview/S08x_ledger_f031.png 6.6s
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:02.016  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\blend\G05b_S08x_ledger_v001.blend"
+00:07.641  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\preview\S08x_ledger_f045.png'
+BlenderMCP addon registered
+ENGINE BLENDER_EEVEE
+RENDER_OK C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/preview/S08x_ledger_f045.png 5.0s
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+00:02.266  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\blend\G05b_S08x_ledger_v001.blend"
+00:08.110  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g05b\preview\S08x_ledger_f081.png'
+BlenderMCP addon registered
+ENGINE BLENDER_EEVEE
+RENDER_OK C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g05b/preview/S08x_ledger_f081.png 5.2s
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

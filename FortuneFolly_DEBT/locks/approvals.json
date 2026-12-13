@@ -2,18 +2,18 @@
   "gates": {
     "G00": {
       "approved_by": "Farhan",
-      "note": "G00 engine audit approved 2026-12-13. Antenna mark = design. Smoke test render_queue run once. FPS 24 on 2s, EEVEE preview+final, shadow_pool 2048. shapely installed; rig_anim.py fix (abspath + hard error) outside kit root, see ENGINE_AUDIT 3c.",
-      "utc": "2026-12-13T00:28:36.284973+00:00",
+      "note": "G00 engine audit approved 2026-12-13. Antenna mark = design. Smoke test render_queue run once. FPS 24 on 2s, EEVEE preview+final, shadow_pool 2048. shapely installed; rig_anim.py fix (abspath + hard error) outside kit root, see ENGINE_AUDIT 3c. Re-recorded 2026-12-13 after LF normalization (.gitattributes): content identical except line endings, owner confirmed; see work/HASH_RENORMALIZE_2026-12-13.md.",
+      "utc": "2026-12-13T05:35:55.295207+00:00",
       "files": {
-        "work/ENGINE_AUDIT.md": "eee4d6e36f0458154716b00b220742c3cfdabb44f18d4a9d76502390b73f51ec",
+        "work/ENGINE_AUDIT.md": "4affa0f8cabeecf5a5ca9c2c3b6401d6824d6bf515e7163ef4ed7e23d39572a9",
         "work/GPU_BENCHMARK_RESULTS.md": "67b955d879aea956d8e75dd677980607208d3d0d4c2604219520b86514d7576c",
-        "work/bench/results.json": "8ee919158cb494d9a0148ac5dfd734b5eb06f800df39d5d2a65ad673b784514b",
+        "work/bench/results.json": "8815ccc1dad9f1970f979ac08c7cf4b299981d107fadee1b3e7ce7ea5e2fc0d7",
         "work/DECISIONS_2026-12-13.md": "100f68ef6ecca094fd6a4bbba0b4e884317148364a3162bf99f742db4caa6cb4",
         "config/local.json": "2dbb3ffd745eecff6e73074e795153ae2d607da6f4a1d0367d9e233a9942be4b",
         "config/render_profiles.json": "337e709645c32145d6571762acf6a17ab28c245ce370faa9c28ea51b57faeb1d",
-        "tools/render_in_blender.py": "aa039ae4f2c7db599ad39bfe466658b42284145f2acf7d16cd6ad234b5b19462",
-        "work/smoke_render/v001/preview/render.log": "122a571218ebc6cf722778e6f076ad6f301fe8561f4a85f15b58f8fa94f1676a",
-        "work/smoke_render/v001/preview/inputs.json": "4595b0b1ded78bce12667572d4b8017faca4497f75f9a7550c9031753f97e0d7"
+        "tools/render_in_blender.py": "0997d056dda687b2fd691ba36a91412d73d17731b9506bf0745c314a5f6d358c",
+        "work/smoke_render/v001/preview/render.log": "84e42cabe63ac474912f1a11f3d0ad31e6b42a7d7edbb15b9fdcb4b905e4071e",
+        "work/smoke_render/v001/preview/inputs.json": "398db254cc805a6d19b2f99dca57112f3c667203cc33502c2e123105f42f44f2"
       }
     },
     "G01": {
@@ -27,15 +27,15 @@
     },
     "G02": {
       "approved_by": "Farhan",
-      "note": "Treatment A selected 2026-12-13 with revisions: Ledger motive = move failing hero loan to new debtor so it books performing and stays pledgeable; default threat = frozen city services, bank funding cut, social-media run, large business deposits at risk (small depositors safe); T cap seeded in S05.",
-      "utc": "2026-12-13T00:28:37.992542+00:00",
+      "note": "Treatment A selected 2026-12-13 with revisions: Ledger motive = move failing hero loan to new debtor so it books performing and stays pledgeable; default threat = frozen city services, bank funding cut, social-media run, large business deposits at risk (small depositors safe); T cap seeded in S05. Re-recorded 2026-12-13 after LF normalization (.gitattributes): content identical except line endings, owner confirmed; see work/HASH_RENORMALIZE_2026-12-13.md.",
+      "utc": "2026-12-13T05:35:56.569057+00:00",
       "files": {
-        "work/G02_TREATMENT_COMPARE.md": "de90c192d19924b7fbf0eca02eddf761d1bdcd4a9c37eb98667500c18ec9631c",
+        "work/G02_TREATMENT_COMPARE.md": "7c4a109d3d21f8f855e3068e240f2edbca0783a667c7c545f0b8f668db68e776",
         "work/DECISIONS_2026-12-13.md": "100f68ef6ecca094fd6a4bbba0b4e884317148364a3162bf99f742db4caa6cb4",
-        "story/TREATMENTS.md": "3ebafdcfdc045f96749a64701537d5fed2c996670036b1d261d28a13e5616e15",
-        "story/STORY_BIBLE.md": "92867f01fde8e2a19d75c9a818ade7cc24ee4b30b3f0ab85804f092cea839c04",
-        "story/WORLD_RULES.md": "9c2f6fa2a556df227bbfda7bcd9b44cae45bb95286543695978457b972622cd9",
-        "story/BEAT_TIMELINE.json": "0d24cf1dd09837e270d6ba17a5500be6facde429d5e68f97336da0fb190bd9fa"
+        "story/TREATMENTS.md": "c7acc078dca2bc945843356fa03b966314c9f2fbd5e0a0734750ef96ad550e59",
+        "story/STORY_BIBLE.md": "37cdbcbf76e61c309367f0f52b8a052d06f7a8b8148239cd83282652494723f1",
+        "story/WORLD_RULES.md": "3d9d8b72d3f3487f3a609af0b4f0b22d439599cde7f77862b52dc94d3a7c42d4",
+        "story/BEAT_TIMELINE.json": "578aa5d1edb3561b8143281fce02dffd91dc9dd88d5e7b81465f1db05efc372f"
       }
     }
   }

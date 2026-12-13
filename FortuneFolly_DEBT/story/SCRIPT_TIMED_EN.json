@@ -1,0 +1,2110 @@
+{
+  "title": "DEBT — \"The Trillion-Dollar Janitor\"",
+  "gate": "G03",
+  "status": "DRAFT — awaiting owner approval",
+  "version": "v001",
+  "language": "en",
+  "fps": 24,
+  "animation": "on 2s",
+  "duration_s": 540,
+  "total_frames": 12960,
+  "spoken_words": 519,
+  "spoken_word_budget": "900–1200 ceiling (SCREENPLAY_GUIDE)",
+  "timing_note": "Timings are pre-recording estimates. Verify with a recorded scratch read and adjust before animation lock.",
+  "sources": [
+    "story/BEAT_TIMELINE.json",
+    "story/STORY_BIBLE.md (+ owner revision 2026-12-13)",
+    "story/WORLD_RULES.md (+ owner revision)",
+    "opening/SHOT_LIST.json (S01 = OP001–OP008, 720 frames)",
+    "work/G01_FINANCE_RESEARCH.md (claim IDs)",
+    "work/DECISIONS_2026-12-13.md"
+  ],
+  "characters": {
+    "OLIVER": "Bank janitor, debt-free by choice. Dry, warm, understated.",
+    "VICTORIA": "Sponsored emergency hero on mandatory debt-service shifts. Polished in public, clipped in private.",
+    "LEDGER": "Senior bank executive. Calm, economical; straightens his cuff when control slips.",
+    "JUNE": "Oliver's co-worker, veteran cleaner. Notices everything.",
+    "DESI": "Train conductor.",
+    "CHAIR": "Chair of the fictional independent Resolution Board. Calm, unseen face (abstract).",
+    "NARRATOR": "Opening voice only.",
+    "CUSTOMER": "Lobby customer (OP005, S03, S12).",
+    "ASSISTANT": "Ledger's staffer with a tablet (flashback).",
+    "BANK SYSTEM": "Automated phone voice.",
+    "CLERK": "Clerk trapped in the elevator (muffled).",
+    "KID": "Child at the crosswalk.",
+    "REPORTER": "TV voice.",
+    "PR AIDE": "Ledger's aide.",
+    "ANCHOR": "News voice."
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "start_s": 0,
+      "end_s": 30,
+      "tc_start": "00:00:00",
+      "tc_end": "00:30:00",
+      "frame_start": 1,
+      "frame_end": 720,
+      "location": "Viaduct / bank exterior / lobby / back office",
+      "time_of_day": "Day (Tuesday)",
+      "beat": "Rescue invoice; Oliver powerless; transfer cliffhanger",
+      "want": "Audience: understand the world in one breath. Oliver: finish his shift unseen.",
+      "obstacle": "A world where power is billed; Oliver has none.",
+      "turn": "A back-office transfer under Clause 7.4 hands Oliver $999,999,999,999 of debt, and with it gravity.",
+      "setup": [
+        "Usage fees are separate from the balance (OP002)",
+        "Clause 7.4 emergency transfer, STAFF 0417 (OP006)",
+        "Viaduct broken section (OP001)",
+        "Payment chime motif: friendly",
+        "Heavier objects lag (OP007)",
+        "\"Could you move?\" (OP005)"
+      ],
+      "payoff": [],
+      "financial_claim": {
+        "text": "Fees are charged separately from the debt itself; a loan is the borrower's liability.",
+        "g01_refs": [
+          "C02",
+          "C05"
+        ]
+      },
+      "end_state": "Oliver holds the most debt in the city and has never borrowed a cent.",
+      "spoken_words": 36,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 0,
+          "end_s": 4,
+          "tc_start": "00:00:00",
+          "tc_end": "00:04:00",
+          "frame_start": 1,
+          "frame_end": 96,
+          "action": "Wide, slow push. VICTORIA stops a train sliding toward a broken section of viaduct; commuters brace.",
+          "audio": "Train rumble, brake squeal, rising score.",
+          "shot": "OP001"
+        },
+        {
+          "kind": "vo",
+          "start_s": 0.5,
+          "end_s": 3.8,
+          "tc_start": "00:00:12",
+          "tc_end": "00:03:19",
+          "frame_start": 13,
+          "frame_end": 91,
+          "speaker": "NARRATOR",
+          "line": "In this world, power wasn't earned through training.",
+          "shot": "OP001",
+          "words": 8
+        },
+        {
+          "kind": "insert",
+          "start_s": 4,
+          "end_s": 7,
+          "tc_start": "00:04:00",
+          "tc_end": "00:07:00",
+          "frame_start": 97,
+          "frame_end": 168,
+          "text": "RESCUE USAGE FEE  $48,000 — ADDED TO BALANCE",
+          "action": "Insert on Victoria's wrist display; her smile falters.",
+          "audio": "Cheer cuts under a friendly payment chime.",
+          "shot": "OP002"
+        },
+        {
+          "kind": "vo",
+          "start_s": 4.8,
+          "end_s": 6.2,
+          "tc_start": "00:04:19",
+          "tc_end": "00:06:05",
+          "frame_start": 116,
+          "frame_end": 149,
+          "speaker": "NARRATOR",
+          "line": "It was borrowed.",
+          "shot": "OP002",
+          "words": 3
+        },
+        {
+          "kind": "action",
+          "start_s": 7,
+          "end_s": 11,
+          "tc_start": "00:07:00",
+          "tc_end": "00:11:00",
+          "frame_start": 169,
+          "frame_end": 264,
+          "action": "Bank exterior. A queue under the ad BORROW YOUR SUPERPOWER; traffic and door cycles.",
+          "audio": "City bed, muffled ad.",
+          "shot": "OP003"
+        },
+        {
+          "kind": "vo",
+          "start_s": 7.5,
+          "end_s": 10.5,
+          "tc_start": "00:07:12",
+          "tc_end": "00:10:12",
+          "frame_start": 181,
+          "frame_end": 252,
+          "speaker": "NARRATOR",
+          "line": "The more you owed, the stronger you became.",
+          "shot": "OP003",
+          "words": 8
+        },
+        {
+          "kind": "action",
+          "start_s": 11,
+          "end_s": 15,
+          "tc_start": "00:11:00",
+          "tc_end": "00:15:00",
+          "frame_start": 265,
+          "frame_end": 360,
+          "action": "Lobby. A customer levitates a briefcase. OLIVER bends to pick up his dropped mop by hand.",
+          "audio": "Footsteps, mop clunk.",
+          "shot": "OP004"
+        },
+        {
+          "kind": "vo",
+          "start_s": 12.5,
+          "end_s": 14,
+          "tc_start": "00:12:12",
+          "tc_end": "00:14:00",
+          "frame_start": 301,
+          "frame_end": 336,
+          "speaker": "NARRATOR",
+          "line": "Oliver owed nothing.",
+          "shot": "OP004",
+          "words": 3
+        },
+        {
+          "kind": "action",
+          "start_s": 15,
+          "end_s": 19,
+          "tc_start": "00:15:00",
+          "tc_end": "00:19:00",
+          "frame_start": 361,
+          "frame_end": 456,
+          "action": "Over the shoulder. The customer barely looks at Oliver, who quietly steps aside.",
+          "audio": "Queue murmur, small pause.",
+          "shot": "OP005"
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 16,
+          "end_s": 17.2,
+          "tc_start": "00:16:00",
+          "tc_end": "00:17:05",
+          "frame_start": 385,
+          "frame_end": 413,
+          "speaker": "CUSTOMER",
+          "line": "Could you move?",
+          "shot": "OP005",
+          "words": 3
+        },
+        {
+          "kind": "insert",
+          "start_s": 19,
+          "end_s": 23,
+          "tc_start": "00:19:00",
+          "tc_end": "00:23:00",
+          "frame_start": 457,
+          "frame_end": 552,
+          "text": "EMERGENCY TRANSFER — CLAUSE 7.4 — TARGET: STAFF 0417 / OLIVER",
+          "action": "Back office. A transfer log; the operator stays out of frame.",
+          "audio": "Keyboard, detuned payment chime.",
+          "shot": "OP006"
+        },
+        {
+          "kind": "vo",
+          "start_s": 20,
+          "end_s": 22.5,
+          "tc_start": "00:20:00",
+          "tc_end": "00:22:12",
+          "frame_start": 481,
+          "frame_end": 540,
+          "speaker": "NARRATOR",
+          "line": "Until one Tuesday morning…",
+          "shot": "OP006",
+          "words": 4
+        },
+        {
+          "kind": "action",
+          "start_s": 23,
+          "end_s": 27,
+          "tc_start": "00:23:00",
+          "tc_end": "00:27:00",
+          "frame_start": 553,
+          "frame_end": 648,
+          "action": "Lobby. Paper lifts first, then keys, then a bead of coffee. Oliver looks up and freezes. Nearby people react in sequence.",
+          "audio": "Room tone drops, paper flutter, low swell.",
+          "shot": "OP007"
+        },
+        {
+          "kind": "insert",
+          "start_s": 27,
+          "end_s": 30,
+          "tc_start": "00:27:00",
+          "tc_end": "00:30:00",
+          "frame_start": 649,
+          "frame_end": 720,
+          "text": "BALANCE  $999,999,999,999",
+          "action": "Oliver's mop rises out of reach. Close on the debt display. Cut on his reaction, then black.",
+          "audio": "Single chime, brief silence.",
+          "shot": "OP008"
+        },
+        {
+          "kind": "vo",
+          "start_s": 27.1,
+          "end_s": 29.8,
+          "tc_start": "00:27:02",
+          "tc_end": "00:29:19",
+          "frame_start": 651,
+          "frame_end": 715,
+          "speaker": "NARRATOR",
+          "line": "…he became the most powerful man alive.",
+          "shot": "OP008",
+          "words": 7
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start_s": 30,
+      "end_s": 75,
+      "tc_start": "00:30:00",
+      "tc_end": "01:15:00",
+      "frame_start": 721,
+      "frame_end": 1800,
+      "location": "Oliver's apartment / bank corridor (flashback)",
+      "time_of_day": "Night, same Tuesday",
+      "beat": "Oliver at home; patched lunchbox; bank corridor flashback shows emergency clause",
+      "want": "Make it stop: dispute the debt.",
+      "obstacle": "The bank has no dispute path; the clause was buried in a form he tapped.",
+      "turn": "He realizes he was chosen because his record is spotless.",
+      "setup": [
+        "Patched lunchbox",
+        "Folded FINAL NOTICE with fine print (his mother's shop)",
+        "Staff form page 212 / Clause 7.4 / tapped",
+        "Power band arrives"
+      ],
+      "payoff": [
+        "Clause 7.4 (from OP006)"
+      ],
+      "financial_claim": {
+        "text": "Replacing a debtor normally requires the parties' consent (novation); here a fictional clause hides that \"consent\" in a staff form.",
+        "g01_refs": [
+          "C39"
+        ]
+      },
+      "end_state": "Oliver wears the band. Small objects lift when he is anxious.",
+      "spoken_words": 35,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 30,
+          "end_s": 36,
+          "tc_start": "00:30:00",
+          "tc_end": "00:36:00",
+          "frame_start": 721,
+          "frame_end": 864,
+          "action": "Tiny, tidy apartment. Oliver at the table. Each time his phone buzzes, a spoon lifts off the table; he pins it down. By the sink, a lunchbox with a taped hinge and a re-stitched handle. On the fridge, under a magnet: a folded notice, THE LITTLE STITCH — FINAL NOTICE, with dense fine print.",
+          "audio": "Fridge hum."
+        },
+        {
+          "kind": "vo",
+          "start_s": 36,
+          "end_s": 41,
+          "tc_start": "00:36:00",
+          "tc_end": "00:41:00",
+          "frame_start": 865,
+          "frame_end": 984,
+          "speaker": "BANK SYSTEM",
+          "line": "Congratulations on your new credit line. For disputes, press nine.",
+          "action": "Oliver presses nine.",
+          "words": 10
+        },
+        {
+          "kind": "vo",
+          "start_s": 41,
+          "end_s": 43.5,
+          "tc_start": "00:41:00",
+          "tc_end": "00:43:12",
+          "frame_start": 985,
+          "frame_end": 1044,
+          "speaker": "BANK SYSTEM",
+          "line": "Disputes are currently unavailable.",
+          "words": 4
+        },
+        {
+          "kind": "action",
+          "start_s": 43.5,
+          "end_s": 46,
+          "tc_start": "00:43:12",
+          "tc_end": "00:46:00",
+          "frame_start": 1045,
+          "frame_end": 1104,
+          "action": "Oliver freezes, then looks at his hand: the finger that pressed."
+        },
+        {
+          "kind": "action",
+          "start_s": 46,
+          "end_s": 46.5,
+          "tc_start": "00:46:00",
+          "tc_end": "00:46:12",
+          "frame_start": 1105,
+          "frame_end": 1116,
+          "action": "FLASHBACK: bank corridor, last week, cool light. Oliver mopping. An ASSISTANT approaches with a tablet."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 46.5,
+          "end_s": 49,
+          "tc_start": "00:46:12",
+          "tc_end": "00:49:00",
+          "frame_start": 1117,
+          "frame_end": 1176,
+          "speaker": "ASSISTANT",
+          "line": "Staff records update. Just tap acknowledge.",
+          "words": 6
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 49.2,
+          "end_s": 50.2,
+          "tc_start": "00:49:05",
+          "tc_end": "00:50:05",
+          "frame_start": 1181,
+          "frame_end": 1205,
+          "speaker": "OLIVER",
+          "line": "What is it?",
+          "words": 3
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 50.4,
+          "end_s": 52.4,
+          "tc_start": "00:50:10",
+          "tc_end": "00:52:10",
+          "frame_start": 1210,
+          "frame_end": 1258,
+          "speaker": "ASSISTANT",
+          "line": "Benefits. Everybody's signing.",
+          "words": 3
+        },
+        {
+          "kind": "insert",
+          "start_s": 52.4,
+          "end_s": 56,
+          "tc_start": "00:52:10",
+          "tc_end": "00:56:00",
+          "frame_start": 1258,
+          "frame_end": 1344,
+          "text": "PAGE 212/212 — 7.4 DESIGNATED OBLIGOR (EMERGENCY TRANSFER)",
+          "action": "Oliver's thumb scrolls endless text; the clause flickers past; he taps ACKNOWLEDGE."
+        },
+        {
+          "kind": "insert",
+          "start_s": 56,
+          "end_s": 62,
+          "tc_start": "00:56:00",
+          "tc_end": "01:02:00",
+          "frame_start": 1345,
+          "frame_end": 1488,
+          "text": "CREDIT FILE — OTHER DEBTS: NONE — PAYMENT HISTORY: PERFECT — STAFF ID 0417",
+          "action": "PRESENT. His laptop screen."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 62.5,
+          "end_s": 67,
+          "tc_start": "01:02:12",
+          "tc_end": "01:07:00",
+          "frame_start": 1501,
+          "frame_end": 1608,
+          "speaker": "OLIVER",
+          "line": "Of course. The only spotless account in that building.",
+          "action": "Quietly.",
+          "words": 9
+        },
+        {
+          "kind": "action",
+          "start_s": 67,
+          "end_s": 75,
+          "tc_start": "01:07:00",
+          "tc_end": "01:15:00",
+          "frame_start": 1609,
+          "frame_end": 1800,
+          "action": "Doorbell. A courier box: HALDEN CROWN — YOUR POWER BAND. He straps it on. A friendly chime. The spoon, his keys and the lunchbox lift an inch; the lunchbox lags behind the rest. He presses it back down with one hand. Hold on his face.",
+          "audio": "Friendly chime."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start_s": 75,
+      "end_s": 120,
+      "tc_start": "01:15:00",
+      "tc_end": "02:00:00",
+      "frame_start": 1801,
+      "frame_end": 2880,
+      "location": "Bank: service corridor, break room, service elevator, restroom, lobby",
+      "time_of_day": "Next morning",
+      "beat": "Oliver discovers gravity: mop, coffee, elevator; tries to hide it",
+      "want": "Keep his job and stay invisible.",
+      "obstacle": "The power leaks when he is nervous, and every use chimes.",
+      "turn": "He chooses to use it to free trapped clerks, then hides behind his cart.",
+      "setup": [
+        "Every use: USAGE FEE — OVER LIMIT — DUE NOW, then PAID — INTERNAL (unnoticed)",
+        "June notices"
+      ],
+      "payoff": [
+        "Heavier objects lag (OP007)",
+        "Levitating briefcase (OP004)"
+      ],
+      "financial_claim": {
+        "text": "Fictional usage fees are billed per use, separate from interest.",
+        "g01_refs": [
+          "C05"
+        ]
+      },
+      "end_state": "He can control it, barely. Someone is quietly paying his bills.",
+      "spoken_words": 19,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 75,
+          "end_s": 82,
+          "tc_start": "01:15:00",
+          "tc_end": "01:22:00",
+          "frame_start": 1801,
+          "frame_end": 1968,
+          "action": "Service corridor. Oliver drops his mop; it stops mid-fall and hovers. He glances around and makes a small gesture; it floats back into his hand. Band: USAGE FEE $2,400 — OVER LIMIT — DUE NOW. As he looks away, a second line blinks: PAID — INTERNAL.",
+          "audio": "Intrusive chime."
+        },
+        {
+          "kind": "action",
+          "start_s": 82,
+          "end_s": 88,
+          "tc_start": "01:22:00",
+          "tc_end": "01:28:00",
+          "frame_start": 1969,
+          "frame_end": 2112,
+          "action": "Break room. JUNE pours coffee. Oliver bumps the cup; the spill stops in mid-air, and the droplets crawl back into the cup."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 88.0,
+          "end_s": 90.6,
+          "tc_start": "01:28:00",
+          "tc_end": "01:30:14",
+          "frame_start": 2113,
+          "frame_end": 2174,
+          "speaker": "JUNE",
+          "line": "Did your coffee just go back in?",
+          "words": 7
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 90.8,
+          "end_s": 91.8,
+          "tc_start": "01:30:19",
+          "tc_end": "01:31:19",
+          "frame_start": 2180,
+          "frame_end": 2203,
+          "speaker": "OLIVER",
+          "line": "Humidity.",
+          "words": 1
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 92,
+          "end_s": 93.2,
+          "tc_start": "01:32:00",
+          "tc_end": "01:33:05",
+          "frame_start": 2209,
+          "frame_end": 2237,
+          "speaker": "JUNE",
+          "line": "Uh-huh.",
+          "words": 1
+        },
+        {
+          "kind": "action",
+          "start_s": 93.5,
+          "end_s": 101,
+          "tc_start": "01:33:12",
+          "tc_end": "01:41:00",
+          "frame_start": 2245,
+          "frame_end": 2424,
+          "action": "Service elevator stuck between floors, alarm ringing. Oliver lays a palm on the doors and closes his eyes. The car rises smoothly to the floor; the doors open; two puzzled clerks step out.",
+          "audio": "Elevator alarm."
+        },
+        {
+          "kind": "vo",
+          "start_s": 94,
+          "end_s": 95.5,
+          "tc_start": "01:34:00",
+          "tc_end": "01:35:12",
+          "frame_start": 2257,
+          "frame_end": 2292,
+          "speaker": "CLERK",
+          "line": "Hello? We're stuck!",
+          "action": "Muffled through the doors.",
+          "words": 3
+        },
+        {
+          "kind": "action",
+          "start_s": 101,
+          "end_s": 106,
+          "tc_start": "01:41:00",
+          "tc_end": "01:46:00",
+          "frame_start": 2425,
+          "frame_end": 2544,
+          "action": "Oliver is already behind his cleaning cart, mopping intensely. Band: USAGE FEE $18,900 — OVER LIMIT — DUE NOW / PAID — INTERNAL.",
+          "audio": "Chime."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 106.5,
+          "end_s": 109.5,
+          "tc_start": "01:46:12",
+          "tc_end": "01:49:12",
+          "frame_start": 2557,
+          "frame_end": 2628,
+          "speaker": "OLIVER",
+          "line": "Okay. Small things. Only small things.",
+          "action": "Whispering to the band in the restroom. A paper-towel roll unspools upward in a spiral; he grabs it.",
+          "words": 6
+        },
+        {
+          "kind": "action",
+          "start_s": 113,
+          "end_s": 120,
+          "tc_start": "01:53:00",
+          "tc_end": "02:00:00",
+          "frame_start": 2713,
+          "frame_end": 2880,
+          "action": "Lobby, under the BORROW YOUR SUPERPOWER poster. A customer's levitating briefcase wobbles near Oliver, then drops. He catches it by hand and hands it back. He walks off, hands in pockets."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 116,
+          "end_s": 117,
+          "tc_start": "01:56:00",
+          "tc_end": "01:57:00",
+          "frame_start": 2785,
+          "frame_end": 2808,
+          "speaker": "CUSTOMER",
+          "line": "Thanks?",
+          "words": 1
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "start_s": 120,
+      "end_s": 165,
+      "tc_start": "02:00:00",
+      "tc_end": "02:45:00",
+      "frame_start": 2881,
+      "frame_end": 3960,
+      "location": "Street on a hill / executive office / bank façade / bus stop",
+      "time_of_day": "Lunch hour to evening",
+      "beat": "Public rescue attracts cameras; bank advertises him",
+      "want": "Save the kids, then disappear.",
+      "obstacle": "Phones everywhere; the bank sees a marketing asset.",
+      "turn": "His face replaces the bank billboard.",
+      "setup": [
+        "Ledger introduced: \"our largest asset\"",
+        "Ledger's cuff habit",
+        "Power licenses can lapse (truck)"
+      ],
+      "payoff": [
+        "BORROW YOUR SUPERPOWER billboard (OP003)",
+        "Lunchbox"
+      ],
+      "financial_claim": {
+        "text": "To the bank, Oliver's debt is an asset, its largest one.",
+        "g01_refs": [
+          "C01"
+        ]
+      },
+      "end_state": "Oliver is famous against his will, and the bank profits from it.",
+      "spoken_words": 34,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 120,
+          "end_s": 127,
+          "tc_start": "02:00:00",
+          "tc_end": "02:07:00",
+          "frame_start": 2881,
+          "frame_end": 3048,
+          "action": "A delivery truck on a steep street. Its dash reads POWER LICENSE EXPIRED; the truck dies and rolls backward toward a crosswalk, a stroller and schoolkids.",
+          "audio": "Truck power-down whine."
+        },
+        {
+          "kind": "action",
+          "start_s": 127,
+          "end_s": 133,
+          "tc_start": "02:07:00",
+          "tc_end": "02:13:00",
+          "frame_start": 3049,
+          "frame_end": 3192,
+          "action": "Oliver drops his lunchbox and raises a hand. The truck slows and stops inches from the stroller. His hand trembles. Phones rise all around."
+        },
+        {
+          "kind": "insert",
+          "start_s": 133,
+          "end_s": 136,
+          "tc_start": "02:13:00",
+          "tc_end": "02:16:00",
+          "frame_start": 3193,
+          "frame_end": 3264,
+          "text": "USAGE FEE $310,000 — OVER LIMIT — DUE NOW / PAID — INTERNAL",
+          "audio": "Chime."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 136.2,
+          "end_s": 137.8,
+          "tc_start": "02:16:05",
+          "tc_end": "02:17:19",
+          "frame_start": 3269,
+          "frame_end": 3307,
+          "speaker": "KID",
+          "line": "Are you a hero?",
+          "words": 4
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 138.0,
+          "end_s": 140.0,
+          "tc_start": "02:18:00",
+          "tc_end": "02:20:00",
+          "frame_start": 3313,
+          "frame_end": 3360,
+          "speaker": "OLIVER",
+          "line": "I'm on my lunch break.",
+          "action": "He picks up the lunchbox and walks away fast.",
+          "words": 5
+        },
+        {
+          "kind": "action",
+          "start_s": 140,
+          "end_s": 147,
+          "tc_start": "02:20:00",
+          "tc_end": "02:27:00",
+          "frame_start": 3361,
+          "frame_end": 3528,
+          "action": "Montage: phone clips multiply across screens."
+        },
+        {
+          "kind": "vo",
+          "start_s": 140.5,
+          "end_s": 145.5,
+          "tc_start": "02:20:12",
+          "tc_end": "02:25:12",
+          "frame_start": 3373,
+          "frame_end": 3492,
+          "speaker": "REPORTER",
+          "line": "Who is the mystery man who stopped a runaway truck with one hand?",
+          "words": 13
+        },
+        {
+          "kind": "action",
+          "start_s": 147,
+          "end_s": 148,
+          "tc_start": "02:27:00",
+          "tc_end": "02:28:00",
+          "frame_start": 3529,
+          "frame_end": 3552,
+          "action": "Executive office, glass wall. LEDGER, in a restrained low angle, watches the clip."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 148,
+          "end_s": 150.2,
+          "tc_start": "02:28:00",
+          "tc_end": "02:30:05",
+          "frame_start": 3553,
+          "frame_end": 3605,
+          "speaker": "PR AIDE",
+          "line": "Sir, he's one of our janitors.",
+          "words": 6
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 150.8,
+          "end_s": 153.2,
+          "tc_start": "02:30:19",
+          "tc_end": "02:33:05",
+          "frame_start": 3620,
+          "frame_end": 3677,
+          "speaker": "LEDGER",
+          "line": "He's our largest asset. Polish him.",
+          "action": "He straightens his cuff.",
+          "words": 6
+        },
+        {
+          "kind": "action",
+          "start_s": 153,
+          "end_s": 160,
+          "tc_start": "02:33:00",
+          "tc_end": "02:40:00",
+          "frame_start": 3673,
+          "frame_end": 3840,
+          "action": "Bank façade. The BORROW YOUR SUPERPOWER billboard flips to Oliver's blurry phone photo: THE TRILLION-DOLLAR JANITOR. DREAM BIGGER. BORROW BIGGER. A ticker: HALDEN CROWN +6%."
+        },
+        {
+          "kind": "action",
+          "start_s": 160,
+          "end_s": 165,
+          "tc_start": "02:40:00",
+          "tc_end": "02:45:00",
+          "frame_start": 3841,
+          "frame_end": 3960,
+          "action": "Oliver at the bus stop beneath the billboard pulls his cap lower. Hold."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "start_s": 165,
+      "end_s": 215,
+      "tc_start": "02:45:00",
+      "tc_end": "03:35:00",
+      "frame_start": 3961,
+      "frame_end": 5160,
+      "location": "Bank rooftop",
+      "time_of_day": "Dusk",
+      "beat": "Victoria shows contract and usage fee ledger; Oliver sees fees rising",
+      "want": "Victoria: do the onboarding and go home. Oliver: understand the bill.",
+      "obstacle": "The contract is built so a borrower at the cap cannot absorb any charge.",
+      "turn": "The $1T safety covenant: every new charge is due immediately. Interest capitalizes on the 1st, in eleven days.",
+      "setup": [
+        "$1T cap, immediate due (owner decision)",
+        "Interest daily, capitalizes monthly on the 1st: eleven-day clock",
+        "\"Who pays the fees?\""
+      ],
+      "payoff": [
+        "PAID — INTERNAL lines (S03, S04)"
+      ],
+      "financial_claim": {
+        "text": "Principal, interest and fees are distinct; interest accrues daily, and unpaid interest added to the balance makes debt grow.",
+        "g01_refs": [
+          "C03",
+          "C05",
+          "C06",
+          "C07"
+        ]
+      },
+      "end_state": "Oliver knows the trap and the date it springs.",
+      "spoken_words": 71,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 165,
+          "end_s": 171,
+          "tc_start": "02:45:00",
+          "tc_end": "02:51:00",
+          "frame_start": 3961,
+          "frame_end": 4104,
+          "action": "VICTORIA lands beside Oliver, who is eating from his patched lunchbox. Exhausted, she reflexively starts her public smile, then drops it."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 171.5,
+          "end_s": 175,
+          "tc_start": "02:51:12",
+          "tc_end": "02:55:00",
+          "frame_start": 4117,
+          "frame_end": 4200,
+          "speaker": "VICTORIA",
+          "line": "They sent me to onboard you. I'm supposed to smile.",
+          "words": 10
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 175.3,
+          "end_s": 176.8,
+          "tc_start": "02:55:07",
+          "tc_end": "02:56:19",
+          "frame_start": 4208,
+          "frame_end": 4243,
+          "speaker": "OLIVER",
+          "line": "You don't have to.",
+          "words": 4
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 177,
+          "end_s": 178,
+          "tc_start": "02:57:00",
+          "tc_end": "02:58:00",
+          "frame_start": 4249,
+          "frame_end": 4272,
+          "speaker": "VICTORIA",
+          "line": "Thank you.",
+          "action": "She projects his ledger from her band.",
+          "words": 2
+        },
+        {
+          "kind": "insert",
+          "start_s": 178,
+          "end_s": 186,
+          "tc_start": "02:58:00",
+          "tc_end": "03:06:00",
+          "frame_start": 4273,
+          "frame_end": 4464,
+          "text": "PRINCIPAL $999,999,999,999.00 | INTEREST (DAILY, CAPITALIZES MONTHLY ON THE 1ST) $412,876,301.37 ↑ | USAGE FEES — DUE NOW $331,300.00 | PAID — INTERNAL $331,300.00",
+          "action": "Four separate lines; the interest figure ticks upward."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 186.5,
+          "end_s": 191.5,
+          "tc_start": "03:06:12",
+          "tc_end": "03:11:12",
+          "frame_start": 4477,
+          "frame_end": 4596,
+          "speaker": "VICTORIA",
+          "line": "Principal. Interest. Fees. Three separate lines, three separate ways to drown.",
+          "words": 11
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 192,
+          "end_s": 194,
+          "tc_start": "03:12:00",
+          "tc_end": "03:14:00",
+          "frame_start": 4609,
+          "frame_end": 4656,
+          "speaker": "OLIVER",
+          "line": "Who pays the fees?",
+          "words": 4
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 194.5,
+          "end_s": 197.5,
+          "tc_start": "03:14:12",
+          "tc_end": "03:17:12",
+          "frame_start": 4669,
+          "frame_end": 4740,
+          "speaker": "VICTORIA",
+          "line": "Strange. Nobody's ever paid mine.",
+          "action": "She scrolls; a clause enlarges.",
+          "words": 5
+        },
+        {
+          "kind": "insert",
+          "start_s": 197.5,
+          "end_s": 201,
+          "tc_start": "03:17:12",
+          "tc_end": "03:21:00",
+          "frame_start": 4741,
+          "frame_end": 4824,
+          "text": "SAFETY COVENANT: BALANCE CAP $1,000,000,000,000. ANY CHARGE THAT WOULD REACH THE CAP IS DUE IMMEDIATELY."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 201,
+          "end_s": 207,
+          "tc_start": "03:21:00",
+          "tc_end": "03:27:00",
+          "frame_start": 4825,
+          "frame_end": 4968,
+          "speaker": "VICTORIA",
+          "line": "You're one dollar under the cap. Every charge skips the loan and lands on you. Today.",
+          "words": 16
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 207.2,
+          "end_s": 209.0,
+          "tc_start": "03:27:05",
+          "tc_end": "03:29:00",
+          "frame_start": 4973,
+          "frame_end": 5016,
+          "speaker": "OLIVER",
+          "line": "And if I can't pay?",
+          "words": 5
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 209.1,
+          "end_s": 213.5,
+          "tc_start": "03:29:02",
+          "tc_end": "03:33:12",
+          "frame_start": 5019,
+          "frame_end": 5124,
+          "speaker": "VICTORIA",
+          "line": "Default. They freeze you, repossess the contract, and somebody eats the loss.",
+          "words": 12
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 213.6,
+          "end_s": 214.8,
+          "tc_start": "03:33:14",
+          "tc_end": "03:34:19",
+          "frame_start": 5127,
+          "frame_end": 5155,
+          "speaker": "OLIVER",
+          "line": "Eleven days.",
+          "action": "Looking at CAPITALIZES ON THE 1ST and the calendar on his band.",
+          "words": 2
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "start_s": 215,
+      "end_s": 265,
+      "tc_start": "03:35:00",
+      "tc_end": "04:25:00",
+      "frame_start": 5161,
+      "frame_end": 6360,
+      "location": "Ribbon cutting / bridge photo-op / locker room / gala entrance",
+      "time_of_day": "Days pass",
+      "beat": "Mandatory hero shifts; Victoria misses family event; Oliver tries to refuse",
+      "want": "Victoria: get to her niece's show. Oliver: say no.",
+      "obstacle": "Refusal is a breach; the penalty is due now and unpaid amounts trigger default.",
+      "turn": "Oliver takes Victoria's gala shift to see who pays his bills.",
+      "setup": [
+        "Pip's show / crayon drawing",
+        "Payments go to fees and interest first"
+      ],
+      "payoff": [
+        "$1T cap (S05)",
+        "PAID — INTERNAL"
+      ],
+      "financial_claim": {
+        "text": "Payments are usually applied to fees and interest before principal.",
+        "g01_refs": [
+          "C04"
+        ]
+      },
+      "end_state": "Victoria goes to the show. Oliver starts hunting the payer.",
+      "spoken_words": 54,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 215,
+          "end_s": 222,
+          "tc_start": "03:35:00",
+          "tc_end": "03:42:00",
+          "frame_start": 5161,
+          "frame_end": 5328,
+          "action": "Montage: Oliver's band, ASSIGNED SHIFT 06:00 RIBBON CUTTING, then 14:00 BRIDGE PHOTO-OP. He lifts a ceremonial ribbon with gravity while executives grin. Chime, PAID — INTERNAL, every time.",
+          "audio": "Chime, increasingly intrusive."
+        },
+        {
+          "kind": "insert",
+          "start_s": 222,
+          "end_s": 229,
+          "tc_start": "03:42:00",
+          "tc_end": "03:49:00",
+          "frame_start": 5329,
+          "frame_end": 5496,
+          "text": "PAYMENT $9,000 → FEES $6,100 → INTEREST $2,900 → PRINCIPAL $0.00",
+          "action": "Victoria's band as she makes a payment."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 229.3,
+          "end_s": 234,
+          "tc_start": "03:49:07",
+          "tc_end": "03:54:00",
+          "frame_start": 5504,
+          "frame_end": 5616,
+          "speaker": "VICTORIA",
+          "line": "Six years of payments. Fees first, then interest. The principal never moves.",
+          "words": 12
+        },
+        {
+          "kind": "action",
+          "start_s": 234,
+          "end_s": 239,
+          "tc_start": "03:54:00",
+          "tc_end": "03:59:00",
+          "frame_start": 5617,
+          "frame_end": 5736,
+          "action": "Locker room. Victoria's phone: a message from PIP with a crayon drawing of Victoria flying: SHOW STARTS AT 7!! Her band: ASSIGNED 19:00 — SPONSOR GALA SECURITY."
+        },
+        {
+          "kind": "insert",
+          "start_s": 239,
+          "end_s": 243,
+          "tc_start": "03:59:00",
+          "tc_end": "04:03:00",
+          "frame_start": 5737,
+          "frame_end": 5832,
+          "text": "DECLINING IS A BREACH. PENALTY $50,000. OVER LIMIT — DUE NOW. UNPAID AMOUNTS DUE TRIGGER DEFAULT.",
+          "action": "Oliver taps DECLINE SHIFT on his own band (same gala). He hovers over CONFIRM, then cancels."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 243.2,
+          "end_s": 246.1,
+          "tc_start": "04:03:05",
+          "tc_end": "04:06:02",
+          "frame_start": 5837,
+          "frame_end": 5906,
+          "speaker": "OLIVER",
+          "line": "So saying no costs more than saying yes.",
+          "words": 8
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 246.3,
+          "end_s": 249.8,
+          "tc_start": "04:06:07",
+          "tc_end": "04:09:19",
+          "frame_start": 5912,
+          "frame_end": 5995,
+          "speaker": "VICTORIA",
+          "line": "That's the design. Can't refuse. Can't pay it off.",
+          "words": 9
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 250,
+          "end_s": 252.5,
+          "tc_start": "04:10:00",
+          "tc_end": "04:12:12",
+          "frame_start": 6001,
+          "frame_end": 6060,
+          "speaker": "OLIVER",
+          "line": "Then nobody escapes.",
+          "words": 3
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 252.7,
+          "end_s": 255,
+          "tc_start": "04:12:17",
+          "tc_end": "04:15:00",
+          "frame_start": 6065,
+          "frame_end": 6120,
+          "speaker": "VICTORIA",
+          "line": "Not by paying.",
+          "words": 3
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 255.5,
+          "end_s": 258.5,
+          "tc_start": "04:15:12",
+          "tc_end": "04:18:12",
+          "frame_start": 6133,
+          "frame_end": 6204,
+          "speaker": "OLIVER",
+          "line": "Go to the show. I'll cover the gala.",
+          "action": "He looks at Pip's drawing.",
+          "words": 8
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 259,
+          "end_s": 261.5,
+          "tc_start": "04:19:00",
+          "tc_end": "04:21:12",
+          "frame_start": 6217,
+          "frame_end": 6276,
+          "speaker": "VICTORIA",
+          "line": "They'll bill you.",
+          "words": 3
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 261.7,
+          "end_s": 265,
+          "tc_start": "04:21:17",
+          "tc_end": "04:25:00",
+          "frame_start": 6281,
+          "frame_end": 6360,
+          "speaker": "OLIVER",
+          "line": "Someone keeps paying my bills. Let's see who.",
+          "action": "She hesitates, then goes.",
+          "words": 8
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "start_s": 265,
+      "end_s": 310,
+      "tc_start": "04:25:00",
+      "tc_end": "05:10:00",
+      "frame_start": 6361,
+      "frame_end": 7440,
+      "location": "Bank archive basement",
+      "time_of_day": "Night",
+      "beat": "Bank archives reveal failing hero portfolio and transfer clause",
+      "want": "Find out who moved the debt and who pays it.",
+      "obstacle": "Security, and his own chime.",
+      "turn": "Proof: 41 non-performing hero loans reclassified, moved to STAFF 0417, kept current to stay pledgeable. Signed \"L.\"",
+      "setup": [
+        "Archive access logged to Ledger",
+        "Photos of the evidence"
+      ],
+      "payoff": [
+        "Page 212 tapped 08:14 (S02)",
+        "Clause 7.4 (OP006)",
+        "PAID — INTERNAL (S03–S06)",
+        "Janitor keys / invisibility",
+        "Chime motif gives him away"
+      ],
+      "financial_claim": {
+        "text": "Banks pledge loans as collateral to borrow; a loan has to look performing to be eligible.",
+        "g01_refs": [
+          "C24",
+          "C09"
+        ]
+      },
+      "end_state": "Oliver has the evidence; Ledger knows he has it.",
+      "spoken_words": 13,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 265,
+          "end_s": 272,
+          "tc_start": "04:25:00",
+          "tc_end": "04:32:00",
+          "frame_start": 6361,
+          "frame_end": 6528,
+          "action": "Oliver pushes his cleaning cart into the basement, a ring of forty keys at his belt. JUNE holds the stairwell door."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 266,
+          "end_s": 269,
+          "tc_start": "04:26:00",
+          "tc_end": "04:29:00",
+          "frame_start": 6385,
+          "frame_end": 6456,
+          "speaker": "JUNE",
+          "line": "Ten minutes. Then I start singing loudly.",
+          "words": 7
+        },
+        {
+          "kind": "action",
+          "start_s": 272,
+          "end_s": 280,
+          "tc_start": "04:32:00",
+          "tc_end": "04:40:00",
+          "frame_start": 6529,
+          "frame_end": 6720,
+          "action": "Archive aisles. Drawer PORTFOLIO H-9. Folder: 41 HERO LOANS — NON-PERFORMING in red, crossed out; a green stamp: RECLASSIFIED: PERFORMING."
+        },
+        {
+          "kind": "insert",
+          "start_s": 280,
+          "end_s": 287,
+          "tc_start": "04:40:00",
+          "tc_end": "04:47:00",
+          "frame_start": 6721,
+          "frame_end": 6888,
+          "text": "CONSOLIDATED → TRANSFERRED UNDER CLAUSE 7.4 → DESIGNATED OBLIGOR: STAFF 0417 | STAFF RECORDS ACKNOWLEDGMENT — PAGE 212 — TAPPED 08:14",
+          "action": "Oliver's jaw tightens."
+        },
+        {
+          "kind": "insert",
+          "start_s": 287,
+          "end_s": 293,
+          "tc_start": "04:47:00",
+          "tc_end": "04:53:00",
+          "frame_start": 6889,
+          "frame_end": 7032,
+          "text": "ELIGIBLE AS COLLATERAL FOR CENTRAL FUNDING. KEEP CURRENT VIA INTERNAL SERVICING ACCOUNT. — L.",
+          "action": "He photographs every page with his phone."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 293.5,
+          "end_s": 296,
+          "tc_start": "04:53:12",
+          "tc_end": "04:56:00",
+          "frame_start": 7045,
+          "frame_end": 7104,
+          "speaker": "OLIVER",
+          "line": "I wasn't unlucky. I was chosen.",
+          "action": "Whispering.",
+          "words": 6
+        },
+        {
+          "kind": "action",
+          "start_s": 296,
+          "end_s": 300,
+          "tc_start": "04:56:00",
+          "tc_end": "05:00:00",
+          "frame_start": 7105,
+          "frame_end": 7200,
+          "action": "Footsteps. To reshelve fast he lifts the whole stack with gravity, and the band CHIMES, echoing through the silent archive.",
+          "audio": "Chime, loud in silence."
+        },
+        {
+          "kind": "action",
+          "start_s": 300,
+          "end_s": 304,
+          "tc_start": "05:00:00",
+          "tc_end": "05:04:00",
+          "frame_start": 7201,
+          "frame_end": 7296,
+          "action": "A flashlight beam swings toward the sound. The papers slot into the drawer; Oliver ducks behind his cart."
+        },
+        {
+          "kind": "action",
+          "start_s": 304,
+          "end_s": 308,
+          "tc_start": "05:04:00",
+          "tc_end": "05:08:00",
+          "frame_start": 7297,
+          "frame_end": 7392,
+          "action": "Upstairs, June bursts into loud, off-key singing. Security turns toward her; Oliver slips out.",
+          "audio": "June singing (wordless, off-key)."
+        },
+        {
+          "kind": "insert",
+          "start_s": 308,
+          "end_s": 310,
+          "tc_start": "05:08:00",
+          "tc_end": "05:10:00",
+          "frame_start": 7393,
+          "frame_end": 7440,
+          "text": "ACCESS — ARCHIVE B — STAFF 0417",
+          "action": "Ledger's office screen pings. Ledger sees it."
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "start_s": 310,
+      "end_s": 365,
+      "tc_start": "05:10:00",
+      "tc_end": "06:05:00",
+      "frame_start": 7441,
+      "frame_end": 8760,
+      "location": "Executive office / lobby",
+      "time_of_day": "Morning",
+      "beat": "Ledger reveals funding dependence; default would freeze critical city services",
+      "want": "Oliver: make Ledger admit it. Ledger: keep Oliver smiling for eleven days.",
+      "obstacle": "A disorderly default would hurt the city, not just Ledger.",
+      "turn": "Oliver learns he is the bank's pledged collateral, and a rumor starts a social-media run.",
+      "setup": [
+        "Funding stops by noon if it defaults",
+        "Transit authority deposits far above protected limit; 9,000 paychecks",
+        "#IsHaldenCrownBroke run"
+      ],
+      "payoff": [
+        "Eleven days / \"the first\" (S05)",
+        "Cuff habit",
+        "Archive alarm (S07)"
+      ],
+      "financial_claim": {
+        "text": "Concentrated exposure magnifies loss; liquidity can vanish fast, and social media accelerates runs. Small insured accounts are protected; large business deposits above the limit are at risk.",
+        "g01_refs": [
+          "C11",
+          "C16",
+          "C22",
+          "C23",
+          "C42"
+        ]
+      },
+      "end_state": "Oliver is the bridge holding up the city, and the bridge is starting to shake.",
+      "spoken_words": 104,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 310,
+          "end_s": 316,
+          "tc_start": "05:10:00",
+          "tc_end": "05:16:00",
+          "frame_start": 7441,
+          "frame_end": 7584,
+          "action": "Vast glass office, city vista. Ledger in a restrained low angle. Oliver small in a big chair; his mop cart parked outside the door."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 316.5,
+          "end_s": 320,
+          "tc_start": "05:16:12",
+          "tc_end": "05:20:00",
+          "frame_start": 7597,
+          "frame_end": 7680,
+          "speaker": "LEDGER",
+          "line": "Sit. You found the file. Good. Saves time.",
+          "words": 8
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 320.5,
+          "end_s": 324,
+          "tc_start": "05:20:12",
+          "tc_end": "05:24:00",
+          "frame_start": 7693,
+          "frame_end": 7776,
+          "speaker": "OLIVER",
+          "line": "Forty-one heroes' bad loans. With my name on them.",
+          "words": 9
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 324.5,
+          "end_s": 331,
+          "tc_start": "05:24:12",
+          "tc_end": "05:31:00",
+          "frame_start": 7789,
+          "frame_end": 7944,
+          "speaker": "LEDGER",
+          "line": "On paper, you're my best borrower. Never late. Your loan is pledged to the people who lend to us.",
+          "words": 19
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 331.5,
+          "end_s": 335,
+          "tc_start": "05:31:12",
+          "tc_end": "05:35:00",
+          "frame_start": 7957,
+          "frame_end": 8040,
+          "speaker": "LEDGER",
+          "line": "Every morning they check it. Every morning, it's current.",
+          "words": 9
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 335.3,
+          "end_s": 336.8,
+          "tc_start": "05:35:07",
+          "tc_end": "05:36:19",
+          "frame_start": 8048,
+          "frame_end": 8083,
+          "speaker": "OLIVER",
+          "line": "Because you pay it.",
+          "words": 4
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 337,
+          "end_s": 342.5,
+          "tc_start": "05:37:00",
+          "tc_end": "05:42:12",
+          "frame_start": 8089,
+          "frame_end": 8220,
+          "speaker": "LEDGER",
+          "line": "Because I keep it alive. If it defaults, our funding stops by noon.",
+          "words": 13
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 342.5,
+          "end_s": 352,
+          "tc_start": "05:42:12",
+          "tc_end": "05:52:00",
+          "frame_start": 8221,
+          "frame_end": 8448,
+          "speaker": "LEDGER",
+          "line": "The transit authority banks here. Far above any protected limit. Nine thousand paychecks. Small savers would be fine. The city would not.",
+          "action": "At the window: trains, lights, the viaduct.",
+          "words": 22
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 352.3,
+          "end_s": 355,
+          "tc_start": "05:52:07",
+          "tc_end": "05:55:00",
+          "frame_start": 8456,
+          "frame_end": 8520,
+          "speaker": "OLIVER",
+          "line": "And on the first, when the interest lands?",
+          "words": 8
+        },
+        {
+          "kind": "action",
+          "start_s": 355,
+          "end_s": 356,
+          "tc_start": "05:55:00",
+          "tc_end": "05:56:00",
+          "frame_start": 8521,
+          "frame_end": 8544,
+          "action": "Ledger straightens his cuff."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 356,
+          "end_s": 360.5,
+          "tc_start": "05:56:00",
+          "tc_end": "06:00:12",
+          "frame_start": 8545,
+          "frame_end": 8652,
+          "speaker": "LEDGER",
+          "line": "Then you'll be grateful someone pays it. Keep smiling for the cameras.",
+          "words": 12
+        },
+        {
+          "kind": "action",
+          "start_s": 360.5,
+          "end_s": 365,
+          "tc_start": "06:00:12",
+          "tc_end": "06:05:00",
+          "frame_start": 8653,
+          "frame_end": 8760,
+          "action": "Oliver walks out through the lobby. Phones buzz around him. Screens: #IsHaldenCrownBroke trending, a shaky clip of the archive alarm captioned TRILLION-DOLLAR JANITOR SNEAKS INTO VAULT?. A few people start queuing at the ATMs.",
+          "audio": "Phones buzzing in overlap."
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "start_s": 365,
+      "end_s": 410,
+      "tc_start": "06:05:00",
+      "tc_end": "06:50:00",
+      "frame_start": 8761,
+      "frame_end": 9840,
+      "location": "Rail viaduct (the OP001 location)",
+      "time_of_day": "Afternoon",
+      "beat": "Another transit emergency; Oliver and ordinary workers coordinate evacuation",
+      "want": "Get every passenger off without triggering default.",
+      "obstacle": "Funding review suspends train power; the rear car slides toward the broken section with two people still inside.",
+      "turn": "He confirms a charge too big for anyone to hide. The internal payment is declined; the default clock starts.",
+      "setup": [
+        "DEFAULT IN 72:00:00",
+        "PAID — INTERNAL: DECLINED"
+      ],
+      "payoff": [
+        "Viaduct broken section (OP001)",
+        "Heavier objects lag",
+        "June counting",
+        "Funding stops (S08)",
+        "Ordinary effort vs power (OP004)"
+      ],
+      "financial_claim": {
+        "text": "Without funding, contracts the bank finances stop: liquidity risk reaching the real economy (fictional mechanism: power licenses).",
+        "g01_refs": [
+          "C22",
+          "C23"
+        ]
+      },
+      "end_state": "Everyone is safe. The problem is now public and can no longer be hidden.",
+      "spoken_words": 29,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 365,
+          "end_s": 371,
+          "tc_start": "06:05:00",
+          "tc_end": "06:11:00",
+          "frame_start": 8761,
+          "frame_end": 8904,
+          "action": "The viaduct. A train display: POWER LICENSE SUSPENDED — FUNDING REVIEW. The train stalls; its lights die. The rear car, on a slope, begins creeping toward the broken section, still taped off since the opening.",
+          "audio": "Power-down, creaking couplings."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 371.5,
+          "end_s": 374,
+          "tc_start": "06:11:12",
+          "tc_end": "06:14:00",
+          "frame_start": 8917,
+          "frame_end": 8976,
+          "speaker": "DESI",
+          "line": "Power's cut. Brakes are on reserve!",
+          "action": "On the walkway with Oliver, June and track crew in vests.",
+          "words": 6
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 375.3,
+          "end_s": 380,
+          "tc_start": "06:15:07",
+          "tc_end": "06:20:00",
+          "frame_start": 9008,
+          "frame_end": 9120,
+          "speaker": "OLIVER",
+          "line": "Manual doors. Everyone walks. Nobody runs. June, count them.",
+          "words": 9
+        },
+        {
+          "kind": "action",
+          "start_s": 380,
+          "end_s": 387,
+          "tc_start": "06:20:00",
+          "tc_end": "06:27:00",
+          "frame_start": 9121,
+          "frame_end": 9288,
+          "action": "Workers crank the doors open. Passengers file along the walkway; June counts with a clicker."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 383,
+          "end_s": 385,
+          "tc_start": "06:23:00",
+          "tc_end": "06:25:00",
+          "frame_start": 9193,
+          "frame_end": 9240,
+          "speaker": "JUNE",
+          "line": "Thirty-nine… forty…",
+          "words": 2
+        },
+        {
+          "kind": "insert",
+          "start_s": 387,
+          "end_s": 391,
+          "tc_start": "06:27:00",
+          "tc_end": "06:31:00",
+          "frame_start": 9289,
+          "frame_end": 9384,
+          "text": "ESTIMATED USAGE FEE $2,100,000,000 — OVER LIMIT — DUE NOW. CONFIRM?",
+          "action": "The rear car slides; the coupling groans. A kid with a backpack and an old man are still inside. Oliver raises his hand."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 391.3,
+          "end_s": 392.8,
+          "tc_start": "06:31:07",
+          "tc_end": "06:32:19",
+          "frame_start": 9392,
+          "frame_end": 9427,
+          "speaker": "OLIVER",
+          "line": "Confirm.",
+          "words": 1
+        },
+        {
+          "kind": "action",
+          "start_s": 392.8,
+          "end_s": 399,
+          "tc_start": "06:32:19",
+          "tc_end": "06:39:00",
+          "frame_start": 9428,
+          "frame_end": 9576,
+          "action": "Oliver holds the car with gravity, arm shaking. The heavy car lags, then stops. The kid and the old man step out. Desi drops the manual chock."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 396,
+          "end_s": 398.5,
+          "tc_start": "06:36:00",
+          "tc_end": "06:38:12",
+          "frame_start": 9505,
+          "frame_end": 9564,
+          "speaker": "JUNE",
+          "line": "Forty-three. That's everyone.",
+          "words": 3
+        },
+        {
+          "kind": "insert",
+          "start_s": 399,
+          "end_s": 402,
+          "tc_start": "06:39:00",
+          "tc_end": "06:42:00",
+          "frame_start": 9577,
+          "frame_end": 9648,
+          "text": "PAID — INTERNAL: DECLINED | DUE NOW $2,100,000,000 — DEFAULT IN 72:00:00",
+          "action": "Oliver releases; the car settles on the chock. The timer starts.",
+          "audio": "Chime, then a flat error tone."
+        },
+        {
+          "kind": "action",
+          "start_s": 402,
+          "end_s": 406,
+          "tc_start": "06:42:00",
+          "tc_end": "06:46:00",
+          "frame_start": 9649,
+          "frame_end": 9744,
+          "action": "Ledger's office: the same alert. His hand stops halfway to his cuff."
+        },
+        {
+          "kind": "action",
+          "start_s": 406,
+          "end_s": 406.6,
+          "tc_start": "06:46:00",
+          "tc_end": "06:46:14",
+          "frame_start": 9745,
+          "frame_end": 9758,
+          "action": "Viaduct. VICTORIA lands beside an exhausted Oliver, late from across town."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 406.6,
+          "end_s": 407.6,
+          "tc_start": "06:46:14",
+          "tc_end": "06:47:14",
+          "frame_start": 9759,
+          "frame_end": 9782,
+          "speaker": "VICTORIA",
+          "line": "You confirmed.",
+          "words": 2
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 407.8,
+          "end_s": 410,
+          "tc_start": "06:47:19",
+          "tc_end": "06:50:00",
+          "frame_start": 9788,
+          "frame_end": 9840,
+          "speaker": "OLIVER",
+          "line": "Now it's out in the open.",
+          "words": 6
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "start_s": 410,
+      "end_s": 465,
+      "tc_start": "06:50:00",
+      "tc_end": "07:45:00",
+      "frame_start": 9841,
+      "frame_end": 11160,
+      "location": "Fictional independent Resolution Board (abstract room) / city intercuts",
+      "time_of_day": "Next day",
+      "beat": "Oliver brings evidence to independent overseer; bank negotiations while city stabilizes",
+      "want": "An orderly unwind before the clock hits zero.",
+      "obstacle": "Ledger, and the owners' resistance to taking losses.",
+      "turn": "The Board accepts the evidence. Owners will be heard but get no veto. Victoria asks to be written down too.",
+      "setup": [
+        "Write-down removes his power",
+        "Victoria requests restructure"
+      ],
+      "payoff": [
+        "Page 212 / memo / PAID — INTERNAL evidence (S07)",
+        "Fine print (S02 notice)",
+        "Cuff habit stops"
+      ],
+      "financial_claim": {
+        "text": "Oliver's leverage is evidence before a (fictional) overseer, not a debtor's legal right. Owners' equity absorbs losses first.",
+        "g01_refs": [
+          "C21",
+          "C25",
+          "C45"
+        ]
+      },
+      "end_state": "A supervised restructuring is set; the city is calming down.",
+      "spoken_words": 97,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 410,
+          "end_s": 416,
+          "tc_start": "06:50:00",
+          "tc_end": "06:56:00",
+          "frame_start": 9841,
+          "frame_end": 9984,
+          "action": "Plain white room, long table. Three Board members as calm silhouettes behind frosted glass. Oliver and Victoria on one side, Ledger on the other. On the table, printed from Oliver's phone: page 212, the memo, the PAID — INTERNAL log. Oliver's band: 70:12:08."
+        },
+        {
+          "kind": "vo",
+          "start_s": 416.5,
+          "end_s": 422,
+          "tc_start": "06:56:12",
+          "tc_end": "07:02:00",
+          "frame_start": 9997,
+          "frame_end": 10128,
+          "speaker": "CHAIR",
+          "line": "You moved forty-one failed loans onto a janitor through a staff benefits form.",
+          "words": 13
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 422.3,
+          "end_s": 424.5,
+          "tc_start": "07:02:07",
+          "tc_end": "07:04:12",
+          "frame_start": 10136,
+          "frame_end": 10188,
+          "speaker": "LEDGER",
+          "line": "I kept a bank alive.",
+          "words": 5
+        },
+        {
+          "kind": "vo",
+          "start_s": 424.8,
+          "end_s": 427,
+          "tc_start": "07:04:19",
+          "tc_end": "07:07:00",
+          "frame_start": 10196,
+          "frame_end": 10248,
+          "speaker": "CHAIR",
+          "line": "You kept a number alive.",
+          "words": 5
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 427,
+          "end_s": 438,
+          "tc_start": "07:07:00",
+          "tc_end": "07:18:00",
+          "frame_start": 10249,
+          "frame_end": 10512,
+          "speaker": "OLIVER",
+          "line": "I'm not asking you to cancel it. If it just vanishes, the city goes with it. Unwind it in daylight. Owners take the first loss. Paychecks and trains stay protected.",
+          "words": 30
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 438,
+          "end_s": 442,
+          "tc_start": "07:18:00",
+          "tc_end": "07:22:00",
+          "frame_start": 10513,
+          "frame_end": 10608,
+          "speaker": "OLIVER",
+          "line": "And every contract gets printed in a font people can read.",
+          "words": 11
+        },
+        {
+          "kind": "action",
+          "start_s": 442,
+          "end_s": 446,
+          "tc_start": "07:22:00",
+          "tc_end": "07:26:00",
+          "frame_start": 10609,
+          "frame_end": 10704,
+          "action": "Intercut, city: transit screens read SUPERVISED OPERATIONS; trains move slowly again. The ATM queue thins under a screen: SMALL ACCOUNTS PROTECTED."
+        },
+        {
+          "kind": "vo",
+          "start_s": 446.3,
+          "end_s": 451,
+          "tc_start": "07:26:07",
+          "tc_end": "07:31:00",
+          "frame_start": 10712,
+          "frame_end": 10824,
+          "speaker": "CHAIR",
+          "line": "A write-down takes your balance with it. And your power.",
+          "words": 10
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 451.3,
+          "end_s": 452.5,
+          "tc_start": "07:31:07",
+          "tc_end": "07:32:12",
+          "frame_start": 10832,
+          "frame_end": 10860,
+          "speaker": "OLIVER",
+          "line": "I know.",
+          "words": 2
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 452.8,
+          "end_s": 455.5,
+          "tc_start": "07:32:19",
+          "tc_end": "07:35:12",
+          "frame_start": 10868,
+          "frame_end": 10932,
+          "speaker": "VICTORIA",
+          "line": "Write mine down too.",
+          "action": "She taps REQUEST RESTRUCTURE on her band.",
+          "words": 4
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 455.8,
+          "end_s": 460,
+          "tc_start": "07:35:19",
+          "tc_end": "07:40:00",
+          "frame_start": 10940,
+          "frame_end": 11040,
+          "speaker": "LEDGER",
+          "line": "The owners will never accept those losses.",
+          "words": 7
+        },
+        {
+          "kind": "vo",
+          "start_s": 460.2,
+          "end_s": 464,
+          "tc_start": "07:40:05",
+          "tc_end": "07:44:00",
+          "frame_start": 11045,
+          "frame_end": 11136,
+          "speaker": "CHAIR",
+          "line": "The owners will be heard. They don't get a veto.",
+          "words": 10
+        },
+        {
+          "kind": "action",
+          "start_s": 464,
+          "end_s": 465,
+          "tc_start": "07:44:00",
+          "tc_end": "07:45:00",
+          "frame_start": 11137,
+          "frame_end": 11160,
+          "action": "Ledger reaches for his cuff and stops. His hands go still."
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "start_s": 465,
+      "end_s": 510,
+      "tc_start": "07:45:00",
+      "tc_end": "08:30:00",
+      "frame_start": 11161,
+      "frame_end": 12240,
+      "location": "Bank boardroom / Oliver's apartment / school auditorium / city",
+      "time_of_day": "Following weeks",
+      "beat": "Restructuring approved in fictional setting; debt and power unwind, public safeguards shown",
+      "want": "Let it go, all the way down.",
+      "obstacle": "Losing the only power he has ever had; a mark on his record.",
+      "turn": "At $0 he has no powers, and he is fine.",
+      "setup": [
+        "Band goes in the drawer beside the old notice"
+      ],
+      "payoff": [
+        "Power thresholds (WORLD_RULES)",
+        "Pip's show (S06)",
+        "Victoria's real wave vs polished wave",
+        "Plain-word contracts (S10)",
+        "Viaduct repaired",
+        "Elevator (S03): he takes the stairs"
+      ],
+      "financial_claim": {
+        "text": "Restructuring has costs for everyone: owners' equity written down first, the borrower's credit record noted.",
+        "g01_refs": [
+          "C21",
+          "C25",
+          "C26",
+          "C28"
+        ]
+      },
+      "end_state": "Oliver is an ordinary man again, by choice.",
+      "spoken_words": 22,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 465,
+          "end_s": 472,
+          "tc_start": "07:45:00",
+          "tc_end": "07:52:00",
+          "frame_start": 11161,
+          "frame_end": 11328,
+          "action": "Screens: RESTRUCTURING PLAN — APPROVED UNDER SUPERVISION; SHAREHOLDER EQUITY: WRITTEN DOWN — FIRST LOSS; PORTFOLIO H-9: RESTRUCTURED — 41 BORROWERS NOTIFIED. Ledger hands his badge to two calm Board officers. His cuff stays crooked."
+        },
+        {
+          "kind": "action",
+          "start_s": 472,
+          "end_s": 482,
+          "tc_start": "07:52:00",
+          "tc_end": "08:02:00",
+          "frame_start": 11329,
+          "frame_end": 11568,
+          "action": "Oliver's kitchen. His band counts the balance down. Below $1,000,000,000: GRAVITY OFF; the floating coffee cup drops and he catches it with both hands, surprised by its weight. Below $1,000,000: MAJOR STRENGTH OFF. Passing $100,000: FLIGHT, and for the first and only time he drifts up two centimetres, eyes wide, then settles. $10,000: SPEED OFF. $100: STRENGTH OFF. $0.00: NO ACTIVE POWERS.",
+          "audio": "A soft descending tone per threshold; the chime gets quieter each time."
+        },
+        {
+          "kind": "insert",
+          "start_s": 482,
+          "end_s": 486,
+          "tc_start": "08:02:00",
+          "tc_end": "08:06:00",
+          "frame_start": 11569,
+          "frame_end": 11664,
+          "text": "ACCOUNT: RESTRUCTURED — NOTED ON CREDIT FILE",
+          "action": "Oliver nods, peels off the band and puts it in a drawer beside the folded FINAL NOTICE."
+        },
+        {
+          "kind": "action",
+          "start_s": 486,
+          "end_s": 492,
+          "tc_start": "08:06:00",
+          "tc_end": "08:12:00",
+          "frame_start": 11665,
+          "frame_end": 11808,
+          "action": "School auditorium. Victoria in ordinary clothes; her band reads MANDATORY SHIFTS: ENDED. On stage, Pip waves. Victoria waves back: not the polished public wave, a real one."
+        },
+        {
+          "kind": "action",
+          "start_s": 492,
+          "end_s": 499,
+          "tc_start": "08:12:00",
+          "tc_end": "08:19:00",
+          "frame_start": 11809,
+          "frame_end": 11976,
+          "action": "City: posters, YOUR CONTRACT, IN PLAIN WORDS, in a huge font. The viaduct section is repaired; trains run."
+        },
+        {
+          "kind": "vo",
+          "start_s": 492.5,
+          "end_s": 499,
+          "tc_start": "08:12:12",
+          "tc_end": "08:19:00",
+          "frame_start": 11821,
+          "frame_end": 11976,
+          "speaker": "ANCHOR",
+          "line": "Halden Crown's owners take the first losses under supervision. Trains run. Small savers were never at risk.",
+          "words": 17
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 499.5,
+          "end_s": 501,
+          "tc_start": "08:19:12",
+          "tc_end": "08:21:00",
+          "frame_start": 11989,
+          "frame_end": 12024,
+          "speaker": "VICTORIA",
+          "line": "How does it feel?",
+          "action": "On the phone, split screen.",
+          "words": 4
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 501.5,
+          "end_s": 502.5,
+          "tc_start": "08:21:12",
+          "tc_end": "08:22:12",
+          "frame_start": 12037,
+          "frame_end": 12060,
+          "speaker": "OLIVER",
+          "line": "Heavy.",
+          "action": "Carrying groceries up the stairs, sweating, smiling.",
+          "words": 1
+        },
+        {
+          "kind": "action",
+          "start_s": 502.5,
+          "end_s": 510,
+          "tc_start": "08:22:12",
+          "tc_end": "08:30:00",
+          "frame_start": 12061,
+          "frame_end": 12240,
+          "action": "He climbs the stairs of his building. No elevator. Hold."
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "start_s": 510,
+      "end_s": 540,
+      "tc_start": "08:30:00",
+      "tc_end": "09:00:00",
+      "frame_start": 12241,
+      "frame_end": 12960,
+      "location": "Bank lobby (OP004 framing)",
+      "time_of_day": "Morning",
+      "beat": "Oliver picks up fallen mop; Victoria holds door; quiet callback",
+      "want": "An ordinary morning.",
+      "obstacle": "None. That is the point.",
+      "turn": "He picks up the mop by hand and smiles.",
+      "setup": [],
+      "payoff": [
+        "Mop drop (OP004/OP008)",
+        "\"Could you move?\" (OP005)",
+        "Chime motif: absent",
+        "Victoria without flying",
+        "Cash"
+      ],
+      "financial_claim": {
+        "text": "None on screen. End card disclaimer.",
+        "g01_refs": []
+      },
+      "end_state": "Emotional and comedic closure.",
+      "spoken_words": 5,
+      "events": [
+        {
+          "kind": "action",
+          "start_s": 510,
+          "end_s": 516,
+          "tc_start": "08:30:00",
+          "tc_end": "08:36:00",
+          "frame_start": 12241,
+          "frame_end": 12384,
+          "action": "Same framing as OP004. The same customer now carries the briefcase by hand. Oliver mops. No payment chime anywhere.",
+          "audio": "Room tone only. The chime is absent."
+        },
+        {
+          "kind": "action",
+          "start_s": 516,
+          "end_s": 522,
+          "tc_start": "08:36:00",
+          "tc_end": "08:42:00",
+          "frame_start": 12385,
+          "frame_end": 12528,
+          "action": "His mop slips and falls with a clunk. He glances at it; nothing happens. He bends and picks it up by hand. A small smile.",
+          "audio": "Mop clunk."
+        },
+        {
+          "kind": "action",
+          "start_s": 522,
+          "end_s": 526,
+          "tc_start": "08:42:00",
+          "tc_end": "08:46:00",
+          "frame_start": 12529,
+          "frame_end": 12624,
+          "action": "Victoria at the door in ordinary clothes, two coffees in hand. She holds the door open with her foot, walking, not flying."
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 526.5,
+          "end_s": 528,
+          "tc_start": "08:46:12",
+          "tc_end": "08:48:00",
+          "frame_start": 12637,
+          "frame_end": 12672,
+          "speaker": "VICTORIA",
+          "line": "Coffee?",
+          "words": 1
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 528.3,
+          "end_s": 529.5,
+          "tc_start": "08:48:07",
+          "tc_end": "08:49:12",
+          "frame_start": 12680,
+          "frame_end": 12708,
+          "speaker": "OLIVER",
+          "line": "I'll pay.",
+          "words": 2
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 529.8,
+          "end_s": 531,
+          "tc_start": "08:49:19",
+          "tc_end": "08:51:00",
+          "frame_start": 12716,
+          "frame_end": 12744,
+          "speaker": "VICTORIA",
+          "line": "Cash?",
+          "words": 1
+        },
+        {
+          "kind": "dialogue",
+          "start_s": 531.3,
+          "end_s": 532.5,
+          "tc_start": "08:51:07",
+          "tc_end": "08:52:12",
+          "frame_start": 12752,
+          "frame_end": 12780,
+          "speaker": "OLIVER",
+          "line": "Always.",
+          "words": 1
+        },
+        {
+          "kind": "action",
+          "start_s": 532.5,
+          "end_s": 537,
+          "tc_start": "08:52:12",
+          "tc_end": "08:57:00",
+          "frame_start": 12781,
+          "frame_end": 12888,
+          "action": "He leans the mop on the bucket and walks out through the door she holds. The customer steps aside for him this time."
+        },
+        {
+          "kind": "insert",
+          "start_s": 537,
+          "end_s": 540,
+          "tc_start": "08:57:00",
+          "tc_end": "09:00:00",
+          "frame_start": 12889,
+          "frame_end": 12960,
+          "text": "A fictional world inspired by real financial ideas. Not financial advice.",
+          "action": "Cut to black. End card."
+        }
+      ]
+    }
+  ]
+}

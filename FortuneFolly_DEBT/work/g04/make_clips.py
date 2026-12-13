@@ -156,7 +156,7 @@ def pickup_mop():
     keyk.setdefault('arm_R_fore', [0.0] * N)
     W0, _ = fk.pose_world(PIV[th], keyk, 0, hipz[0])
     rest = W0['arm_R_hand']
-    floor_pt = (0.34, 0.165)
+    floor_pt = (0.34, 0.215)   # revisi keterbacaan: tangan lebih panjang 0.05
     hold_pt = (0.30, 0.93)
     path = K(N, [(0, rest), (6, (rest[0] - 0.02, rest[1] + 0.02)), (14, floor_pt), (18, floor_pt), (24, (0.38, 0.47)), (30, hold_pt), (34, (0.30, 0.95)), (47, hold_pt)])
     for d in range(N):
@@ -207,6 +207,16 @@ def freeze_hands():
         arm_ik(th, key, d, hip[d], 'L', pL[d], elbow_back=True)
     key['arm_R_hand'] = K(N, [(0, 0), (20, 0), (30, 35), (34, 35), (36, 60), (47, 60)])
     key['arm_L_hand'] = K(N, [(0, 0), (21, 0), (31, 30), (36, 30), (38, 55), (47, 55)])
+    # revisi keterbacaan: pose kaget diperkuat (badan terlonjak ke belakang, lengan terangkat ke depan, lutut menekuk)
+    for d in range(8, 21):
+        w = {8: 0.6, 17: 0.8, 18: 0.55, 19: 0.3, 20: 0.1}.get(d, 1.0)   # reda ke pose IK di gambar 21 (tanpa loncatan)
+        key['torso'][d] *= 1 + 1.6 * w
+        key['head'][d] *= 1 + 0.8 * w
+        for X in 'LR':
+            key[f'arm_{X}_up'][d] += 55 * w
+            key[f'arm_{X}_fore'][d] += 30 * w
+            key[f'arm_{X}_hand'][d] += 25 * w
+        hip[d] = (hip[d][0] - 0.02 * w, hip[d][1] - 0.05 * w)
     feet = {'R': [(0.07, 0, 0)] * N, 'L': [(-0.08, 0, 0)] * N}
     CLIPS['freeze_hands'] = dict(clip=dict(name='freeze_hands', n=N, loop=False, events={8: 'freeze', 21: 'look_hands', 36: 'turn_palms'}, hip=hip,
                                            root=[(0, 0)] * N, feet=feet, key=key),

@@ -1,4 +1,6 @@
-"""G04 — Oliver (FortuneFolly DEBT). Geometri karakter dalam kode, gaya L00 (garis, 3 tone, cahaya kiri atas).
+"""G04 — Oliver (FortuneFolly DEBT). REVISI KETERBACAAN 2026-12-13 (disetujui arahnya oleh Farhan): kepala 1.5x (warp di View.pr),
+leher -0.035, topi +0.037, mata 1.5x tinggi/1.25x lebar, alis lebih tebal & tidak tertutup topi, mulut lebar, ekspresi diperkuat,
+jas pendek (keliman 0.70), tangan lebih besar, mata profil diskalakan. Asal perubahan tercatat di work/test_readable/make_variant.py. Geometri karakter dalam kode, gaya L00 (garis, 3 tone, cahaya kiri atas).
 Memakai mesin proyeksi L01 (`char_geo.py`: Surf, View, part/line/fill, shading shapely) lewat impor; file L01 tidak diubah.
 Palet Oliver baru (L00 mengunci palet karakter tes, bukan palet tokoh DEBT); aturan tone L00 tetap: bayangan ±35% lebih gelap
 dengan hue digeser ke ungu, highlight tajam.
@@ -39,6 +41,21 @@ PAL = {
     'o_eye': ("#6A4631", "#3B2418", None),
 }
 cg.P.update(PAL)  # hanya di memori; file L01 tidak berubah
+
+# ===== TES KETERBACAAN: kepala diperbesar 1.5x di sekitar leher (warp 3D sebelum proyeksi) =====
+HS, NZ = 1.5, 1.60
+NECK_DROP = 0.035   # leher dipendekkan
+ESP = 1.25
+_View = View
+
+
+class View(_View):
+    def pr(self, p):
+        x, y, z = p
+        t = min(1.0, max(0.0, (z - 1.54) / 0.10))
+        t = t * t * (3 - 2 * t)
+        s = 1 + (HS - 1) * t
+        return _View.pr(self, (x * s, y * s, NZ + (z - NZ) * s - NECK_DROP * t))
 BROW = "#3A2820"
 PEN = "#2F5FA8"
 
@@ -47,8 +64,8 @@ HEAD = Surf([(1.975, 0, -.004, .040, .045), (1.96, 0, -.004, .076, .084), (1.93,
              (1.885, 0, -.002, .112, .122), (1.82, 0, 0, .113, .124), (1.77, 0, .004, .106, .120),
              (1.725, 0, .010, .092, .110), (1.69, 0, .016, .073, .094), (1.672, 0, .022, .049, .074),
              (1.660, 0, .026, .020, .045)])
-CAP = Surf([(2.012, 0, -.006, .030, .034), (2.005, 0, -.006, .075, .082), (1.98, 0, -.006, .110, .121),
-            (1.94, 0, -.004, .121, .133), (1.89, 0, -.004, .123, .135), (1.875, 0, -.004, .123, .135)])
+CAP = Surf([(2.049, 0, -.006, .030, .034), (2.042, 0, -.006, .075, .082), (2.017, 0, -.006, .110, .121),
+            (1.977, 0, -.004, .121, .133), (1.927, 0, -.004, .123, .135), (1.912, 0, -.004, .123, .135)])
 HAIRS = Surf([(1.93, 0, -.006, .116, .127), (1.86, 0, -.004, .118, .129), (1.80, 0, -.002, .114, .125),
               (1.74, 0, -.004, .098, .110)])
 NECK = Surf([(1.70, 0, -.010, .043, .046), (1.50, 0, -.010, .050, .052)])
@@ -75,11 +92,11 @@ def coat_open(z):
 
 
 def hem_mask():
-    pts = [(-0.7, 3.0), (-0.7, 0.52)]
+    pts = [(-0.7, 3.0), (-0.7, 0.72)]
     for i in range(41):
         x = lerp(-0.6, 0.6, i / 40)
-        pts.append((x, 0.505 - 0.012 * math.cos(x * 4.0)))
-    pts += [(0.7, 0.52), (0.7, 3.0)]
+        pts.append((x, 0.705 - 0.012 * math.cos(x * 4.0)))
+    pts += [(0.7, 0.72), (0.7, 3.0)]
     return Polygon(pts).buffer(0)
 
 
@@ -89,7 +106,7 @@ EXPR = {
     'neutral': {},
     'skeptical': dict(brow_in=-.004, brow_out=.006, lid=.38, look=(.05, 0), mouth=(.002, -.001, -.004)),
     'embarrassed': dict(brow_in=.010, brow_out=-.004, lid=.30, look=(-.07, -.008), mouth=(-.002, .002, .003), blush=True),
-    'frightened': dict(brow_in=.016, brow_out=.002, lid=-.05, look=(0, .002), mouth=(-.004, -.010, -.004), open=.016),
+    'frightened': dict(brow_in=.013, brow_out=.011, lid=-.10, look=(0, .002), mouth=(0, -.004, 0), open=.016),
     'restrained_smile': dict(brow_in=.002, lid=.30, mouth=(.004, .000, .007)),
     'determined': dict(brow_in=-.010, brow_out=.004, brow_knit=.015, lid=.30, mouth=(-.002, .000, -.002)),
     'exhausted': dict(brow_in=.006, brow_out=-.010, lid=.55, low=.004, look=(0, -.006), mouth=(-.004, -.003, -.005), open=.004, sweat=True),
@@ -100,11 +117,11 @@ EXPR = {
 def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
     ex = dict(NEUTRAL)
     ex.update(EXPR.get(expr, {}) if isinstance(expr, str) else (expr or {}))
-    AMP = 2.2   # penguat ekspresi (alis & mulut) agar terbaca di ukuran layar
+    AMP = 3.0   # penguat ekspresi (alis & mulut) agar terbaca di ukuran layar
     for k_ in ('brow_in', 'brow_out', 'brow_knit'):
-        ex[k_] = ex[k_] * AMP
+        ex[k_] = ex[k_] * 1.7
     ex['mouth'] = tuple(m * AMP for m in ex['mouth'])
-    ex['open'] = ex['open'] * 1.6
+    ex['open'] = ex['open'] * 1.7
     v = View(name, th)
     v.per_group = per_group
     far_left = v.sn > 0.15
@@ -140,10 +157,10 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
         Lh = math.hypot(*hd)
         ux, uz = hd[0] / Lh, hd[1] / Lh
         px, pz = -uz, ux
-        hw = 0.043 * (0.8 + 0.2 * abs(v.sn))
+        hw = 0.056 * (0.8 + 0.2 * abs(v.sn))
 
         def H(u, w):
-            u *= 1.3
+            u *= 1.65
             return (p_wr[0] + ux * u + px * w, p_wr[1] + uz * u + pz * w)
         thumb_side = 1 if (v.pr((0, 1, 0))[0] - v.pr((0, 0, 0))[0]) * s >= 0 else -1
         hand = [H(-0.005, -hw * .9), H(-0.005, hw * .9), H(0.05, hw * 1.05), H(0.095, hw * 0.95), H(0.115, hw * 0.4),
@@ -200,7 +217,7 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
         # ---------- latar jas (sisi dalam) ----------
         v.g = 'coat_back'
         back_mat = 'o_coat_in' if v.c > 0.5 else 'o_coat'
-        v.part(v.silhouette(COAT, 1.50, 0.48), back_mat, k=0.08, hl=False, clip=mask, dmax=0.03)
+        v.part(v.silhouette(COAT, 1.50, 0.68), back_mat, k=0.08, hl=False, clip=mask, dmax=0.03)
 
         # ---------- panggul + kaki ----------
         v.g = 'hips'
@@ -291,7 +308,7 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
         panels = [(+1, lambda z: coat_open(z), lambda z: math.pi), (-1, lambda z: -math.pi, lambda z: -coat_open(z))]
         panels.sort(key=lambda r: v.dp((r[0] * .2, 0.05, 1.0)))
         for s, fa, fb in panels:
-            bd = v.band(COAT, 1.50, 0.48, fa, fb, off=0.003, nz=24, nf=40)
+            bd = v.band(COAT, 1.50, 0.68, fa, fb, off=0.003, nz=24, nf=40)
             if bd:
                 v.part(bd, 'o_coat', k=0.10, dmax=0.03, clip=mask)
                 # kerah balik jas (sewarna, garis lipat)
@@ -325,7 +342,7 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
                         v.fill(bt, PAL['o_coat'][1])
                 # lipatan kain
                 for ph0 in (0.7, 1.3):
-                    for run in v.curve(COAT, [(lerp(1.0, 0.56, i / 8), s * (ph0 + coat_open(lerp(1.0, .56, i / 8))) + 0.03 * math.sin(i)) for i in range(9)], 0.004):
+                    for run in v.curve(COAT, [(lerp(1.0, 0.76, i / 8), s * (ph0 + coat_open(lerp(1.0, .76, i / 8))) + 0.03 * math.sin(i)) for i in range(9)], 0.004):
                         v.line(run, R_DET, taper=(True, True))
 
     # ---------- kerah kemeja (belakang) + leher + kepala ----------
@@ -349,7 +366,7 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
             ears_front.append(s)
         elif nde > -0.35:
             v.part(list(ear(s).exterior.coords), 'o_skin', k=0.3, dmax=0.01)
-    cap_poly = Polygon(v.silhouette(CAP, 2.012, 1.875, n=24)).buffer(0)
+    cap_poly = Polygon(v.silhouette(CAP, 2.049, 1.912, n=24)).buffer(0)
     v.part(list(head_poly.exterior.coords), 'o_skin', k=0.12, dmax=0.018, cast=translate(cap_poly, 0.006, -0.028))
     # rambut samping (cambang) di depan telinga
     for s in ((1, -1) if v.sn < 0.85 else ()):
@@ -396,20 +413,25 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
         ec = s * 0.28 - (0.07 if (s > 0 and v.sn > 0.3) else 0.0)  # 3/4: mata jauh digeser ke dalam (cheat gambar)
         if v.sn > 0.85:
             if s < 0:
+                n0 = len(v.ops)
                 profile_eye(ex)
+                fx_ = v.pr(HEAD.pt(ez0, 0.0))[0]
+                ezw = v.pr((0, 0, ez0))[1]
+                for o in v.ops[n0:]:
+                    o['pts'] = [[round(fx_ + (x - fx_) * 1.45, 5), round(ezw + (z - ez0) * 1.45, 5)] for x, z in o['pts']]
             continue
         if v.nd(HEAD, ez0, ec) < 0.15:
             continue
         lid = ex['lid']
         def E(dz, dph):
-            return (ez0 + dz, ec + s * dph)
+            return (ez0 + dz * 1.5, ec + s * dph * 1.25)
         top = .020 - lid * .022
         white = v.patch(HEAD, [E(.006, -.16), E(top, -.08), E(top + .002, .05), E(top - .002, .15), E(-.006, .12), E(-.012, .0), E(-.008, -.12)], off=0.002)
         if not white:
             continue
         v.fill(white, "#FFF8EE")
         lx, lz = ex['look']
-        iris = v.patch(HEAD, [(ez0 + lz + .021 * math.sin(a), ec + s * (.01 + lx) + .065 * math.cos(a)) for a in [i * math.pi / 10 for i in range(20)]], off=0.004)
+        iris = v.patch(HEAD, [(ez0 + lz + .021 * 1.5 * math.sin(a), ec + s * (.01 + lx) + .065 * 1.25 * math.cos(a)) for a in [i * math.pi / 10 for i in range(20)]], off=0.004)
         wp = Polygon(white).buffer(0)
         if iris:
             ig = Polygon(iris).buffer(0).intersection(wp)
@@ -418,12 +440,12 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
                 tp = q.intersection(box(-5, ez0 + lz + .006, 5, 5))
                 for t in polys_of(tp):
                     v.fill(list(t.exterior.coords), PAL['o_eye'][1])
-        pup = v.patch(HEAD, [(ez0 + lz + .011 * math.sin(a), ec + s * (.01 + lx) + .03 * math.cos(a)) for a in [i * math.pi / 8 for i in range(16)]], off=0.005)
+        pup = v.patch(HEAD, [(ez0 + lz + .011 * 1.5 * math.sin(a), ec + s * (.01 + lx) + .03 * 1.25 * math.cos(a)) for a in [i * math.pi / 8 for i in range(16)]], off=0.005)
         if pup:
             pg = Polygon(pup).buffer(0).intersection(wp)
             for q in polys_of(pg):
                 v.fill(list(q.exterior.coords), "#1E120C")
-        hlp = v.patch(HEAD, [(ez0 + lz + .008 + .004 * math.sin(a), ec + s * (lx - .012) + .012 * math.cos(a)) for a in [i * math.pi / 6 for i in range(12)]], off=0.006)
+        hlp = v.patch(HEAD, [(ez0 + lz + .010 + .005 * math.sin(a), ec + s * (lx - .016) + .016 * math.cos(a)) for a in [i * math.pi / 6 for i in range(12)]], off=0.006)
         if hlp and lid < 0.5:
             hg = Polygon(hlp).buffer(0).intersection(wp)
             for q in polys_of(hg):
@@ -438,12 +460,13 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
                 v.line(run, R_DET * 0.7, PAL['o_skin'][1], taper=(True, True))
         # alis tebal pendek
         bi, bo, kn = ex['brow_in'], ex['brow_out'], ex['brow_knit']
-        brow = [E(.036 + bi, -.15 + kn), E(.042 + (bi + bo) / 2 + .002, -.03), E(.040 + bo, .09), E(.034 + bo, .16)]
+        EB = lambda dz, dph: (ez0 + .027 + dz, ec + s * dph * ESP)
+        brow = [EB(.012 + bi, -.15 + kn), EB(.018 + (bi + bo) / 2 + .002, -.03), EB(.016 + bo, .09), EB(.010 + bo, .16)]
         bl = []
         for run in v.curve(HEAD, brow, 0.004):
             bl += run
         if len(bl) >= 3:
-            up = [(x, z + .006) for x, z in bl]
+            up = [(x, z + .011) for x, z in bl]
             v.fill(up + bl[::-1], BROW)
             v.line(up + bl[::-1], R_DET * .7, BROW, cyc=True)
         if ex['blush']:
@@ -455,17 +478,17 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
                     v.line([(x0, z0 + .006), (x0 + .008, z0 - .006)], R_DET * .7, "#C4615A")
     # mulut
     ml, mc, mr = ex['mouth']
-    mz = 1.712
-    mpts = [(mz + ml, -.24), (mz + mc + .001, -.12), (mz + mc, -.01), (mz + mr, .11)]
+    mz = 1.722
+    mpts = [(mz + ml, -.30), (mz + mc + .001, -.15), (mz + mc, -.01), (mz + mr, .14)]
     if ex['open'] > 0:
         o = ex['open']
-        mo = v.patch(HEAD, [(mz + ml, -.20), (mz + mc + o * .3, -.09), (mz + mr, .07), (mz + mc - o, -.01), (mz + mc - o * .9, -.13)], off=0.003)
+        mo = v.patch(HEAD, [(mz - o * .55 + (o * .55 + .004) * math.sin(a), -.03 + .10 * math.cos(a)) for a in [i * math.pi / 10 for i in range(20)]], off=0.003)
         if mo:
             v.fill(mo, "#5A2A2A")
             v.line(mo, R_DET, INK, cyc=True)
     else:
         for run in v.curve(HEAD, mpts, 0.003):
-            v.line(run, R_DET * 1.1, INK, taper=(True, True))
+            v.line(run, R_PART * 1.15, INK, taper=(True, True))
     if ex['sweat']:
         sw = v.patch(HEAD, [(1.86 + .016 * math.sin(a), -.55 + .04 * math.cos(a)) for a in [i * math.pi / 8 for i in range(16)]], off=0.01)
         if sw:
@@ -479,13 +502,13 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
     # topi kerja: kubah + panel + kancing + lidah
     v.part(list(cap_poly.exterior.coords), 'o_cap', k=0.2, dmax=0.02)
     for ph in (-1.0, 1.0):
-        for run in v.curve(CAP, [(lerp(2.008, 1.88, i / 8), ph * lerp(.15, 1.0, i / 8)) for i in range(9)], 0.002):
+        for run in v.curve(CAP, [(lerp(2.045, 1.917, i / 8), ph * lerp(.15, 1.0, i / 8)) for i in range(9)], 0.002):
             v.line(run, R_DET, taper=(True, False))
-    tb = v.patch(CAP, [(2.012 + .006 * math.sin(a), .25 * math.cos(a)) for a in [i * math.pi / 6 for i in range(12)]], off=0.004)
+    tb = v.patch(CAP, [(2.049 + .006 * math.sin(a), .25 * math.cos(a)) for a in [i * math.pi / 6 for i in range(12)]], off=0.004)
     if tb and v.sn < 0.9:
         v.fill(tb, PAL['o_cap'][1])
     # lidah topi (3D): busur depan
-    bz_ = 1.878
+    bz_ = 1.915
     inner, outer = [], []
     for i in range(25):
         ph = lerp(-1.25, 1.25, i / 24)
@@ -520,13 +543,13 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
 
     # ---------- rambut depan: jumput pendek di bawah lidah topi ----------
     v.g = 'hair_front'
-    top_ = [(1.884, lerp(-1.05, 1.05, i / 10)) for i in range(11)]
-    zz_ = [(1.84, .78), (1.862, .55), (1.83, .30), (1.858, .08), (1.836, -.18), (1.862, -.42), (1.845, -.70), (1.868, -.95)]
+    top_ = [(1.917, lerp(-1.05, 1.05, i / 10)) for i in range(11)]
+    zz_ = [(1.884, .78), (1.900, .55), (1.878, .30), (1.898, .08), (1.880, -.18), (1.900, -.42), (1.886, -.70), (1.904, -.95)]
     fr = v.patch(HEAD, top_ + zz_, off=0.007)
     if fr:
         v.part(fr, 'o_hair', k=0.3, dmax=0.01, sil=False, r=R_PART)
         for (z0, ph0) in zz_[1::2]:
-            for run in v.curve(HEAD, [(1.88, ph0 + .05), (z0 + .006, ph0)], 0.009):
+            for run in v.curve(HEAD, [(1.912, ph0 + .05), (z0 + .006, ph0)], 0.009):
                 v.line(run, R_HAIR, PAL['o_hair'][2], taper=(True, True))
     for s in (1, -1):
         b3 = HAIRS.pt(1.88, s * 1.75, 0.003)

@@ -25,7 +25,7 @@ def to_char(w):  # dunia -> satuan karakter
     return ((w.x) / S, (w.z - BZ) / S)
 
 
-def hand_grip(bone, frame, along=0.11):   # genggaman dekat ujung jari
+def hand_grip(bone, frame, along=0.15):   # genggaman di telapak (tangan revisi keterbacaan 1.65x)
     sc.frame_set(frame)
     pb = rig.pose.bones[bone]
     h = rig.matrix_world @ pb.head

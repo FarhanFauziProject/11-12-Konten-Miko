@@ -7,7 +7,7 @@
   "commercial_use": "PENDING_OWNERSHIP (milik Farhan setelah disetujui)",
   "author": "Claude untuk Farhan, 2026-12-13",
   "local_path": "work/g04/oliver_geo.py",
-  "sha256": "3ec4a31c614e5ccbcfbbf8b17bdab4dca15f9ab775078af9b277d667c149192f",
+  "sha256": "273f8715f93e9b0d5607c9ac4b23e9b4b04a0ed9756c422e434bd686972ad330",
   "status": "DRAFT_G04"
  },
  {
@@ -17,7 +17,7 @@
   "commercial_use": "PENDING_OWNERSHIP",
   "local_path": "work/g04/roster.py",
   "data": "work/g04/out/roster_h9.json",
-  "sha256": "0340afbea42ca96e2945078c34fbe3c0f6f6639fdd9e77b1cbb85d9b88212d89",
+  "sha256": "65bcf55f50ebefbfa13d51bb6cf7d999408f84670e311936e02ef31c3b387308",
   "status": "DRAFT_G04",
   "note": "Nama fiktif; belum dicek bentrok dengan orang/tokoh terkenal"
  },

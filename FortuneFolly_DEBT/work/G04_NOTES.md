@@ -1,6 +1,25 @@
-# G04 — Karakter & gerak: Oliver + roster H-9 (draf, MENUNGGU PERSETUJUAN Farhan)
+# G04 — Karakter & gerak: Oliver + roster H-9 (draf revisi 1, MENUNGGU PERSETUJUAN Farhan)
 
 Tanggal: 2026-12-13. Host: laptop Farhan, Blender 5.3.0, EEVEE. Semua dibuat dengan engine Grease Pencil yang ada; **engine tidak diubah** (`char_geo.py`, `rig_anim.py`, `gp_lib.py`, dicek validator).
+
+## REVISI 1 — keterbacaan badan & ekspresi (2026-12-13, arah disetujui Farhan: "oke gas" / "ok")
+Masukan Farhan: "badannya dan ekspresinya kurang kebaca". Gaya tetap Mikoif (karakter 2D di Grease Pencil, dunia 3D; lihat `DECISIONS`/memori), tidak ada kunci yang dibuka: proporsi Oliver adalah desain draf G04, bukan L01. Engine tetap tidak diubah.
+
+| Perubahan | Sebelum | Sesudah |
+|---|---|---|
+| Kepala (warp di `View.pr`, hanya di atas leher) | ±6,4 kepala tinggi badan | ±4 kepala (kepala 1,5x, leher -0,035) |
+| Topi | menutupi alis | dinaikkan 0,037, alis kelihatan |
+| Mata | kecil | 1,5x tinggi, 1,25x lebar, pupil & kilau lebih besar; mata profil 1,45x |
+| Alis & mulut | gerak kecil, ekspresi mirip-mirip | alis 1,7x, mulut 3x, mulut kaget bentuk O |
+| Jas | selutut (siluet menyatu dengan kaki) | lebih pendek (keliman 0,68), kaki terbaca |
+| Tangan | kecil | 1,65x panjang, lebih lebar |
+| `freeze_hands` | kaget lemah | kaget diperkuat (badan & kepala condong, kedua lengan terangkat, pinggul turun), reda tanpa loncatan ke pose akhir |
+| `pickup_mop` | titik raih lantai z 0,165, genggam 0,11 | z 0,215 dan genggam 0,15 (tangan lebih besar tidak lagi menembus lantai) |
+
+Bukti: `test_readable/TES_TERBACA_banding.png` (lama vs baru: desain, 4 ekspresi, tes siluet hitam) + semua file review G04 di atas dirender ulang. Keenam scene `G04_Oliver_<klip>` di Blender Farhan sudah diganti versi revisi (kamera tampilan langsung saja diperlebar ±12% supaya topi tidak terpotong; render tidak berubah).
+Asal perubahan: `test_readable/make_variant.py` (33 penggantian teks yang diterapkan pada `oliver_geo.py` versi commit 0518479; jangan dijalankan ulang di atas versi revisi) dan `test_readable/make_strong.py` (uji pose kaget, kemudian dipindah ke `make_clips.py`).
+
+Batasan revisi ini: wajah di klip tetap netral (ganti ekspresi per gambar = L04, belum ada); hanya pose kaget yang diperkuat, klip lain hanya ikut desain baru.
 
 ## Keputusan Farhan di awal G04
 1. **Buka kunci L02 (struktur kaki) → rig 22 tulang** (pinggul sebagai akar, kaki paha/kering/telapak). Dicatat di `../../LOCKS.md`.
@@ -37,7 +56,7 @@ Validator saja (tanpa Blender): `python work/g04/validate_g04.py`.
 - G00–G03: semua file yang disetujui masih cocok hash-nya.
 - Rig Oliver = 22 tulang engine, semua bergambar (sudut 40° dan 90°).
 - Tiap klip: durasi 3–8 dtk; target kaki terjangkau IK di setiap gambar; kaki menapak tidak meluncur (0.00 px); akar loop rata; **tidak ada yang menembus lantai** di PNG render (maks 3.7 px = tebal garis).
-- Pel: tidak menembus lantai, lompatan saat digenggam 7.7 px, menempel di tangan sesudahnya.
+- Pel: tidak menembus lantai, lompatan saat digenggam 13.3 px (batas 14.4 px), menempel di tangan sesudahnya.
 - Kontinuitas G03: lihat bagian berikut.
 - Generator deterministik: dijalankan ulang di folder sementara → hasil identik byte.
 

@@ -1,61 +1,26 @@
-victoria [205, 204, 177] ops
-victoria rig 40.0 22 grup 230 ops
+victoria [209, 201, 177] ops
+victoria rig 40.0 22 grup 227 ops
 victoria rig 90.0 22 grup 204 ops
 victoria ekspresi ['public_smile', 'smile_falters', 'exhausted', 'clipped']
-ledger [204, 201, 165] ops
-ledger rig 40.0 22 grup 228 ops
-ledger rig 90.0 22 grup 192 ops
+ledger [224, 205, 159] ops
+ledger rig 40.0 22 grup 233 ops
+ledger rig 90.0 22 grup 186 ops
 ledger ekspresi ['calm', 'polite_smile', 'control_slips', 'cold']
-june [238, 220, 174] ops
-june rig 40.0 22 grup 247 ops
-june rig 90.0 22 grup 200 ops
+june [226, 224, 175] ops
+june rig 40.0 22 grup 252 ops
+june rig 90.0 22 grup 201 ops
 june ekspresi ['knowing', 'deadpan', 'singing', 'counting']
-nell [234, 244, 177] ops
-nell rig 40.0 22 grup 272 ops
-nell rig 90.0 22 grup 203 ops
+nell [237, 243, 174] ops
+nell rig 40.0 22 grup 271 ops
+nell rig 90.0 22 grup 200 ops
 nell ekspresi ['alarm', 'shouting', 'focused', 'relief']
 lineup ['OLIVER', 'VICTORIA', 'LEDGER', 'JUNE', 'NELL']
-lembar victoria
-lembar ledger
-lembar june
-lembar nell
-barisan
-PASS G00: 9 file yang disetujui masih cocok hash-nya
-PASS G01: 2 file yang disetujui masih cocok hash-nya
-PASS G02: 6 file yang disetujui masih cocok hash-nya
-PASS G03: 4 file yang disetujui masih cocok hash-nya
-PASS G04: 21 file yang disetujui masih cocok hash-nya
-PASS G05: 19 file yang disetujui masih cocok hash-nya
-PASS pemeran G04b = Victoria, Ledger, June, Nell (nama persis dari SCRIPT_TIMED_EN.json)
-PASS shading gaya C: CView mewarisi og.View.part (cel lebar + rim senja), tidak menimpa
-PASS rim hanya di siluet luar: finish_rim Oliver dipakai di setiap sudut
-PASS victoria rig 40°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS victoria rig 90°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS victoria: walk_side di engine L03 — tidak menembus lantai (maks 2.7 px, toleransi garis 4 px)
-PASS victoria: walk_side — kaki menyentuh lantai (tertinggi 2.7 px di atas garis)
-PASS victoria: MP4 uji gerak ada
-PASS ledger rig 40°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS ledger rig 90°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS ledger: walk_side di engine L03 — tidak menembus lantai (maks 2.7 px, toleransi garis 4 px)
-PASS ledger: walk_side — kaki menyentuh lantai (tertinggi 2.7 px di atas garis)
-PASS ledger: MP4 uji gerak ada
-PASS june rig 40°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS june rig 90°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS june: walk_side di engine L03 — tidak menembus lantai (maks 3.7 px, toleransi garis 4 px)
-PASS june: walk_side — kaki menyentuh lantai (tertinggi 2.7 px di atas garis)
-PASS june: MP4 uji gerak ada
-PASS nell rig 40°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS nell rig 90°: 22 grup = 22 tulang rig_anim.py, semua bergambar
-PASS nell: walk_side di engine L03 — tidak menembus lantai (maks 2.7 px, toleransi garis 4 px)
-PASS nell: walk_side — kaki menyentuh lantai (tertinggi 2.7 px di atas garis)
-PASS nell: MP4 uji gerak ada
-PASS lembar G04b_victoria_lembar_desain.png ada, ≥1900 px, tidak polos
-PASS lembar G04b_ledger_lembar_desain.png ada, ≥1900 px, tidak polos
-PASS lembar G04b_june_lembar_desain.png ada, ≥1900 px, tidak polos
-PASS lembar G04b_nell_lembar_desain.png ada, ≥1900 px, tidak polos
-PASS lembar G04b_barisan_pemeran.png ada, ≥1900 px, tidak polos
-PASS generator cast_geo.py jalan ulang tanpa error (16 keluaran)
-PASS generator deterministik: JSON ulang identik byte dengan yang di-commit
-PASS engine (char_geo.py, rig_anim.py, gp_lib.py, gp_from_json.py) dan oliver_geo.py tidak diubah
-
-G04b validator: 37 PASS, 0 FAIL
+[out#0/mp4 @ 000001ff7cb5a300] Error opening output out/rev_june\walk_side.mp4: Permission denied
+Error opening output file out/rev_june\walk_side.mp4.
+Error opening output files: Permission denied
+Traceback (most recent call last):
+  File "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\g04\review_clip.py", line 53, in <module>
+    subprocess.run([ffmpeg, '-y', '-loglevel', 'error', '-framerate', '24', '-i', os.path.join(tmp, '%04d.png'),
+  File "C:\Users\fauzi\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:/Users/fauzi/ffmpeg-7.1.1-full_build/bin/ffmpeg.exe', '-y', '-loglevel', 'error', '-framerate', '24', '-i', 'out/rev_june\\_walk_side_seq\\%04d.png', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', 'out/rev_june\\walk_side.mp4']' returned non-zero exit status 4294967283.

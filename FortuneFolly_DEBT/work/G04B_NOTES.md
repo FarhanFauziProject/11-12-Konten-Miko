@@ -8,6 +8,11 @@ Tanggal: 2026-12-13. Lanjutan G04 (disetujui revisi 3, gaya C). Urutan sesuai ke
 - Semua tokoh punya **22 grup rig yang sama dengan Oliver** → engine L03 `rig_anim.py` menggerakkan mereka tanpa perubahan. Grup gerak sekunder `scarf_tail` dipakai untuk syal (Victoria), dasi (Ledger), tali ID (June), peluit (Nell); `hair_back` untuk ekor kuda Victoria; `coat_back` untuk jubah Victoria.
 - Tanpa aset pihak ketiga; lambang HALDEN CROWN fiktif dari naskah.
 
+## Tipe badan (Farhan: "bentuk tubuhnya sama semua ya?" → lembar contoh → pilih)
+Versi pertama hanya menarik badan Oliver (lebih lebar/tinggi) — siluet masih sama. Sekarang ada sistem tipe badan sungguhan di `cast_geo.py` (`BODY_TYPES`): lebar bahu, pinggang, pinggul, perut maju, tebal lengan/kaki, panjang kaki, bungkuk. Rig 22 tulang tetap sama.
+- Lembar contoh 8 tipe (kepala & baju Oliver, depan + samping): `g04b/review/G04b_contoh_tipe_badan.png`.
+- **Pilihan Farhan:** Victoria **atletis**, Ledger **kurus**, June **gendut/montok**, Nell **kekar/gempal**. Oliver tetap sedang.
+
 ## Desain (peran diambil persis dari `story/SCRIPT_TIMED_EN.json`)
 | Tokoh | Siluet & kostum | Ekspresi kunci |
 |---|---|---|
@@ -23,6 +28,7 @@ Iterasi yang sudah saya perbaiki sendiri sebelum lapor: rambut Victoria/Ledger d
 |---|---|
 | Lembar desain per tokoh (3 sudut, palet, catatan, ekspresi, uji rig) | `g04b/review/G04b_<tokoh>_lembar_desain.png` |
 | Barisan 5 pemeran skala sama (Oliver + 4) | `g04b/review/G04b_barisan_pemeran.png` |
+| Contoh 8 tipe badan | `g04b/review/G04b_contoh_tipe_badan.png` |
 | Uji gerak: klip `walk_side` Oliver di rig tiap tokoh (engine L03) | `g04b/out/rev_<tokoh>/walk_side.mp4`, `_kontak.png`, `_onion.png`; PNG per gambar di `g04b/out/frames/walk_<tokoh>/` |
 | Rig 40°/90°, sudut, ekspresi (JSON) | `g04b/out/<tokoh>_rig_40.json`, `_rig_90.json`, `_views.json`, `_expr.json` |
 | Manifest SHA256 | `g04b/ASSET_MANIFEST_G04B.json` |

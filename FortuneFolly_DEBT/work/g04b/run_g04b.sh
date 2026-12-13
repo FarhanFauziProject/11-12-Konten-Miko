@@ -17,12 +17,15 @@ for k in $CAST; do
   python cast_geo.py expr $k out/${k}_expr.json
 done
 python cast_geo.py lineup out/lineup.json
+python cast_geo.py bodytypes out/tipe_badan_0.json 0
+python cast_geo.py bodytypes out/tipe_badan_90.json 90
 gp() { "$BLENDER" -b --factory-startup --python $GP -- out/$1.json "$W/out/$1.png" $2 $3 100 > out/r_$1.log 2>&1; }
 walk() {
   "$BLENDER" -b --factory-startup --python $ENGINE -- out/$1_rig_90.json ../g04/clips/walk_side.py out/frames/walk_$1 > out/walk_$1.log 2>&1
   rm -f out/frames/walk_$1/walk_side.blend
 }
 gp lineup 3.0 3.1
+gp tipe_badan_0 2.3 1.95 & gp tipe_badan_90 2.3 1.95 & wait
 for pair in "victoria ledger" "june nell"; do
   set -- $pair
   gp ${1}_views 3.4 4.6 & gp ${2}_views 3.4 4.6 & wait

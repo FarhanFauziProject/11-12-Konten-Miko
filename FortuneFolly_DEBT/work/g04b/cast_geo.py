@@ -69,22 +69,24 @@ PALS = {
         'radio': ("#2A2C30", "#16171A", "#50535A"), 'lany': ("#C8382E", "#8A2019", None), 'eye': ("#6A4631", "#3B2418", None),
     },
 }
+PALS['uji'] = {m[2:]: c for m, c in og.PAL.items()}
 for _k, _p in PALS.items():
     cg.P.update({f'{_k}_{m}': c for m, c in _p.items()})
 
 # ================= SPESIFIKASI TOKOH =================
 # wx/wy: lebar badan, hz: tinggi badan (di bawah leher), hx: lebar kepala, hh: tinggi kepala. Oliver = 1.
 CAST = {
-    'victoria': NS(name='VICTORIA', wx=0.97, wy=0.96, hz=1.05, hx=0.97, hh=1.02, top='flight', head='pony', shoe='boot',
+    # tipe badan dipilih Farhan 2026-12-13: Victoria atletis, Ledger kurus, June gendut, Nell kekar (lihat BODY_TYPES)
+    'victoria': NS(name='VICTORIA', wx=1.0, wy=1.0, hz=1.05, hx=0.97, hh=1.02, sh=1.40, waist=0.80, hip=0.92, limb=1.20, legs=1.08, top='flight', head='pony', shoe='boot',
                    hem=0.95, band=1.35, lashes=True, lid0=0.16, brow="#5E2A1A", lip="#8C3B3B", glasses=False,
                    freckles=False, scarf_tail='scarf'),
-    'ledger': NS(name='LEDGER', wx=0.93, wy=0.94, hz=1.09, hx=0.95, hh=1.06, top='suit', head='slick', shoe='dress',
+    'ledger': NS(name='LEDGER', wx=1.0, wy=1.0, hz=1.09, hx=0.92, hh=1.06, sh=0.84, waist=0.72, hip=0.80, limb=0.62, legs=1.08, top='suit', head='slick', shoe='dress',
                  hem=0.86, band=0, lashes=False, lid0=0.36, brow="#8A8898", lip=None, glasses=False, freckles=False,
                  scarf_tail='tie'),
-    'june': NS(name='JUNE', wx=1.12, wy=1.08, hz=0.90, hx=1.03, hh=1.0, top='coat', head='curly', shoe='work',
+    'june': NS(name='JUNE', wx=1.0, wy=1.0, hz=0.92, hx=1.10, hh=1.0, sh=1.16, waist=1.65, hip=1.50, belly=1.0, limb=1.50, legs=0.86, top='coat', head='curly', shoe='work',
                hem=0.70, band=0, lashes=True, lid0=0.24, brow="#5E585E", lip=None, glasses=True, freckles=False,
                scarf_tail='lanyard'),
-    'nell': NS(name='NELL', wx=1.02, wy=1.0, hz=0.98, hx=1.0, hh=1.0, top='conductor', head='conductor', shoe='dress',
+    'nell': NS(name='NELL', wx=1.0, wy=1.0, hz=0.96, hx=1.02, hh=1.0, sh=1.48, waist=1.28, hip=1.10, belly=0.2, limb=1.58, legs=0.90, top='conductor', head='conductor', shoe='dress',
                hem=0.86, band=0, lashes=True, lid0=0.20, brow="#3E2618", lip=None, glasses=False, freckles=True,
                scarf_tail='whistle'),
 }
@@ -119,6 +121,66 @@ def hair_poly(v, surf, ztop, key):
     return unary_union(parts).buffer(0.002).buffer(-0.002)
 
 
+# ================= TIPE BADAN =================
+# sh: lebar bahu, waist: pinggang, hip: pinggul, belly: perut ke depan (0..1), limb: tebal lengan/kaki,
+# legs: panjang kaki (rasio), slouch: bungkuk (badan atas condong ke depan). Oliver = semua netral.
+BODY0 = dict(sh=1.0, waist=1.0, hip=1.0, belly=0.0, limb=1.0, legs=1.0, slouch=0.0)
+BODY_TYPES = {   # lembar contoh tipe badan (semua memakai kepala, baju & warna Oliver)
+    'sedang (Oliver)': dict(),
+    'kecil / mungil': dict(hz=0.80, hx=1.06, hh=1.04, sh=0.88, waist=0.90, hip=0.94, limb=0.85, legs=0.88),
+    'tinggi besar': dict(hz=1.15, sh=1.32, waist=1.28, hip=1.18, belly=0.2, limb=1.32, legs=1.04),
+    'gendut / montok': dict(hz=0.95, hx=1.10, sh=1.16, waist=1.65, hip=1.50, belly=1.0, limb=1.50, legs=0.86),
+    'kurus': dict(hz=1.07, hx=0.90, sh=0.84, waist=0.72, hip=0.80, limb=0.62, legs=1.08),
+    'kekar / gempal': dict(hz=0.96, sh=1.48, waist=1.28, hip=1.10, belly=0.2, limb=1.58, legs=0.90),
+    'atletis': dict(hz=1.04, sh=1.40, waist=0.80, hip=0.92, limb=1.20, legs=1.08),
+    'tua agak bungkuk': dict(hz=0.95, sh=0.90, waist=1.10, hip=1.04, belly=0.35, limb=0.90, legs=0.94, slouch=0.10),
+}
+
+
+def bget(C, k):
+    return getattr(C, k, BODY0.get(k))
+
+
+def _prof(z, sh, waist, hip):
+    if z >= 1.40:
+        return sh
+    if z >= 1.24:
+        return lerp(waist, sh, (z - 1.24) / 0.16)
+    if z >= 1.05:
+        return waist
+    if z >= 0.95:
+        return lerp(hip, waist, (z - 0.95) / 0.10)
+    return hip
+
+
+def _bump(z):
+    return max(0.0, 1 - ((z - 1.10) / 0.24) ** 2)
+
+
+def body(C):
+    """permukaan badan + sendi untuk tipe badan tokoh (netral = persis Oliver)."""
+    sh, wa, hp, be, lm = (bget(C, k) for k in ('sh', 'waist', 'hip', 'belly', 'limb'))
+
+    def mod(surf, extra=0.0):
+        out = []
+        for z, cx, cy, a, b in surf.s:
+            k, bb = _prof(z, sh, wa, hp), _bump(z) * be
+            out.append((z, cx, cy + 0.07 * bb, a * k * (1 + 0.30 * bb) + extra, b * (1 + 0.60 * bb) * lerp(1, k, 0.45) + extra))
+        return Surf(out)
+    leg = [(z, cx, cy, a * lerp(1, lm, 1.0 if z > 0.5 else 0.75), b * lerp(1, lm, 1.0 if z > 0.5 else 0.75)) for z, cx, cy, a, b in og.LEG]
+    sx = lerp(1, sh, 0.9)
+    out_x = 0.055 * be + 0.02 * (lm - 1)    # lengan menjauh dari perut/otot
+    return dict(TORSO=mod(og.TORSO), PELVIS=mod(og.PELVIS), BELT=mod(og.BELT), COAT=mod(og.COAT, 0.004 * be),
+                SHCOL=Surf([(z, cx, cy, a * lerp(1, sh, .5), b) for z, cx, cy, a, b in og.SHCOL.s]),
+                NECK=Surf([(z, cx, cy, a * lerp(1, lm, .5), b * lerp(1, lm, .5)) for z, cx, cy, a, b in og.NECK.s]),
+                LEG=leg, SH=(og.SH[0] * sx, og.SH[1], og.SH[2]), EL=(og.EL[0] * sx + out_x, og.EL[1], og.EL[2]),
+                WR=(og.WR[0] * sx + out_x * 1.1, og.WR[1], og.WR[2]), LIMB=lm, HX=0.082 * lerp(1, hp, 0.8))
+
+
+CAST_UJI = dict(name='UJI', wx=1.0, wy=1.0, hz=1.0, hx=1.0, hh=1.0, top='coat', head='cap', shoe='work', hem=0.70, band=1.0,
+                lashes=False, lid0=0.18, brow=og.BROW, lip=None, glasses=False, freckles=False, scarf_tail='lanyard')
+
+
 def smooth(t):
     t = min(1.0, max(0.0, t))
     return t * t * (3 - 2 * t)
@@ -133,6 +195,12 @@ class CView(og.View):
     def pr(self, p):
         x, y, z = p
         C = self.C
+        sl = bget(C, 'slouch')
+        if sl:
+            y += sl * max(0.0, z - 1.05)
+            z -= sl * 0.20 * max(0.0, z - 1.25)
+        lf = bget(C, 'legs')
+        z = z * lf if z < 0.95 else 0.95 * lf + (z - 0.95)
         t = smooth((z - 1.54) / 0.10)
         s = 1 + (og.HS - 1) * t
         x, y, z = x * s, y * s, og.NZ + (z - og.NZ) * s - og.NECK_DROP * t
@@ -200,6 +268,7 @@ def circ(cx, cz, rx, rz, n=16):
 
 # ================= EKSPRESI =================
 EXPR = {
+    'uji': {},
     'victoria': {
         'public_smile': dict(brow_in=.004, brow_out=.004, lid=.22, mouth=(.006, -.002, .006), open=.010, smile=True),
         'smile_falters': dict(brow_in=.008, brow_out=-.004, lid=.30, look=(-.04, -.006), mouth=(-.001, .000, .003)),
@@ -228,8 +297,11 @@ EXPR = {
 
 
 # ================= MENGGAMBAR SATU SUDUT =================
-def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
-    C = CAST[key]
+def draw_char(key, name, th, per_group=False, expr=None, head_only=False, C=None):
+    C = C or CAST[key]
+    B_ = body(C)
+    TORSO, PELVIS, BELT, COAT, SHCOL, NECK, LEG = (B_[k] for k in ('TORSO', 'PELVIS', 'BELT', 'COAT', 'SHCOL', 'NECK', 'LEG'))
+    SH, EL, WR, LIMB, HX = B_['SH'], B_['EL'], B_['WR'], B_['LIMB'], B_['HX']
     M = lambda m: f'{key}_{m}'          # noqa: E731
     PL = PALS[key]
     ex = dict(og.NEUTRAL, lid=C.lid0)
@@ -255,7 +327,7 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
         Lh = math.hypot(*hd)
         ux, uz = hd[0] / Lh, hd[1] / Lh
         px, pz = -uz, ux
-        hw = 0.056 * (0.8 + 0.2 * abs(v.sn)) * (0.92 if C.lashes else 1.0)
+        hw = 0.056 * (0.8 + 0.2 * abs(v.sn)) * (0.92 if C.lashes else 1.0) * LIMB ** 0.5
 
         def H(u, w):
             u *= 1.65 * (0.94 if C.lashes else 1.0)
@@ -270,10 +342,10 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
             v.line([H(0.08, hw * f), H(0.108, hw * f * 0.95)], R_DET, cg.P[hm][1])
         v.part(thumb, hm, k=0.25, dmax=0.01)
         v.g = f'arm_{X}_up'
-        up, _, _ = caps(p_sh, p_el, .054, .048)
+        up, _, _ = caps(p_sh, p_el, .054 * LIMB, .048 * LIMB)
         v.part(up, M(sleeve), k=0.22, dmax=0.022)
         v.g = f'arm_{X}_fore'
-        fo, fpv, _ = caps(p_el, p_wr, .048, .044)
+        fo, fpv, _ = caps(p_el, p_wr, .048 * LIMB, .044 * LIMB ** 0.8)
         fpx, fpz = fpv
         v.part(fo, M(sleeve), k=0.22, dmax=0.022)
         m = at(p_el, p_wr, 0.12)
@@ -319,7 +391,7 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
         if hb:
             v.part(hb, M('hair'), k=0.25, dmax=0.012)
     else:   # rambut pendek di bawah topi / tengkuk (Ledger, Nell)
-        z_lo = 1.70 if C.head == 'conductor' else 1.76
+        z_lo = 1.70 if C.head == 'conductor' else 1.76   # cap (Oliver) & slick: tengkuk pendek
         hb = v.band(HAIRS, 1.918, z_lo, lambda z: 1.75, lambda z: 2 * math.pi - 1.75, off=0.002, nz=10, nf=30)
         if hb:
             v.part(hb, M('hair'), k=0.25, dmax=0.015)
@@ -330,13 +402,14 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
         # ---------- jubah pendek (Victoria) / sisi dalam jas ----------
         v.g = 'coat_back'
         if C.top == 'flight':
-            g = Polygon(v.silhouette(CAPE, 1.53, 0.96, n=20)).buffer(0)
+            CAPE_ = Surf([(z, cx, cy, a * lerp(1, bget(C, 'sh'), .85), b) for z, cx, cy, a, b in CAPE.s])
+            g = Polygon(v.silhouette(CAPE_, 1.53, 0.96, n=20)).buffer(0)
             for q in polys_of(g):
                 v.part(list(q.exterior.coords), M('suit_in'), k=0.1, hl=False, dmax=0.03)
             for ph in (2.4, 2.9, 3.4, 3.9):   # lipatan jubah
-                for run in v.curve(CAPE, [(lerp(1.30, 0.98, i / 6), ph + 0.05 * math.sin(i)) for i in range(7)], 0.002):
+                for run in v.curve(CAPE_, [(lerp(1.30, 0.98, i / 6), ph + 0.05 * math.sin(i)) for i in range(7)], 0.002):
                     v.line(run, R_DET, PL['suit_in'][1], taper=(True, True))
-            for run in v.curve(CAPE, [(0.965, lerp(1.6, 4.7, i / 24)) for i in range(25)], 0.002):
+            for run in v.curve(CAPE_, [(0.965, lerp(1.6, 4.7, i / 24)) for i in range(25)], 0.002):
                 v.line(run, R_PART, PL['trim'][0])
         else:
             back_mat = M(sleeve + '_in') if v.c > 0.5 else M(sleeve)
@@ -345,10 +418,10 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
         # ---------- panggul + kaki ----------
         v.g = 'hips'
         v.part(v.silhouette(PELVIS), M(pants), k=0.15, dmax=0.02)
-        legs = sorted([(+1, v.dp((.082, 0, .5))), (-1, v.dp((-.082, 0, .5)))], key=lambda r: r[1])
+        legs = sorted([(+1, v.dp((HX, 0, .5))), (-1, v.dp((-HX, 0, .5)))], key=lambda r: r[1])
         for s, _ in legs:
             X = 'L' if s > 0 else 'R'
-            LG = Surf(LEG, dx=s * .082, grow=-0.006 if C.lashes and key == 'victoria' else 0.0)
+            LG = Surf(LEG, dx=s * HX, grow=-0.006 if C.lashes and key == 'victoria' else 0.0)
             v.g = f'leg_{X}_thigh' if per_group else 'hips'
             v.part(v.silhouette(LG, 0.95, 0.50 if per_group else 0.10), M(pants), k=0.25, dmax=0.025)
             for run in v.curve(LG, [(lerp(.90, .70, i / 6), s * 0.75 + 0.04 * math.sin(i)) for i in range(7)], 0.002):
@@ -364,7 +437,7 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
                 prof = [(-.058, .0, .046), (-.062, .065, .048), (-.02, .085, .050), (.06, .062, .048), (.13, .035, .042), (.163, .014, .036), (.161, .0, .036)]
             for (yy, zz, ww) in prof:
                 for sx in (-1, 1):
-                    foot3.append(v.pr((s * .080 + sx * ww, yy + .005, zz)))
+                    foot3.append(v.pr((s * (HX - .002) + sx * ww, yy + .005, zz)))
             foot = Polygon(foot3).convex_hull
             v.part(list(foot.exterior.coords), sm, k=0.25, dmax=0.02)
             sole = foot.intersection(box(-5, -1, 5, 0.018))
@@ -374,8 +447,8 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
             if per_group:
                 v.part(v.silhouette(LG, 0.58, 0.10), M(pants), k=0.25, dmax=0.025)
             if C.shoe == 'boot':    # sepatu bot tinggi sampai bawah lutut + garis emas
-                v.part(v.silhouette(Surf(LEG, dx=s * .082, grow=0.004), 0.46, 0.09), M('boot'), k=0.25, dmax=0.022)
-                for run in v.curve(Surf(LEG, dx=s * .082, grow=0.006), [(.45, lerp(-1.5, 1.5, i / 10)) for i in range(11)], 0.0):
+                v.part(v.silhouette(Surf(LEG, dx=s * HX, grow=0.004), 0.46, 0.09), M('boot'), k=0.25, dmax=0.022)
+                for run in v.curve(Surf(LEG, dx=s * HX, grow=0.006), [(.45, lerp(-1.5, 1.5, i / 10)) for i in range(11)], 0.0):
                     v.line(run, R_PART, PL['trim'][0])
             else:
                 for run in v.curve(LG, [(.13 + .01 * math.sin(i * 1.3), lerp(-1.4, 1.4, i / 10)) for i in range(11)], 0.003):
@@ -400,7 +473,7 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
         elif C.top in ('coat', 'conductor'):
             for run in v.curve(TORSO, [(lerp(1.48, 1.05, i / 8), 0.0) for i in range(9)], 0.002):
                 v.line(run, R_DET, PL['shirt'][1])
-            if C.top == 'coat':     # blus bermotif titik (June)
+            if key == 'june':     # blus bermotif titik (June)
                 for zz in (1.44, 1.36, 1.28, 1.20, 1.12):
                     for ph in (-.32, .32, -.62, .62):
                         dt = v.patch(TORSO, [(zz + .010 * math.sin(a), ph + .05 * math.cos(a)) for a in [i * math.pi / 5 for i in range(10)]], off=0.004)
@@ -559,14 +632,16 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
         face_ = Polygon(v.silhouette(HEAD, 1.90, 1.60, n=20)).buffer(0) if v.sn < 0.85 else Polygon()
         top_poly = unary_union([base_] + [b for b in bumps if not b.centroid.within(face_)])
 
+    elif C.head == 'cap':
+        top_poly = Polygon(v.silhouette(CAP, 2.049, 1.912, n=24)).buffer(0)
     else:
         top_poly = Polygon(v.silhouette(CAPN, 2.040, 1.912, n=24)).buffer(0)
     v.part(list(head_poly.exterior.coords), M('skin'), k=0.12, dmax=0.018, cast=translate(top_poly, 0.006, -0.028))
-    if C.head == 'conductor':     # rambut di permukaan kepala bagian belakang/samping (di bawah topi)
+    if C.head in ('conductor', 'cap'):     # rambut di permukaan kepala bagian belakang/samping (di bawah topi)
         zl = 1.70 if C.head == 'pony' else 1.765
         hbh = v.band(HEAD, 1.916, zl, lambda z: 1.75, lambda z: 2 * math.pi - 1.75, off=0.003, nz=10, nf=30)
         if hbh:
-            v.part(hbh, M('hair'), k=0.25, dmax=0.012, sil=False, clip=head_poly.difference(top_poly) if C.head == 'conductor' else head_poly.buffer(.01))
+            v.part(hbh, M('hair'), k=0.25, dmax=0.012, sil=False, clip=head_poly.difference(top_poly))
         for s in ((1, -1) if v.sn < 0.85 else ()):
             sb = v.patch(HAIRS, [(1.916, s * 1.30), (1.916, s * 1.62), (1.80 if C.head != 'pony' else 1.74, s * 1.62), (1.79, s * 1.44)], off=0.003)
             if sb:
@@ -773,19 +848,25 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
                 v.line(run, R_DET, PL['hair'][1], taper=(True, True))
     else:   # topi kondektur: mahkota datar, pita emas, lencana, lidah
         v.part(list(top_poly.exterior.coords), M('cap'), k=0.2, dmax=0.02)
-        bd = v.band(CAPN, 1.958, 1.930, -math.pi, math.pi, off=0.002, nz=3, nf=60)
-        if bd:
-            v.part(bd, M('metal'), k=0.3, dmax=0.006, sil=False, r=R_DET)
-        bg = v.patch(CAPN, [(1.99 + .020 * math.sin(a), .15 * math.cos(a)) for a in [i * math.pi / 8 for i in range(16)]], off=0.004)
-        if bg:
-            v.part(bg, M('metal'), k=0.3, dmax=0.006, sil=False, r=R_DET)
+        CS = CAP if C.head == 'cap' else CAPN
+        if C.head == 'conductor':
+            bd = v.band(CAPN, 1.958, 1.930, -math.pi, math.pi, off=0.002, nz=3, nf=60)
+            if bd:
+                v.part(bd, M('metal'), k=0.3, dmax=0.006, sil=False, r=R_DET)
+            bg = v.patch(CAPN, [(1.99 + .020 * math.sin(a), .15 * math.cos(a)) for a in [i * math.pi / 8 for i in range(16)]], off=0.004)
+            if bg:
+                v.part(bg, M('metal'), k=0.3, dmax=0.006, sil=False, r=R_DET)
+        else:
+            for ph in (-1.0, 1.0):
+                for run in v.curve(CAP, [(lerp(2.045, 1.917, i / 8), ph * lerp(.15, 1.0, i / 8)) for i in range(9)], 0.002):
+                    v.line(run, R_DET, taper=(True, False))
         bz_ = 1.915
         inner, outer = [], []
         for i in range(25):
             ph = lerp(-1.25, 1.25, i / 24)
-            cx_, cy_, a_, b_ = CAPN.ell(bz_)
+            cx_, cy_, a_, b_ = CS.ell(bz_)
             inner.append((cx_ + a_ * math.sin(ph), cy_ + b_ * math.cos(ph), bz_))
-            ext = 0.060 * math.cos(ph) ** 1.4
+            ext = (0.085 if C.head == 'cap' else 0.060) * math.cos(ph) ** 1.4
             outer.append((cx_ + (a_ + ext * .5) * math.sin(ph), cy_ + (b_ + ext) * math.cos(ph), bz_ - 0.012 - 0.018 * math.cos(ph)))
         bot = [(x, y, z - 0.016) for x, y, z in outer]
         quads = []
@@ -819,7 +900,7 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
 
     # ---------- rambut depan ----------
     v.g = 'hair_front'
-    if C.head == 'conductor':    # poni pendek di bawah lidah topi
+    if C.head in ('conductor', 'cap'):    # poni pendek di bawah lidah topi
         top_ = [(1.917, lerp(-1.05, 1.05, i / 10)) for i in range(11)]
         zz_ = [(1.858, .80), (1.870, .50), (1.852, .20), (1.868, -.10), (1.850, -.42), (1.866, -.75), (1.856, -.98)]
         fr = v.patch(HEAD, top_ + zz_, off=0.007)
@@ -856,6 +937,8 @@ def draw_char(key, name, th, per_group=False, expr=None, head_only=False):
 
 def rig_export(key, out, th=40):
     C = CAST[key]
+    B_ = body(C)
+    SH, EL, WR, HX = B_['SH'], B_['EL'], B_['WR'], B_['HX']
     v = draw_char(key, 'rig', th, per_group=True)
     pr = v.pr
     piv = {'hips': pr((0, 0, 0.95)), 'torso': pr((0, 0, 1.0)), 'coat_back': pr((0, -0.04, 1.47)),
@@ -866,9 +949,9 @@ def rig_export(key, out, th=40):
         piv[f'arm_{X}_up'] = pr((s_ * SH[0], SH[1], SH[2]))
         piv[f'arm_{X}_fore'] = pr((s_ * EL[0], EL[1], EL[2]))
         piv[f'arm_{X}_hand'] = pr((s_ * WR[0], WR[1], WR[2]))
-        piv[f'leg_{X}_thigh'] = pr((s_ * .082, 0, .90))
-        piv[f'leg_{X}_shin'] = pr((s_ * .082, .004, .52))
-        piv[f'leg_{X}_foot'] = pr((s_ * .080, 0, .10))
+        piv[f'leg_{X}_thigh'] = pr((s_ * HX, 0, .90))
+        piv[f'leg_{X}_shin'] = pr((s_ * HX, .004, .52))
+        piv[f'leg_{X}_foot'] = pr((s_ * (HX - .002), 0, .10))
     order = []
     for op in v.ops:
         if op['g'] not in order:
@@ -897,6 +980,15 @@ def expr_sheet(key, out):
     print(key, 'ekspresi', list(EXPR[key]))
 
 
+def bodytypes(out, th=0):
+    views = []
+    for label, bt in BODY_TYPES.items():
+        C = NS(**dict(CAST_UJI, **bt))
+        views.append(draw_char('uji', label, th, C=C))
+    json.dump({'units': 'karakter', 'views': [{'name': v.name, 'th': th, 'ops': v.ops} for v in views]}, open(out, 'w', encoding='utf-8', newline='\n'))
+    print('tipe badan', list(BODY_TYPES))
+
+
 def lineup(out, th=0):
     views = [og.draw_view('OLIVER', th)] + [draw_char(k, CAST[k].name, th) for k in CAST]
     json.dump({'units': 'karakter', 'views': [{'name': v.name, 'th': th, 'ops': v.ops} for v in views]}, open(out, 'w', encoding='utf-8', newline='\n'))
@@ -905,7 +997,9 @@ def lineup(out, th=0):
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    if mode == 'lineup':
+    if mode == 'bodytypes':
+        bodytypes(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0)
+    elif mode == 'lineup':
         lineup(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0)
     elif mode == 'rig':
         rig_export(sys.argv[2], sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else 40)

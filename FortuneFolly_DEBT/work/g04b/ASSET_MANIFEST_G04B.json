@@ -12,115 +12,127 @@
  "files": [
   {
    "path": "work/g04b/cast_geo.py",
-   "sha256": "20ebdb478231f7df6346902a0a017dec54ffcb64683f5c86153894d786e11742"
+   "sha256": "f963ff070dd21c539482598aa66483d8147794efdca0bafdfa3918eb71ed1106"
   },
   {
    "path": "work/g04b/out/june_expr.json",
-   "sha256": "38fb7f2a82fda45479f741761cfeb52111c501d74b8e41e26bcaee1bc3d658b6"
+   "sha256": "ed6981de3c01638fe3657d7a586290b4fe900bae515b9693d6d57aea4eb96abe"
   },
   {
    "path": "work/g04b/out/june_rig_40.json",
-   "sha256": "ebaab2b4b51ee11219fae9b492386deee434bca11a9fef39e915f62a7c4e0e3c"
+   "sha256": "6571c3d27b897457c8afcf64c6ed26c2bcdb035952a97f742ad5d2e3306f89cf"
   },
   {
    "path": "work/g04b/out/june_rig_90.json",
-   "sha256": "450b1a28a18e101d8342d5a4e163666d46e0103d3260c2d292583d19715bc9f7"
+   "sha256": "4c5dfd1b9d3b52f7aad3326b38d45247cc87e271f6c79834832a2d464271c09b"
   },
   {
    "path": "work/g04b/out/june_views.json",
-   "sha256": "8b3fb331c495d8fe56f516b73251303e854f6850323844db90463f4bd56742bd"
+   "sha256": "eef842b62daa9822c2e2eb1a182c4a5a308dab2a76ba2be48ed873ff45572aeb"
   },
   {
    "path": "work/g04b/out/ledger_expr.json",
-   "sha256": "caaec699c55a48da31d02631d8f1565368c81a799bc7c3f883ea646ffcbaea2d"
+   "sha256": "2510bd773a2d7a0e6792a067e4c12e18945b7765e6dd41d4cf342031a4d8dde9"
   },
   {
    "path": "work/g04b/out/ledger_rig_40.json",
-   "sha256": "95b7f72224e42c4f15d1c36af30c1b88d283fe16be1bf26d320e3da6f73b47a3"
+   "sha256": "d5e23fec7078782c285e80b98dd4d17d8a9bfb39c03bb1f2ada58047e621fbff"
   },
   {
    "path": "work/g04b/out/ledger_rig_90.json",
-   "sha256": "b45bfc2a67079597e1c7f03a43dd1c2f960e1de22ebe1570905d52487b975fa1"
+   "sha256": "e0d062b45942b28a37df349f2e161469af2a3a811b26ac24f6f241479bca48d8"
   },
   {
    "path": "work/g04b/out/ledger_views.json",
-   "sha256": "b147beaa662c8bbbe47988c209b15845a46b91962b5a1f3ae325a2a7ed7d5ac8"
+   "sha256": "e56d7c9b8fef82babd877a44689844c7446d84fa0e6e22bc2a878aefc2b667ae"
   },
   {
    "path": "work/g04b/out/lineup.json",
-   "sha256": "e368b036459dfa0840c01bb888f72a5f606b6c0c1fec2c62b6d07a7086150474"
+   "sha256": "3243687c6462cd9ec9716f03068c08105fdd385a5c92ddefee82bf1bada8dee0"
   },
   {
    "path": "work/g04b/out/nell_expr.json",
-   "sha256": "561bf6a9bdacdbdae3dc3dfcc066a55b44cdfeddbedeb57cdef82874fca60373"
+   "sha256": "a7b0029bca2e5d258ecb5a994b339cae7a0bd8770a86d2c9048f41c30b52e5c8"
   },
   {
    "path": "work/g04b/out/nell_rig_40.json",
-   "sha256": "29fe430d6c119382754a6006205b0f9dcb779cff8ec9457e613c9604264f7a10"
+   "sha256": "a1822597096a256dda0736567c9057bce26bbdbcae928549334328bb599a2dd0"
   },
   {
    "path": "work/g04b/out/nell_rig_90.json",
-   "sha256": "014545510a50c794a31809685ab21849c5cae91fcb2a607cd5c05bdfbb05f015"
+   "sha256": "c1d46cc06dbd53c23999958d7b03cf3ef9340c258320c5389b0bd9259995917f"
   },
   {
    "path": "work/g04b/out/nell_views.json",
-   "sha256": "0cc4f2699fb546aff5863594c77fef9c8766761bcc8e9788dc07f893a73af98b"
+   "sha256": "0ee1f03ac56ec50cd4ca881b845c1ab012d094c20b803748653662bbffb66de0"
   },
   {
    "path": "work/g04b/out/rev_june/walk_side.mp4",
-   "sha256": "a25e353dd2f82b34f47e609874838ea59719c825d4ffc9648ec7ee9a29eeffcd"
+   "sha256": "fba0a6b17eaee6c89a049cca9ebe48451bbad27dbcdb241fe2b4b5a829593007"
   },
   {
    "path": "work/g04b/out/rev_ledger/walk_side.mp4",
-   "sha256": "6aa44d45850877da5e8d1eb1d53e8f03399045f7d9eaa7754dcb24c65f767584"
+   "sha256": "9dd8820b260c06264c1025945da45d1586b07e0d3eb9ad3da8b69b9236a297cf"
   },
   {
    "path": "work/g04b/out/rev_nell/walk_side.mp4",
-   "sha256": "448b38fdef1f7cd358ec0682f2e8bb4bdff4b8cf6afe5939b1165dcd62e433ba"
+   "sha256": "562e97e77beb714bc359bea5f69d9b915680bd2ecbfeee7f5a4e5f3aada85231"
   },
   {
    "path": "work/g04b/out/rev_victoria/walk_side.mp4",
-   "sha256": "1f883c3739eecadc410249cee19b4eee7c89eb0693355bea9dc9b840f4e1db39"
+   "sha256": "69ab9e7a79f7fb5bcb3c1d7e9f27b0fcf8bf3819ddc10a45d95bf32ac84492d5"
+  },
+  {
+   "path": "work/g04b/out/tipe_badan_0.json",
+   "sha256": "a3e032f172940bead28fd7074c0d966bfd8e16bbc895ab057869238e788e99d0"
+  },
+  {
+   "path": "work/g04b/out/tipe_badan_90.json",
+   "sha256": "b3c14aa73ae3c51dac6b20da52578cd36da1173a0d063ffa9e5ad15524099929"
   },
   {
    "path": "work/g04b/out/victoria_expr.json",
-   "sha256": "a3421c667ac29a4f7d431f685ae18132e2ee9b2fa520586f3c4f07cbbae51c91"
+   "sha256": "62679dbfd22c46f0eaf362856681f660451b2ce2f0ebad5e1ec47505a0362695"
   },
   {
    "path": "work/g04b/out/victoria_rig_40.json",
-   "sha256": "7d6ba003faa797c9dd043b8f9e3f5db2dc5dd02343081ee9fec6cb44c2716033"
+   "sha256": "3752220502ab32b7dc7aab6b250487b754702db115fdfcc0d09902834ca4e781"
   },
   {
    "path": "work/g04b/out/victoria_rig_90.json",
-   "sha256": "f6e97aa9e728cb714a41c8b34a43da1ee6ec6b64b6b7ca99f891b24e4980691d"
+   "sha256": "778a35e1567450d7c101481f1668f7fdaa151a225c8953c4667af4c42e2f40b6"
   },
   {
    "path": "work/g04b/out/victoria_views.json",
-   "sha256": "af9ad447d513c25b939bad7d88a94915ae57d54f42600d1b35a4283d1c9f3ba0"
+   "sha256": "6198fd6bf7e4d02a28680e4fac02bd25d2314e95954a0f8d50ba394a24050b90"
   },
   {
    "path": "work/g04b/review/G04b_barisan_pemeran.png",
-   "sha256": "f66097c1799b50a160ddbdba7847e3213a82af09a610324bdd8460cdec91ff62"
+   "sha256": "7a19f2e49bde1471bb432bed3aaee5441e1536c47b3ac63d44704a3eabc8bf3e"
+  },
+  {
+   "path": "work/g04b/review/G04b_contoh_tipe_badan.png",
+   "sha256": "0e3cb91fd9f20e42cff0ef37d96c42eec06aff707816c67ec88e7f61534370d1"
   },
   {
    "path": "work/g04b/review/G04b_june_lembar_desain.png",
-   "sha256": "163f561972ea0f5ad65e142374f264e36434ca5f8aead9772ed591e8f661a1fa"
+   "sha256": "f99d69881132900b6f8c5cd06079d3fa7ad4cceefa6d3a05e3b1791a26cf50ae"
   },
   {
    "path": "work/g04b/review/G04b_ledger_lembar_desain.png",
-   "sha256": "da838f522fdf14c4f7c46ab510bcc55933bc7149d7377d5e55a128ed1d9d3572"
+   "sha256": "738f412e7d4b0620fe70844beb2c194755abee947980bc828bdcd54d841ffe8a"
   },
   {
    "path": "work/g04b/review/G04b_nell_lembar_desain.png",
-   "sha256": "ce065dfc87619553a8cde0dff71d2b4547102973b595bee5ec86abe52a08cbe8"
+   "sha256": "3cb17a399fba8e663242d823d0c4a53af5841992025ccb5e4d32d1efa7cb31c5"
   },
   {
    "path": "work/g04b/review/G04b_victoria_lembar_desain.png",
-   "sha256": "8cc63f7b3290085a1b9b20662cc11a41be15067b3999955c80dcc8e417a71f8e"
+   "sha256": "c4b3bc4923e9f196be940f920ddd51fa0b306fcca68e9ceca250cb31669218fe"
   },
   {
    "path": "work/g04b/run_g04b.sh",
-   "sha256": "adb00e76590eb39d4fcd5e2faf9e345a193b491e70137cd6fe4bb47c23d651b9"
+   "sha256": "d79fd7e3d542ddf0e9a58858a1bce61e33fba0d9c06311799ddcc9f48bc797fb"
   },
   {
    "path": "work/g04b/sheets_g04b.py",

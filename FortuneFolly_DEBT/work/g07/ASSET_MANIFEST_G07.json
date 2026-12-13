@@ -1,0 +1,169 @@
+{
+ "gate": "G07",
+ "note": "Animatic opening S01 30 s (OP001-OP008) dari file shot blender/shots (master G05 + klip L03 yang disetujui), render review on 2s 50%. DRAF.",
+ "third_party_assets": [],
+ "shot_blends_local": {
+  "blender/shots/OP001.blend": "6acf82148ba69143f4096c145a919ae80aed332454803fd02d713812ce2e7d7f",
+  "blender/shots/OP002.blend": "f597bf3baa8161f2fb7545b5dd225e71fab4f37cce8b23b732138ee62c88909b",
+  "blender/shots/OP003.blend": "8dc3d5d13f65c430c880858b6babc01767fa0d72bd7d85384501f70213038311",
+  "blender/shots/OP004.blend": "a4be6add7ec95dfd814783b2527b25ca4f9dfd0ad0b9f91508fb04a2de6ed91f",
+  "blender/shots/OP005.blend": "86a1d04534c60c55b4f55f77d9faf0f99a5a7478539c2a848f421c92668225c3",
+  "blender/shots/OP006.blend": "2e4eefb20866fe1639c2790ad387213531a462cfd0cc217a0ac03f4d841eafc7",
+  "blender/shots/OP007.blend": "e3e2a40205a341cab6e2e0639092c850784fd00841cc02b895c25db93c94231f",
+  "blender/shots/OP008.blend": "296ebb86315856ce45862ac57e44f33f94490f97fe0accad90eefda47d785404"
+ },
+ "files": [
+  {
+   "path": "config/opening_jobs.json",
+   "sha256": "f57209a7cd379c9a0f5e60350ccd22310e6ae06001d3e69ca337a25845766d37"
+  },
+  {
+   "path": "work/G07_NOTES.md",
+   "sha256": "2949f33d276071093b6e114d2d72afb515505eb3f05363b9caa80149d9253eae"
+  },
+  {
+   "path": "work/g07/audio/G07_S01_mix.wav",
+   "sha256": "af70dda53239e6ce13df216a99504be82a6cc9bc0bcace1284993c207d0b740b"
+  },
+  {
+   "path": "work/g07/build_shot.py",
+   "sha256": "c15c11db4bbc1384aefe9b7bf21e1f0fca9a8d024b1e836609caa95a4c73fc92"
+  },
+  {
+   "path": "work/g07/logs/OP001.build.log",
+   "sha256": "237aa98b7a5a4d88aa824f7e40a7f0756c8113205dc660b6c6f38c509d08bbab"
+  },
+  {
+   "path": "work/g07/logs/OP001.render.log",
+   "sha256": "e66c6444e9dba229ab579f0ff97da9487e4b9caacac6cc326b2047548d1cf1c1"
+  },
+  {
+   "path": "work/g07/logs/OP002.build.log",
+   "sha256": "463e0164c8aa62c4db11aab1fd73d6894b3214cad909765af5d160c47080fc4e"
+  },
+  {
+   "path": "work/g07/logs/OP002.render.log",
+   "sha256": "542de6a008f207df139895a99749616ab54e8ad7674766d6160c063c9c0f8e18"
+  },
+  {
+   "path": "work/g07/logs/OP003.build.log",
+   "sha256": "1398e018ea592db0caf88b53de1b9949563482fff6b62f9a7ac7dbb4bd86055d"
+  },
+  {
+   "path": "work/g07/logs/OP003.render.log",
+   "sha256": "452168f6a8898940058415d00c057215bb418c0b4894cc880b57885cdc6bacae"
+  },
+  {
+   "path": "work/g07/logs/OP004.build.log",
+   "sha256": "3d0e3363c547de2a57ff30eb1fbe3c8d50ac6b8451ba890941f3186221fa39a6"
+  },
+  {
+   "path": "work/g07/logs/OP004.render.log",
+   "sha256": "0d977458123169e91e454dc4cfc30b14424877836dfec59604bbd14e5f349308"
+  },
+  {
+   "path": "work/g07/logs/OP005.build.log",
+   "sha256": "fed50847ae30c3c72fb7b741a20da34e7bdd64b949caf38bfdecb5ce4658fcd8"
+  },
+  {
+   "path": "work/g07/logs/OP005.render.log",
+   "sha256": "8aa7bfe8f68788b3464ea82ee450096d007fd9e831b8b5fffa40ef4a81955741"
+  },
+  {
+   "path": "work/g07/logs/OP006.build.log",
+   "sha256": "6eb5226c1db261c1b4878d7b5f176d501f340772a66ff6432705645583d6682a"
+  },
+  {
+   "path": "work/g07/logs/OP006.render.log",
+   "sha256": "642a2dadfe6373db6e26bf47052c79ec2869df29791842ce3e7f3080d3cda346"
+  },
+  {
+   "path": "work/g07/logs/OP007.build.log",
+   "sha256": "607f02fbdd03ab00b9c781eb810c9301eb7ad6c900f6b5e1979d165e5b6a8755"
+  },
+  {
+   "path": "work/g07/logs/OP007.render.log",
+   "sha256": "0628fcc50c54b0cba60240382e64c7f8aed71dd480c92af794f0d8bfce4b6633"
+  },
+  {
+   "path": "work/g07/logs/OP008.build.log",
+   "sha256": "d31bf7c20862e98ba51921ab795658d82bbd2fc6250133c918639336de97d7f9"
+  },
+  {
+   "path": "work/g07/logs/OP008.render.log",
+   "sha256": "3db5b80774bdcbf89a5aff40064b5ce6140d56f89e5a51436b48d560042548e7"
+  },
+  {
+   "path": "work/g07/logs/deps.json",
+   "sha256": "34aadad8867c4a5e14165b18889775c34409c55841ee18eb6b918732e061da13"
+  },
+  {
+   "path": "work/g07/post.py",
+   "sha256": "4330035cc108a24b0eb9f6aadf6f2c2ae76f0048b584a574333230315845dec4"
+  },
+  {
+   "path": "work/g07/preview/G07_animatic_S01.mp4",
+   "sha256": "b2d7a93b985fa1c177d5d192504679d3d8f656fea2ad044c538f21f38be695c9"
+  },
+  {
+   "path": "work/g07/preview/G07_kontak_S01.png",
+   "sha256": "2546cf8acfb742dea8446d1d0d31dcb0ec719e4773f6f8ac8f0e4b3097435883"
+  },
+  {
+   "path": "work/g07/preview/post_report.json",
+   "sha256": "7e9dbf7829b1ce100f979dd3e38bb6a9404df01b580cf0175eb004cdea6e7406"
+  },
+  {
+   "path": "work/g07/render_anim.py",
+   "sha256": "9ea75d4aec413e856f0c79403ed38af0d5fc76d9318d041cfd836d31b3954087"
+  },
+  {
+   "path": "work/g07/run_g07.sh",
+   "sha256": "2b5f8f84a917ac7fe4487b25cc91f43a74be06ca0828a7d1542f0a2c1fd405bf"
+  },
+  {
+   "path": "work/g07/shots.py",
+   "sha256": "5c2af26ce4cd429b7904a8389ae3652ca690e7cc7a5a947eb731fe2f470c6c35"
+  },
+  {
+   "path": "work/g07/shots/OP001.json",
+   "sha256": "9c6e5b64914d3f86e062074e1d73457cbafcd1f04d6298c6e4036d784097b480"
+  },
+  {
+   "path": "work/g07/shots/OP002.json",
+   "sha256": "e8867c7abba698badff357222de06496b107c6f42e9d7db7e703d1fe85ac23cb"
+  },
+  {
+   "path": "work/g07/shots/OP003.json",
+   "sha256": "73c4fb72f63ccc0152acfbe1ccf6a9e7fba43628241a6a9036b0b1ae2b1573b1"
+  },
+  {
+   "path": "work/g07/shots/OP004.json",
+   "sha256": "2a160cc4f6362982f4949157a87756e8e8282d52b98425a18395d9dc59a73da7"
+  },
+  {
+   "path": "work/g07/shots/OP005.json",
+   "sha256": "63aaa371c9ccd685fec1dfae3c0064b1864c5eee2aba04dd36b773a5fcf93d92"
+  },
+  {
+   "path": "work/g07/shots/OP006.json",
+   "sha256": "a270301de415192d30806f7cd7be36e37f6d5c28b98bce8e515046ff58321efb"
+  },
+  {
+   "path": "work/g07/shots/OP007.json",
+   "sha256": "225abc2f2d674f9835bff19059853755d3d2b130918cd9eb36f4e18f49fc589b"
+  },
+  {
+   "path": "work/g07/shots/OP008.json",
+   "sha256": "4cffb4a7992610d8254e5843ae95fb5187770400a98e57d3e3bbc37014f197b8"
+  },
+  {
+   "path": "work/g07/shots/jobs.json",
+   "sha256": "09b0dafbface9977aa288c99fe40ba2d43fa6757e97d73ee229963d7223d963b"
+  },
+  {
+   "path": "work/g07/validate_g07.py",
+   "sha256": "569e518331d28ce3da3f39bc793363ec3b9245b81b008628a738719a7adfb8f0"
+  }
+ ]
+}

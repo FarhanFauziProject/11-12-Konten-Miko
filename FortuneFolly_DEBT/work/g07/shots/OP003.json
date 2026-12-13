@@ -1,0 +1,111 @@
+{
+ "shadow_dir": [
+  0.6,
+  0.25,
+  -0.75
+ ],
+ "cam": {
+  "name": "cam_OP003",
+  "pos": [
+   14.0,
+   -25.0,
+   2.2
+  ],
+  "yaw_deg": 35.75,
+  "pitch_deg": 15.5,
+  "lens": 22,
+  "fstop": 8.0
+ },
+ "cast": [
+  {
+   "name": "antre1",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/antre1_idle.blend",
+   "clip": "idle",
+   "pos": [
+    -1.2,
+    0.2,
+    0.12
+   ],
+   "yaw_deg": 35.75,
+   "mirror": true,
+   "offset": 0
+  },
+  {
+   "name": "antre2",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/antre2_idle.blend",
+   "clip": "idle",
+   "pos": [
+    0.15,
+    0.2,
+    0.12
+   ],
+   "yaw_deg": 35.75,
+   "mirror": true,
+   "offset": -7
+  },
+  {
+   "name": "antre3",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/antre3_idle.blend",
+   "clip": "idle",
+   "pos": [
+    1.35,
+    0.2,
+    0.12
+   ],
+   "yaw_deg": 35.75,
+   "mirror": true,
+   "offset": -13
+  },
+  {
+   "name": "antre4",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/antre4_idle.blend",
+   "clip": "idle",
+   "pos": [
+    2.5,
+    0.2,
+    0.12
+   ],
+   "yaw_deg": 35.75,
+   "mirror": true,
+   "offset": -19
+  }
+ ],
+ "scene": "G05_eksterior",
+ "frames": [
+  1,
+  96
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP003.blend",
+ "cam_keys": [
+  [
+   1,
+   {
+    "name": "cam_OP003",
+    "pos": [
+     14.0,
+     -25.0,
+     2.2
+    ],
+    "yaw_deg": 35.75,
+    "pitch_deg": 15.5,
+    "lens": 22,
+    "fstop": 8.0
+   }
+  ],
+  [
+   96,
+   {
+    "name": "cam_OP003",
+    "pos": [
+     15.217360972947517,
+     -24.12362550154385,
+     2.2
+    ],
+    "yaw_deg": 35.75,
+    "pitch_deg": 15.5,
+    "lens": 22,
+    "fstop": 8.0
+   }
+  ]
+ ]
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "OP001",
+  "master": "G05_viaduk_master_v001.blend",
+  "scene": "G05_viaduk",
+  "frames": 96,
+  "spec": "shots/OP001.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP001.blend"
+ },
+ {
+  "id": "OP002",
+  "master": "G05_viaduk_master_v001.blend",
+  "scene": "G05_viaduk",
+  "frames": 72,
+  "spec": "shots/OP002.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP002.blend"
+ },
+ {
+  "id": "OP003",
+  "master": "G05_eksterior_master_v001.blend",
+  "scene": "G05_eksterior",
+  "frames": 96,
+  "spec": "shots/OP003.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP003.blend"
+ },
+ {
+  "id": "OP004",
+  "master": "G05_lobby_master_v003.blend",
+  "scene": "G05_lobby",
+  "frames": 96,
+  "spec": "shots/OP004.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP004.blend"
+ },
+ {
+  "id": "OP005",
+  "master": "G05_lobby_master_v003.blend",
+  "scene": "G05_lobby",
+  "frames": 96,
+  "spec": "shots/OP005.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP005.blend"
+ },
+ {
+  "id": "OP006",
+  "master": "G05_backoffice_master_v002.blend",
+  "scene": "G05_backoffice",
+  "frames": 96,
+  "spec": "shots/OP006.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP006.blend"
+ },
+ {
+  "id": "OP007",
+  "master": "G05_lobby_master_v003.blend",
+  "scene": "G05_lobby",
+  "frames": 96,
+  "spec": "shots/OP007.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP007.blend"
+ },
+ {
+  "id": "OP008",
+  "master": "G05_lobby_master_v003.blend",
+  "scene": "G05_lobby",
+  "frames": 72,
+  "spec": "shots/OP008.json",
+  "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/blender/shots/OP008.blend"
+ }
+]

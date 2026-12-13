@@ -23,7 +23,10 @@
       "start": 1,
       "end": 96,
       "output": "renders/OP003/v001",
-      "dependencies": []
+      "dependencies": [
+        "work/g05/textures/billboard_borrow_superpower.png",
+        "work/g05/textures/papan_nama_halden_crown.png"
+      ]
     },
     {
       "id": "OP004",
@@ -47,7 +50,9 @@
       "start": 1,
       "end": 96,
       "output": "renders/OP006/v001",
-      "dependencies": []
+      "dependencies": [
+        "work/g05/textures/layar_log_transfer_op006.png"
+      ]
     },
     {
       "id": "OP007",

@@ -1,4 +1,4 @@
-# G05 — Dunia & aset/lisensi (draf, menunggu persetujuan)
+# G05 — Dunia & aset/lisensi (disetujui Farhan 2026-12-13)
 
 Cakupan sesuai keputusan Farhan: peta dunia semua lokasi (`G05_WORLD_BIBLE.md`), 4 lokasi S01 dibangun dari aset 3D jadi (CC-BY), tes integrasi Oliver 2D di set lobi. Lokasi lain menyusul di G05b; karakter lain di G04b.
 
@@ -35,4 +35,4 @@ Zip/glTF Sketchfab (total ±200 MB, satu zip 96 MB) dan master `.blend` (28–11
 - Preview = still per lokasi + 3 frame lobi; belum klip gerak kamera.
 
 ## Validator
-`python work/g05/validate_g05.py` → cek G00–G03 tak berubah (G04 dibuka ulang untuk revisi 3 → dicatat, bukan gagal), world bible, manifest & lisensi, kredit, reproduksi tekstur byte-per-byte, teks on-screen = naskah, preview 1080p tidak polos, Oliver bergerak di set, hash master (bila ada lokal), gitignore.
+`python work/g05/validate_g05.py` → cek G00–G04 tak berubah (G04 = revisi 3 gaya C), world bible, manifest & lisensi, kredit, reproduksi tekstur byte-per-byte, teks on-screen = naskah, preview 1080p tidak polos, Oliver bergerak di set, hash master (bila ada lokal), gitignore.

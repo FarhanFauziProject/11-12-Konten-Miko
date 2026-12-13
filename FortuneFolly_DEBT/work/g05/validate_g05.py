@@ -26,17 +26,10 @@ def sha(p):
 
 # ---------- 1. Gerbang yang sudah disetujui tidak berubah ----------
 appr = json.load(open(KIT / 'locks' / 'approvals.json', encoding='utf-8'))
-for g in ('G00', 'G01', 'G02', 'G03'):
+for g in ('G00', 'G01', 'G02', 'G03', 'G04'):  # G04 = revisi 3 (gaya C), disetujui ulang 2026-12-13
     files = appr['gates'][g]['files']
     bad = [f for f, h in files.items() if not (KIT / f).exists() or sha(KIT / f) != h]
     check(not bad, f'{g}: {len(files)} file yang disetujui masih cocok hash-nya' + (f' (beda: {bad})' if bad else ''))
-# G04 DIBUKA ULANG untuk revisi 3 (gaya shading C, dikunci owner 2026-12-13): file yang berubah
-# dicatat, bukan FAIL; G04 perlu persetujuan ulang. File G04 yang hilang tetap FAIL.
-files = appr['gates']['G04']['files']
-gone = [f for f in files if not (KIT / f).exists()]
-changed = [f for f, h in files.items() if (KIT / f).exists() and sha(KIT / f) != h]
-check(not gone, f'G04: semua {len(files)} file yang pernah disetujui masih ada' + (f' (hilang: {gone})' if gone else ''))
-note(f'G04 dibuka ulang (revisi 3, menunggu persetujuan ulang): {len(changed)} dari {len(files)} file berubah sejak persetujuan 16167f5')
 
 # ---------- 2. World bible ----------
 wb = (KIT / 'work' / 'G05_WORLD_BIBLE.md').read_text(encoding='utf-8')

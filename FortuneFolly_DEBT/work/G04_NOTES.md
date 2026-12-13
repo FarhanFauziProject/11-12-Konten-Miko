@@ -1,4 +1,4 @@
-# G04 — Karakter & gerak: Oliver + roster H-9 (draf revisi 3, MENUNGGU PERSETUJUAN Farhan)
+# G04 — Karakter & gerak: Oliver + roster H-9 (revisi 3 gaya C, DISETUJUI Farhan 2026-12-13)
 
 Tanggal: 2026-12-13. Host: laptop Farhan, Blender 5.3.0, EEVEE. Semua dibuat dengan engine Grease Pencil yang ada; **engine tidak diubah** (`char_geo.py`, `rig_anim.py`, `gp_lib.py`, dicek validator).
 

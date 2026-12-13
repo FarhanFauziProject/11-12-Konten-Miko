@@ -70,13 +70,13 @@ from PIL import Image, ImageChops, ImageStat  # noqa: E402
 for s in SL:
     d = HERE / 'frames' / s['id']
     fs = sorted(d.glob('f*.png')) if d.exists() else []
-    want = len(range(1, s['frames'] + 1, 2))
+    want = s['frames']                          # tiap frame (kamera/properti mulus; tokoh tetap on 2s dari klip)
     if not fs:
         NOTE.append(s['id']); print(f'CATATAN {s["id"]}: frame render tidak ada di clone ini (lokal)'); continue
     a, b = Image.open(fs[0]).convert('L'), Image.open(fs[-1]).convert('L')
     moved = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
     plain = min(ImageStat.Stat(Image.open(f).convert('L')).stddev[0] for f in (fs[0], fs[len(fs) // 2], fs[-1]))
-    check(len(fs) == want and moved > 0.5 and plain > 15, f'{s["id"]}: {len(fs)}/{want} gambar on 2s, bergerak (beda awal-akhir {moved:.1f}), tidak polos')
+    check(len(fs) == want and moved > 0.5 and plain > 15, f'{s["id"]}: {len(fs)}/{want} frame, bergerak (beda awal-akhir {moved:.1f}), tidak polos')
     log = HERE / 'logs' / f'{s["id"]}.build.log'
     check(log.exists() and 'SAVED' in log.read_text(errors='replace') and 'Traceback' not in log.read_text(errors='replace'),
           f'{s["id"]}: file shot dibangun dari master tanpa error')

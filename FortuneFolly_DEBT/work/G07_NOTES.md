@@ -23,7 +23,8 @@ dengan VO sementara G06 + chime sintetis.
 
 ## Teknis
 - `g07/shots.py` → `g07/shots/<OP>.json` (dasar = JSON panel G06 + blok animasi). `g07/build_shot.py` memakai `place_char/add_prop` dari `g05b/place_cast.py` (tidak diubah) + kamera/properti/kereta beranimasi, aksi Oliver master digeser waktunya (rig, pel, bayangan bersama).
-- Render review: on 2s (tiap 2 frame, ditahan di pasca), 50% (960×540), EEVEE 16 sampel; total ±10 menit untuk 8 shot. Bukan render master.
+- Render review: tiap frame (24 fps) agar kamera, kereta & properti mulus; tokoh tetap on 2s karena klip L03 sudah memegang gambar 2 frame. 50% (960×540), EEVEE 16 sampel; ±20 menit untuk 8 shot. Bukan render master.
+  (Versi pertama dirender tiap 2 frame; Farhan: "kaya lag" → kamera ikut tersendat, diganti.)
 - `config/opening_jobs.json`: 8 job menunjuk `blender/shots/<OP>.blend`; dependensi luar = tekstur G05 (OP003 billboard & papan nama, OP006 layar log). Shot lain tanpa file luar (dicek: 0 library, 0 gambar hilang).
   Dry run `tools/render_queue.py --profile preview` membaca 8 job dengan benar; **belum dieksekusi** (perlu persetujuan G07).
 - Audio: VO G06 yang disetujui tidak diubah + chime sintetis sementara (OP002 ramah, OP006 sumbang, OP008 tunggal). SFX asli (kereta, keramaian) di G11.

@@ -1,16 +1,16 @@
 {
  "gate": "G07",
- "note": "Animatic opening S01 30 s (OP001-OP008) dari file shot blender/shots (master G05 + klip L03 yang disetujui), render review on 2s 50%. DRAF.",
+ "note": "Animatic opening S01 30 s (OP001-OP008) dari file shot blender/shots (master G05 + klip L03 yang disetujui), render review tiap frame (24 fps, tokoh tetap on 2s dari klip) 50%. DRAF.",
  "third_party_assets": [],
  "shot_blends_local": {
-  "blender/shots/OP001.blend": "6acf82148ba69143f4096c145a919ae80aed332454803fd02d713812ce2e7d7f",
-  "blender/shots/OP002.blend": "f597bf3baa8161f2fb7545b5dd225e71fab4f37cce8b23b732138ee62c88909b",
+  "blender/shots/OP001.blend": "93683a9536381a1bb99397510519eb10e42402c5cf81b95abd52fcce059ce9b0",
+  "blender/shots/OP002.blend": "b25d817206044ac069708e395fb5fb80f6565815bbcb372b677dd8349f4e761a",
   "blender/shots/OP003.blend": "8dc3d5d13f65c430c880858b6babc01767fa0d72bd7d85384501f70213038311",
-  "blender/shots/OP004.blend": "a4be6add7ec95dfd814783b2527b25ca4f9dfd0ad0b9f91508fb04a2de6ed91f",
-  "blender/shots/OP005.blend": "86a1d04534c60c55b4f55f77d9faf0f99a5a7478539c2a848f421c92668225c3",
+  "blender/shots/OP004.blend": "b027ebf7c97baf64f33bc7ac18d9296c64ac63582f7ee518371088c2ef9d45f9",
+  "blender/shots/OP005.blend": "2cc73ffafa8c022b869176f8d7a13a7dbc4a67c39ca56a4ae015c9a1810e744d",
   "blender/shots/OP006.blend": "2e4eefb20866fe1639c2790ad387213531a462cfd0cc217a0ac03f4d841eafc7",
-  "blender/shots/OP007.blend": "e3e2a40205a341cab6e2e0639092c850784fd00841cc02b895c25db93c94231f",
-  "blender/shots/OP008.blend": "296ebb86315856ce45862ac57e44f33f94490f97fe0accad90eefda47d785404"
+  "blender/shots/OP007.blend": "d3d720661e1f77bac843091b8d30d06f4af4a1fcf988d9ff2af2773aa4579b2f",
+  "blender/shots/OP008.blend": "eb2ebf06d3eb7f485c28edb8352d31c5dc4ca7d8fd1e5510ddc23104905a70a1"
  },
  "files": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "path": "work/G07_NOTES.md",
-   "sha256": "2949f33d276071093b6e114d2d72afb515505eb3f05363b9caa80149d9253eae"
+   "sha256": "5788561a7b07b361243442fa26846d049f37821389ae6a29a4ad5e1c65903748"
   },
   {
    "path": "work/g07/audio/G07_S01_mix.wav",
@@ -31,67 +31,67 @@
   },
   {
    "path": "work/g07/logs/OP001.build.log",
-   "sha256": "237aa98b7a5a4d88aa824f7e40a7f0756c8113205dc660b6c6f38c509d08bbab"
+   "sha256": "a45b623aa95585cab90fc418a30d669681055432e9fb901987b29a9fdb9b4d21"
   },
   {
    "path": "work/g07/logs/OP001.render.log",
-   "sha256": "e66c6444e9dba229ab579f0ff97da9487e4b9caacac6cc326b2047548d1cf1c1"
+   "sha256": "b1e86fefdf7b0a65b60fcf2b4c4911753763783742a2e9ec80be0a6b4d1dad49"
   },
   {
    "path": "work/g07/logs/OP002.build.log",
-   "sha256": "463e0164c8aa62c4db11aab1fd73d6894b3214cad909765af5d160c47080fc4e"
+   "sha256": "586a2c5b689b2a38f792ae3b2bbc0d4ab50a7d31db785532089c1b37ddc13431"
   },
   {
    "path": "work/g07/logs/OP002.render.log",
-   "sha256": "542de6a008f207df139895a99749616ab54e8ad7674766d6160c063c9c0f8e18"
+   "sha256": "674a479426e4697ef19634a7681eaf3b79abd0c90bf1afe2e5876a6eaec4cc5d"
   },
   {
    "path": "work/g07/logs/OP003.build.log",
-   "sha256": "1398e018ea592db0caf88b53de1b9949563482fff6b62f9a7ac7dbb4bd86055d"
+   "sha256": "dc2d448ef58f1e2d86d422a830fa645d72499976585060b259bb7688e078996e"
   },
   {
    "path": "work/g07/logs/OP003.render.log",
-   "sha256": "452168f6a8898940058415d00c057215bb418c0b4894cc880b57885cdc6bacae"
+   "sha256": "b0758daeaded37db3f69bdb0d563bd21a66d698a8ff4c62e9aec1f3d0a995afe"
   },
   {
    "path": "work/g07/logs/OP004.build.log",
-   "sha256": "3d0e3363c547de2a57ff30eb1fbe3c8d50ac6b8451ba890941f3186221fa39a6"
+   "sha256": "e7b17a00978f83f020aa3a57f7bed637d4f7071dca78134e206b8b42aa649cf5"
   },
   {
    "path": "work/g07/logs/OP004.render.log",
-   "sha256": "0d977458123169e91e454dc4cfc30b14424877836dfec59604bbd14e5f349308"
+   "sha256": "18b81f90cb5b6b626b677f66f56513f36528884e2b88d5f534602802d8bf686e"
   },
   {
    "path": "work/g07/logs/OP005.build.log",
-   "sha256": "fed50847ae30c3c72fb7b741a20da34e7bdd64b949caf38bfdecb5ce4658fcd8"
+   "sha256": "ebccbc83516fb73a605b510e33e84083970a5539c7b009b7bc91590cf13ec10a"
   },
   {
    "path": "work/g07/logs/OP005.render.log",
-   "sha256": "8aa7bfe8f68788b3464ea82ee450096d007fd9e831b8b5fffa40ef4a81955741"
+   "sha256": "db126313f37ba5b84c9e525604a71abea4cbf6a57f059e0c9a06b7eefe620627"
   },
   {
    "path": "work/g07/logs/OP006.build.log",
-   "sha256": "6eb5226c1db261c1b4878d7b5f176d501f340772a66ff6432705645583d6682a"
+   "sha256": "10e30bf3299d41eac60b29fda68032f05de5fe475f1a634f7e4637ebac2b32a0"
   },
   {
    "path": "work/g07/logs/OP006.render.log",
-   "sha256": "642a2dadfe6373db6e26bf47052c79ec2869df29791842ce3e7f3080d3cda346"
+   "sha256": "36ef17f9ec06ee8bf575974c93383960a00e55b00019cd3a51cec9fb82c8297a"
   },
   {
    "path": "work/g07/logs/OP007.build.log",
-   "sha256": "607f02fbdd03ab00b9c781eb810c9301eb7ad6c900f6b5e1979d165e5b6a8755"
+   "sha256": "6206fd8b9b534c46bf1022355d92d72b769b31cd18a72b6da0ef8c6419d66ff9"
   },
   {
    "path": "work/g07/logs/OP007.render.log",
-   "sha256": "0628fcc50c54b0cba60240382e64c7f8aed71dd480c92af794f0d8bfce4b6633"
+   "sha256": "aa4b1896139cdfba1ebdaece6a69cfdc38b3d1d76bfe22af12febbd3e6b04b60"
   },
   {
    "path": "work/g07/logs/OP008.build.log",
-   "sha256": "d31bf7c20862e98ba51921ab795658d82bbd2fc6250133c918639336de97d7f9"
+   "sha256": "68a77480f755decce28cb1c77700b357acc5af519a3c6daaf775bbc0b0229322"
   },
   {
    "path": "work/g07/logs/OP008.render.log",
-   "sha256": "3db5b80774bdcbf89a5aff40064b5ce6140d56f89e5a51436b48d560042548e7"
+   "sha256": "baf3ad91bc5d0aab2c68de7c557eac57f54c77807c9100263ef6ecdb3d4ac47f"
   },
   {
    "path": "work/g07/logs/deps.json",
@@ -103,15 +103,15 @@
   },
   {
    "path": "work/g07/preview/G07_animatic_S01.mp4",
-   "sha256": "b2d7a93b985fa1c177d5d192504679d3d8f656fea2ad044c538f21f38be695c9"
+   "sha256": "da90c01ed5cc96904ff32c9fea42cf518aea304fa2e666e7f5965e7e210ad8ce"
   },
   {
    "path": "work/g07/preview/G07_kontak_S01.png",
-   "sha256": "2546cf8acfb742dea8446d1d0d31dcb0ec719e4773f6f8ac8f0e4b3097435883"
+   "sha256": "503049dc26a26c719a8b3656645ad72b3cc2a4800bb854b3a9df0c7349c2016f"
   },
   {
    "path": "work/g07/preview/post_report.json",
-   "sha256": "7e9dbf7829b1ce100f979dd3e38bb6a9404df01b580cf0175eb004cdea6e7406"
+   "sha256": "916a2177ac7b75b3fa074708511456627d19256d6e2a9d85da2e340974dc171e"
   },
   {
    "path": "work/g07/render_anim.py",
@@ -119,7 +119,7 @@
   },
   {
    "path": "work/g07/run_g07.sh",
-   "sha256": "2b5f8f84a917ac7fe4487b25cc91f43a74be06ca0828a7d1542f0a2c1fd405bf"
+   "sha256": "44bb74b9a06bb88ffd4ff2ac41d43d913edd9a48f19326f92971af255414abab"
   },
   {
    "path": "work/g07/shots.py",
@@ -127,43 +127,43 @@
   },
   {
    "path": "work/g07/shots/OP001.json",
-   "sha256": "9c6e5b64914d3f86e062074e1d73457cbafcd1f04d6298c6e4036d784097b480"
+   "sha256": "8c95dfd665f7bd3bdb8d98268712f7d62c9767a5a85534c7ed0352bc9226d5b0"
   },
   {
    "path": "work/g07/shots/OP002.json",
-   "sha256": "e8867c7abba698badff357222de06496b107c6f42e9d7db7e703d1fe85ac23cb"
+   "sha256": "8aecca7c35bbbbdb3e36b06cd668b10e7c7a28d10a2c4b4483f0229c040301ea"
   },
   {
    "path": "work/g07/shots/OP003.json",
-   "sha256": "73c4fb72f63ccc0152acfbe1ccf6a9e7fba43628241a6a9036b0b1ae2b1573b1"
+   "sha256": "806eae7368b5be0df10a98251d75bd155b5de97846389d20d1521e071d7d1733"
   },
   {
    "path": "work/g07/shots/OP004.json",
-   "sha256": "2a160cc4f6362982f4949157a87756e8e8282d52b98425a18395d9dc59a73da7"
+   "sha256": "b95f4785d8e84c1276adf9f3b4ada19a3a52cb1ac80dff18efc42c36b39fa4d9"
   },
   {
    "path": "work/g07/shots/OP005.json",
-   "sha256": "63aaa371c9ccd685fec1dfae3c0064b1864c5eee2aba04dd36b773a5fcf93d92"
+   "sha256": "c2c13f1b8fbb28e5ff5ef15119ee1e4421490677dfc6da4ba21e26a202750164"
   },
   {
    "path": "work/g07/shots/OP006.json",
-   "sha256": "a270301de415192d30806f7cd7be36e37f6d5c28b98bce8e515046ff58321efb"
+   "sha256": "2f28c3a2a812ba66cc6abe0f014496ba4afd8d3f380be930ee1c14a39abc2bfc"
   },
   {
    "path": "work/g07/shots/OP007.json",
-   "sha256": "225abc2f2d674f9835bff19059853755d3d2b130918cd9eb36f4e18f49fc589b"
+   "sha256": "9cf38857faeca412e9d268795772454348e08a417023c7561a71257c189e3e69"
   },
   {
    "path": "work/g07/shots/OP008.json",
-   "sha256": "4cffb4a7992610d8254e5843ae95fb5187770400a98e57d3e3bbc37014f197b8"
+   "sha256": "cec78da4917ec2c0ae2bcf8182515718abccb06db508e7b0368b8a2b04523df2"
   },
   {
    "path": "work/g07/shots/jobs.json",
-   "sha256": "09b0dafbface9977aa288c99fe40ba2d43fa6757e97d73ee229963d7223d963b"
+   "sha256": "f41d7a3f19d171845367a91d07ec34d944eca6e951b6aeac63ddcc477e467448"
   },
   {
    "path": "work/g07/validate_g07.py",
-   "sha256": "569e518331d28ce3da3f39bc793363ec3b9245b81b008628a738719a7adfb8f0"
+   "sha256": "87ea9bc1e66c695ac56bb294e243d98e25aedb332a70af8f51fd1e079e7b95e6"
   }
  ]
 }

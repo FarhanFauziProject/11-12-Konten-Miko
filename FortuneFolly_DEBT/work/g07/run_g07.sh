@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# G07: spesifikasi -> file shot blender/shots/<OP>.blend (dari master G05) -> render animatic on 2s (50%) -> pasca/MP4.
+# G07: spesifikasi -> file shot blender/shots/<OP>.blend (dari master G05) -> render animatic tiap frame (50%) -> pasca/MP4.
 # ONLY="OP001 OP004" untuk sebagian. Maks 2 Blender paralel (RAM 16 GB).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -14,7 +14,7 @@ one() {
   local id=$1 m=$2
   "$B" -b ../g05/blend/$m --python build_shot.py -- shots/$id.json > logs/$id.build.log 2>&1
   rm -rf frames/$id
-  "$B" -b ../../blender/shots/$id.blend --python render_anim.py -- "$W/frames/$id" ${STEP:-2} ${PCT:-50} ${SMP:-16} > logs/$id.render.log 2>&1
+  "$B" -b ../../blender/shots/$id.blend --python render_anim.py -- "$W/frames/$id" ${STEP:-1} ${PCT:-50} ${SMP:-16} > logs/$id.render.log 2>&1
   echo "$id build=$(grep -c SAVED logs/$id.build.log) render=$(grep -o 'RENDER_OK.*' logs/$id.render.log)"
 }
 ids=(); ms=()

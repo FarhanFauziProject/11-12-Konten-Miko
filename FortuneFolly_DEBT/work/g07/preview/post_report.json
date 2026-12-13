@@ -4,58 +4,58 @@
   {
    "id": "OP001",
    "frames": 96,
-   "drawings": 48,
+   "drawings": 96,
    "first": 1,
-   "last": 95
+   "last": 96
   },
   {
    "id": "OP002",
    "frames": 72,
-   "drawings": 36,
+   "drawings": 72,
    "first": 1,
-   "last": 71
+   "last": 72
   },
   {
    "id": "OP003",
    "frames": 96,
-   "drawings": 48,
+   "drawings": 96,
    "first": 1,
-   "last": 95
+   "last": 96
   },
   {
    "id": "OP004",
    "frames": 96,
-   "drawings": 48,
+   "drawings": 96,
    "first": 1,
-   "last": 95
+   "last": 96
   },
   {
    "id": "OP005",
    "frames": 96,
-   "drawings": 48,
+   "drawings": 96,
    "first": 1,
-   "last": 95
+   "last": 96
   },
   {
    "id": "OP006",
    "frames": 96,
-   "drawings": 48,
+   "drawings": 96,
    "first": 1,
-   "last": 95
+   "last": 96
   },
   {
    "id": "OP007",
    "frames": 96,
-   "drawings": 48,
+   "drawings": 96,
    "first": 1,
-   "last": 95
+   "last": 96
   },
   {
    "id": "OP008",
    "frames": 72,
-   "drawings": 36,
+   "drawings": 72,
    "first": 1,
-   "last": 71
+   "last": 72
   }
  ]
 }

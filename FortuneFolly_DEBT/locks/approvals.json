@@ -48,6 +48,33 @@
         "work/G03_NOTES.md": "42837a6fe6f0c6c7e3244194a18906ead35f53bf79c6d81f7f000fc24bd736fc",
         "work/g03/build_script.py": "75468965d003889a052e9974ac2a0caaa2e26ff964019a61a8f9aecbbdaea003"
       }
+    },
+    "G04": {
+      "approved_by": "Farhan",
+      "note": "G04 revision 2 approved 2026-12-13 (commit 21323f3): Oliver readable design (head 1.5x, cap raised, bigger eyes/brows/mouth, shorter coat, hands 1.65x, fringe under brim, back hair on scalp), 6 motion-lab clips on 2s with animation pass (anticipation, overshoot/settle, moving holds, overlap), roster H-9 41 borrowers + S11 extras. H9-08 holds ~96% of the H-9 total: kept by owner. Validator 54 PASS. Faces in clips stay neutral until L04.",
+      "utc": "2026-12-13T12:23:19.781402+00:00",
+      "files": {
+        "work/G04_NOTES.md": "aecaa0787ed1c40ecad0775b6f8af7ecaef79a957c745554183590592d2437ad",
+        "work/g04/oliver_geo.py": "4e606167b0d4bd80b5a9c259d1509adf432ec0935dc7f72cf8da303ab18e1f2b",
+        "work/g04/make_clips.py": "fbdc8cfa28d497ec03400822b7c34ba0811c9a2f8f5e7e0722fb8e2e4b462277",
+        "work/g04/g04_props.py": "053e2b3bbe8092d229cb1481907bb4ccbdd126f1ad36c0e4528ffd074ab438b6",
+        "work/g04/fk.py": "f4493a92881f86712bd5cf5139c5a8bcbc480d391ef75c4b3676145a74538141",
+        "work/g04/roster.py": "65bcf55f50ebefbfa13d51bb6cf7d999408f84670e311936e02ef31c3b387308",
+        "work/g04/validate_g04.py": "a46f135e789f8fc526ccde164313f6166635cb8e4099d01c0bbf62bb7b6e71b8",
+        "work/g04/ASSET_MANIFEST_G04.json": "20feb27591337f8afac4f8d6e992ccd27b7a16d4c1b6653c1f028a660d810840",
+        "work/g04/MOTION_MANIFEST_G04.json": "98aa76c7c07ca1af54df85875c71bc43ef24eae1075351c9ccb2da4af3ba4f77",
+        "work/g04/out/roster_h9.json": "5f441be7d740d325416f67395ffddcda8f63b5b27d8c21f8f926d432a34ff25c",
+        "work/g04/review/G04_oliver_lembar_desain.png": "2f53b3e2f757d3109322e8afc4cc1b0471cbc93f8928c24f83e91661adb1bb83",
+        "work/g04/review/G04_oliver_ekspresi.png": "e8b58829dcce04fbc28295cd0b63571df6dbf168b78c080b8548b7bc4ba143bd",
+        "work/g04/review/G04_roster_H9_41.png": "37aa9a5b008939df248c1515ac225627d03250af0ccf7130f76853709efba598",
+        "work/g04/review/G04_figuran_S11.png": "a99762826d97df9585852f7e907bd9a437da1dc622723d99780ff8620b46c789",
+        "work/g04/review/walk_side.mp4": "9464b4ca7c479a95709459d1365788e5b7837d28ffaddd23a9229beb6ace2397",
+        "work/g04/review/walk_3q.mp4": "df2df8a5066857402fd62349d9559cd202c81e539e4eb4c3623cc32e1927ff96",
+        "work/g04/review/pickup_mop.mp4": "f542342a46136803f1ef77e2381f0fc2cd1e739d622c82dda24039e54fa206b3",
+        "work/g04/review/freeze_hands.mp4": "8ff657989fa20b38e1b869bf3129aca8296ce6138fa40c82e840769244f3af45",
+        "work/g04/review/gravity_hold.mp4": "307ad7c196a997e3bac19cc5936edebb54d9756de1a312095cb0b0cdb08cd290",
+        "work/g04/review/sit_stand.mp4": "52a004c9c1e8aee6c509f2cb513ca2fe480be04f116808d89cdce3d6ee243a3a"
+      }
     }
   }
 }

@@ -1,0 +1,36 @@
+{
+ "source": "story/SCRIPT_TIMED_EN.json (G03, disetujui)",
+ "device": "gelang daya Oliver (pergelangan kiri, mulai S02)",
+ "states": [
+  {
+   "scene": "S04",
+   "tc": "02:13:00",
+   "text": "USAGE FEE $310,000 — OVER LIMIT — DUE NOW / PAID — INTERNAL"
+  },
+  {
+   "scene": "S05",
+   "tc": "02:58:00",
+   "text": "PRINCIPAL $999,999,999,999.00 | INTEREST (DAILY, CAPITALIZES MONTHLY ON THE 1ST) $412,876,301.37 ↑ | USAGE FEES — DUE NOW $331,300.00 | PAID — INTERNAL $331,300.00"
+  },
+  {
+   "scene": "S06",
+   "tc": "03:59:00",
+   "text": "DECLINING IS A BREACH. PENALTY $50,000. OVER LIMIT — DUE NOW. UNPAID AMOUNTS DUE TRIGGER DEFAULT."
+  },
+  {
+   "scene": "S09",
+   "tc": "06:27:00",
+   "text": "ESTIMATED USAGE FEE $2,100,000,000 — OVER LIMIT — DUE NOW. CONFIRM?"
+  },
+  {
+   "scene": "S09",
+   "tc": "06:39:00",
+   "text": "PAID — INTERNAL: DECLINED — INTERNAL SERVICING ACCOUNT: INSUFFICIENT FUNDS | DUE NOW $2,100,000,000 — DEFAULT IN 72:00:00"
+  },
+  {
+   "scene": "S11",
+   "tc": "08:02:00",
+   "text": "ACCOUNT: RESTRUCTURED — NOTED ON CREDIT FILE"
+  }
+ ]
+}

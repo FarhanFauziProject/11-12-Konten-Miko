@@ -1,0 +1,11 @@
+{
+ "clip": "sit_stand",
+ "props": [
+  {
+   "id": "chair",
+   "seat_z": 0.47,
+   "seat_x": -0.22
+  }
+ ],
+ "coat_scale": 1.0
+}

@@ -1,0 +1,170 @@
+[
+ {
+  "id": "walk_side",
+  "motion_lab": "walk_side",
+  "character": "OLIVER",
+  "rig": "work/g04/out/oliver_rig_90.json (22 tulang, L03 rig_anim.py)",
+  "action": "work/g04/clips/walk_side.py",
+  "blend": "work/g04/out/frames/walk_side/walk_side_props.blend",
+  "clip": "work/g04/review/walk_side.mp4",
+  "frame_range": [
+   1,
+   96
+  ],
+  "fps": 24,
+  "timing": "on 2s",
+  "camera": "ortho statis 768x768 (kamera engine), review 1280x720",
+  "shot_use": "S01 OP004/S12 masuk-keluar frame, S03 lorong, S08 lobby; tempo 1 langkah/0.5 dtk",
+  "tested": true,
+  "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
+  "status": "DRAFT — menunggu persetujuan G04",
+  "sha256_mp4": "488b513f8ebd3f418802e526140edaaef875b4e098f7e1bca7c1c29d0d22a5ef"
+ },
+ {
+  "id": "walk_3q",
+  "motion_lab": "walk_3q",
+  "character": "OLIVER",
+  "rig": "work/g04/out/oliver_rig_40.json (22 tulang, L03 rig_anim.py)",
+  "action": "work/g04/clips/walk_3q.py",
+  "blend": "work/g04/out/frames/walk_3q/walk_3q_props.blend",
+  "clip": "work/g04/review/walk_3q.mp4",
+  "frame_range": [
+   1,
+   96
+  ],
+  "fps": 24,
+  "timing": "on 2s",
+  "camera": "ortho statis 768x768 (kamera engine), review 1280x720",
+  "shot_use": "S01 OP004/S12 masuk-keluar frame, S03 lorong, S08 lobby; tempo 1 langkah/0.5 dtk",
+  "tested": true,
+  "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
+  "status": "DRAFT — menunggu persetujuan G04",
+  "sha256_mp4": "9ea1cf5681e2567cbcaeb2ccc473fc267f0104e717a084c16682341e06a76a1f"
+ },
+ {
+  "id": "pickup_mop",
+  "motion_lab": "grab_prop",
+  "character": "OLIVER",
+  "rig": "work/g04/out/oliver_rig_40.json (22 tulang, L03 rig_anim.py)",
+  "action": "work/g04/clips/pickup_mop.py",
+  "blend": "work/g04/out/frames/pickup_mop/pickup_mop_props.blend",
+  "clip": "work/g04/review/pickup_mop.mp4",
+  "frame_range": [
+   1,
+   96
+  ],
+  "fps": 24,
+  "timing": "on 2s",
+  "camera": "ortho statis 768x768 (kamera engine), review 1280x720",
+  "shot_use": "OP004 \"Oliver bends to pick up his dropped mop by hand\"; S12 gag akhir",
+  "tested": true,
+  "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
+  "status": "DRAFT — menunggu persetujuan G04",
+  "sha256_mp4": "223900819b2253970c2622316208d5c3ae416590f60a9ee64df04baf142a28e5"
+ },
+ {
+  "id": "freeze_hands",
+  "motion_lab": "surprised_reaction",
+  "character": "OLIVER",
+  "rig": "work/g04/out/oliver_rig_40.json (22 tulang, L03 rig_anim.py)",
+  "action": "work/g04/clips/freeze_hands.py",
+  "blend": "work/g04/out/frames/freeze_hands/freeze_hands_props.blend",
+  "clip": "work/g04/review/freeze_hands.mp4",
+  "frame_range": [
+   1,
+   96
+  ],
+  "fps": 24,
+  "timing": "on 2s",
+  "camera": "ortho statis 768x768 (kamera engine), review 1280x720",
+  "shot_use": "OP007 \"Oliver looks up and freezes\"; S02 \"freezes, then looks at his hand\"",
+  "tested": true,
+  "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
+  "status": "DRAFT — menunggu persetujuan G04",
+  "sha256_mp4": "5dfba9d5207f3763fc23a547a18f24dd8a0a8bc118dfa07436d7ababffda808c"
+ },
+ {
+  "id": "gravity_hold",
+  "motion_lab": "gravity_react",
+  "character": "OLIVER",
+  "rig": "work/g04/out/oliver_rig_40.json (22 tulang, L03 rig_anim.py)",
+  "action": "work/g04/clips/gravity_hold.py",
+  "blend": "work/g04/out/frames/gravity_hold/gravity_hold_props.blend",
+  "clip": "work/g04/review/gravity_hold.mp4",
+  "frame_range": [
+   1,
+   120
+  ],
+  "fps": 24,
+  "timing": "on 2s",
+  "camera": "ortho statis 768x768 (kamera engine), review 1280x720",
+  "shot_use": "S09 \"holds the car with gravity, arm shaking ... then stops\", lalu lelah",
+  "tested": true,
+  "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
+  "status": "DRAFT — menunggu persetujuan G04",
+  "sha256_mp4": "606d9a9335d0828ef893247b28fd3e03a8f216e285ea162136a4a880a84f47f2"
+ },
+ {
+  "id": "sit_stand",
+  "motion_lab": "sit_stand",
+  "character": "OLIVER",
+  "rig": "work/g04/out/oliver_rig_40.json (22 tulang, L03 rig_anim.py)",
+  "action": "work/g04/clips/sit_stand.py",
+  "blend": "work/g04/out/frames/sit_stand/sit_stand_props.blend",
+  "clip": "work/g04/review/sit_stand.mp4",
+  "frame_range": [
+   1,
+   144
+  ],
+  "fps": 24,
+  "timing": "on 2s",
+  "camera": "ortho statis 768x768 (kamera engine), review 1280x720",
+  "shot_use": "S08 \"Oliver small in a big chair\"; S10 meja Dewan",
+  "tested": true,
+  "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
+  "status": "DRAFT — menunggu persetujuan G04",
+  "sha256_mp4": "680ecd3dfc39f4eaf3628fadb4f0fa8d7ae2f008d3c609b00a7471ea1e1f84de"
+ },
+ {
+  "id": "run",
+  "character": "OLIVER",
+  "tested": false,
+  "status": "NOT_BUILT",
+  "reason": "tidak dibuat: Oliver tidak berlari di skenario G03; menyusul bila perlu"
+ },
+ {
+  "id": "stop_turn",
+  "character": "OLIVER",
+  "tested": false,
+  "status": "NOT_BUILT",
+  "reason": "BELUM BISA: rig cutout 1 sudut per klip; berbalik butuh ganti gambar antar sudut (engine belum punya)"
+ },
+ {
+  "id": "talk_gesture",
+  "character": "OLIVER",
+  "tested": false,
+  "status": "NOT_BUILT",
+  "reason": "BELUM BISA: tanpa facial rig/lip-sync (L04)"
+ },
+ {
+  "id": "listen",
+  "character": "OLIVER",
+  "tested": false,
+  "status": "NOT_BUILT",
+  "reason": "BELUM BISA: tanpa facial rig (L04)"
+ },
+ {
+  "id": "door_contact",
+  "character": "OLIVER",
+  "tested": false,
+  "status": "NOT_BUILT",
+  "reason": "menyusul G05: butuh prop/set pintu"
+ },
+ {
+  "id": "two_person_conversation",
+  "character": "OLIVER",
+  "tested": false,
+  "status": "NOT_BUILT",
+  "reason": "menyusul: Victoria/June belum dibangun (G04b)"
+ }
+]

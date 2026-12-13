@@ -7,7 +7,7 @@ Perubahan pada bagian yang sudah dikunci = buka kunci resmi + catat alasannya di
 |---|---|---|---|---|
 | L00 | Visual Identity | Identitas visual dan referensi | 🔒 DIKUNCI 2026-12-12 | `L00_visual_identity/` |
 | L01 | Character Design | Kepala, mata, badan, proporsi, outline | 🔒 DIKUNCI 2026-12-12 (cukup untuk tes) | `L01_character_design/` |
-| L02 | Character Rig | Tulang, sendi, pivot, deformasi | 🔒 DIKUNCI 2026-12-12 | `L02_rig/` |
+| L02 | Character Rig | Tulang, sendi, pivot, deformasi | 🔒 DIKUNCI 2026-12-12 (struktur kaki dibuka → 22 tulang, 2026-12-13) | `L02_rig/` |
 | L03 | Motion | Berjalan, berlari, duduk, interaksi (+ mendarat, dash, pukul) | 🟠 dikerjakan | `L03_motion/` |
 | L04 | Facial Animation | Ekspresi, kedipan, lip-sync | ⚪ belum | |
 | L05 | 3D Assets | Kualitas, skala, material, lisensi | ⚪ belum | |
@@ -27,3 +27,4 @@ Perubahan pada bagian yang sudah dikunci = buka kunci resmi + catat alasannya di
 - 2026-12-12 — L02 DIKUNCI oleh Farhan ("L02 kunci"). Mulai L03: pecah kaki, betulkan lengan kiri, animasi mendarat jongkok, berdiri berkibar, dash.
 - 2026-12-13 — Koreksi pelanggaran kunci L01 (ditemukan & dilaporkan Claude): saat L03, `char_geo.py` diubah tanpa buka kunci (kaki dipecah + pelindung lutut diperbesar). Dikembalikan: lembar desain kini memakai kode kaki ASLI L01; hasilnya identik dengan `l01_views.json` (semua titik, warna, tebal garis, urutan; beda hanya label grup). Pemecahan kaki hanya dipakai di ekspor rig (`char_geo.py ... rig`).
 - 2026-12-13 — MENUNGGU PERSETUJUAN Farhan: rig L03 (`L03_motion/rig_anim.py`, 22 tulang: pinggul sebagai akar, kaki paha/kering/telapak) berbeda struktur dari rig L02 yang dikunci (16 tulang). Perlu buka kunci resmi L02 untuk struktur kaki, atau L03 kembali ke rig L02.
+- 2026-12-13 — **Buka kunci resmi L02 (struktur kaki) disetujui Farhan** (jawaban saat mulai G04 FortuneFolly DEBT): rig resmi kini 22 tulang (`hips` sebagai akar; kaki `thigh`/`shin`/`foot` per sisi; nama & hirarki tulang lain tetap seperti L02). Semua karakter DEBT (mulai Oliver di G04) memakai struktur ini lewat `L03_motion/rig_anim.py` tanpa perubahan engine. L03 sendiri belum dikunci.

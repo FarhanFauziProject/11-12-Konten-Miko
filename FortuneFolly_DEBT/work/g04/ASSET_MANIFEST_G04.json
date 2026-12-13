@@ -1,0 +1,40 @@
+[
+ {
+  "id": "OLIVER",
+  "type": "original_character",
+  "source_url": null,
+  "license": "original, dibuat di proyek ini (kode geometri, tanpa aset pihak ketiga)",
+  "commercial_use": "PENDING_OWNERSHIP (milik Farhan setelah disetujui)",
+  "author": "Claude untuk Farhan, 2026-12-13",
+  "local_path": "work/g04/oliver_geo.py",
+  "sha256": "3ec4a31c614e5ccbcfbbf8b17bdab4dca15f9ab775078af9b277d667c149192f",
+  "status": "DRAFT_G04"
+ },
+ {
+  "id": "H9_ROSTER_41",
+  "type": "original_background_characters",
+  "license": "original, parametrik (roster.py), nama fiktif",
+  "commercial_use": "PENDING_OWNERSHIP",
+  "local_path": "work/g04/roster.py",
+  "data": "work/g04/out/roster_h9.json",
+  "sha256": "0340afbea42ca96e2945078c34fbe3c0f6f6639fdd9e77b1cbb85d9b88212d89",
+  "status": "DRAFT_G04",
+  "note": "Nama fiktif; belum dicek bentrok dengan orang/tokoh terkenal"
+ },
+ {
+  "id": "PROP_MOP",
+  "type": "prop",
+  "license": "original (g04_props.py)",
+  "commercial_use": "PENDING_OWNERSHIP",
+  "local_path": "work/g04/g04_props.py",
+  "status": "DRAFT_G04"
+ },
+ {
+  "id": "PROP_CHAIR_TEST",
+  "type": "prop",
+  "license": "original (g04_props.py)",
+  "commercial_use": "PENDING_OWNERSHIP",
+  "local_path": "work/g04/g04_props.py",
+  "status": "TEST_ONLY — kursi set sebenarnya di G05"
+ }
+]

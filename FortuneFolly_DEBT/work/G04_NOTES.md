@@ -1,6 +1,20 @@
-# G04 — Karakter & gerak: Oliver + roster H-9 (draf revisi 1, MENUNGGU PERSETUJUAN Farhan)
+# G04 — Karakter & gerak: Oliver + roster H-9 (draf revisi 2, MENUNGGU PERSETUJUAN Farhan)
 
 Tanggal: 2026-12-13. Host: laptop Farhan, Blender 5.3.0, EEVEE. Semua dibuat dengan engine Grease Pencil yang ada; **engine tidak diubah** (`char_geo.py`, `rig_anim.py`, `gp_lib.py`, dicek validator).
+
+## REVISI 2 — pass prinsip animasi + rambut (2026-12-13, Farhan: "masih jelekk animasinya" -> "Semuanya, perbaiki semua"; contoh kaget+jalan disetujui "ok")
+Diagnosis dari lembar kontak: pose banyak yang beku kaku (gravity_hold gambar 12–39 hampir identik), tanpa antisipasi/overshoot/settle, jalan datar.
+
+| Klip | Sebelum | Sesudah |
+|---|---|---|
+| `walk_side`, `walk_3q` | naik-turun 0.04, lengan ±16°, kepala kaku | naik-turun 0.075 (turun setelah kontak, naik di passing), lengan ±30° tertinggal 1 gambar, tangan 2 gambar, kepala telat mengikuti |
+| `freeze_hands` | loncat ke pose kaget lalu beku 10 gambar | napas → antisipasi mengkerut → terlonjak dengan overshoot → beku yang tetap hidup (gemetar, melorot) → tangan naik di busur, kepala menunduk dengan overshoot → telapak dibalik dengan overshoot → napas |
+| `gravity_hold` | pose tahan identik 2 dtk, gemetar kecil teratur | antisipasi (lengan ditarik) → sambar dengan overshoot → benturan (terdorong mundur, kepala tersentak) → makin terdorong turun, gemetar tak beraturan makin kuat, 2 dorongan tenaga → beban berhenti: terlonjak maju, jeda → lengan jatuh dengan follow-through → lunglai overshoot → napas terengah yang mereda |
+| `pickup_mop` | tahan beku di bawah | kepala memimpin, moving hold saat meraih, overshoot saat tegak, napas di akhir |
+| `sit_stand` | duduk langsung diam | pantulan saat pantat menyentuh kursi, napas duduk lebih jelas, menoleh sebentar |
+
+Rambut (Farhan: "rambutnya keluar dari topi"): poni dulu tergambar DI ATAS pita/lidah topi; sekarang dipotong topi+lidah dan hanya ujungnya mengintip di bawah lidah. Rambut belakang dulu hanya di belakang kepala (dari samping tampak botak, dari 3/4 menempel di luar); sekarang di permukaan kepala, mulai tepat di bawah topi.
+Validator tetap 54 PASS, 0 FAIL (pel: tembus lantai maks 3.7 px; overshoot badan saat tegak dikecilkan agar kepala pel tidak masuk lantai).
 
 ## REVISI 1 — keterbacaan badan & ekspresi (2026-12-13, arah disetujui Farhan: "oke gas" / "ok")
 Masukan Farhan: "badannya dan ekspresinya kurang kebaca". Gaya tetap Mikoif (karakter 2D di Grease Pencil, dunia 3D; lihat `DECISIONS`/memori), tidak ada kunci yang dibuka: proporsi Oliver adalah desain draf G04, bukan L01. Engine tetap tidak diubah.
@@ -56,7 +70,7 @@ Validator saja (tanpa Blender): `python work/g04/validate_g04.py`.
 - G00–G03: semua file yang disetujui masih cocok hash-nya.
 - Rig Oliver = 22 tulang engine, semua bergambar (sudut 40° dan 90°).
 - Tiap klip: durasi 3–8 dtk; target kaki terjangkau IK di setiap gambar; kaki menapak tidak meluncur (0.00 px); akar loop rata; **tidak ada yang menembus lantai** di PNG render (maks 3.7 px = tebal garis).
-- Pel: tidak menembus lantai, lompatan saat digenggam 13.3 px (batas 14.4 px), menempel di tangan sesudahnya.
+- Pel: tidak menembus lantai, lompatan saat digenggam 12.7 px (batas 14.4 px), menempel di tangan sesudahnya.
 - Kontinuitas G03: lihat bagian berikut.
 - Generator deterministik: dijalankan ulang di folder sementara → hasil identik byte.
 

@@ -66,7 +66,7 @@ HEAD = Surf([(1.975, 0, -.004, .040, .045), (1.96, 0, -.004, .076, .084), (1.93,
              (1.660, 0, .026, .020, .045)])
 CAP = Surf([(2.049, 0, -.006, .030, .034), (2.042, 0, -.006, .075, .082), (2.017, 0, -.006, .110, .121),
             (1.977, 0, -.004, .121, .133), (1.927, 0, -.004, .123, .135), (1.912, 0, -.004, .123, .135)])
-HAIRS = Surf([(1.93, 0, -.006, .116, .127), (1.86, 0, -.004, .118, .129), (1.80, 0, -.002, .114, .125),
+HAIRS = Surf([(1.95, 0, -.006, .118, .129), (1.93, 0, -.006, .118, .129), (1.86, 0, -.004, .118, .129), (1.80, 0, -.002, .114, .125),
               (1.74, 0, -.004, .098, .110)])
 NECK = Surf([(1.70, 0, -.010, .043, .046), (1.50, 0, -.010, .050, .052)])
 SHCOL = Surf([(1.585, 0, -.004, .066, .066), (1.53, 0, -.006, .080, .078), (1.49, 0, -.008, .120, .095)])
@@ -198,7 +198,7 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
 
     # ---------- rambut belakang (tengkuk, di bawah topi) ----------
     v.g = 'hair_back'
-    hb = v.band(HAIRS, 1.88, 1.745, lambda z: 1.75, lambda z: 2 * math.pi - 1.75, off=0.002, nz=10, nf=30)
+    hb = v.band(HAIRS, 1.918, 1.745, lambda z: 1.75, lambda z: 2 * math.pi - 1.75, off=0.002, nz=10, nf=30)
     if not head_only:
         pass
     if hb:
@@ -368,9 +368,14 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
             v.part(list(ear(s).exterior.coords), 'o_skin', k=0.3, dmax=0.01)
     cap_poly = Polygon(v.silhouette(CAP, 2.049, 1.912, n=24)).buffer(0)
     v.part(list(head_poly.exterior.coords), 'o_skin', k=0.12, dmax=0.018, cast=translate(cap_poly, 0.006, -0.028))
+    # revisi 2: rambut belakang di PERMUKAAN kepala (dulu hanya di belakang kepala: dari samping tampak botak, dari 3/4
+    # tampak menempel di luar kepala); mulai tepat di bawah topi
+    hbh = v.band(HEAD, 1.916, 1.765, lambda z: 1.85, lambda z: 2 * math.pi - 1.85, off=0.003, nz=10, nf=30)
+    if hbh:
+        v.part(hbh, 'o_hair', k=0.25, dmax=0.012, sil=False, clip=head_poly.difference(cap_poly))
     # rambut samping (cambang) di depan telinga
     for s in ((1, -1) if v.sn < 0.85 else ()):
-        sb = v.patch(HAIRS, [(1.875, s * 1.30), (1.875, s * 1.62), (1.80, s * 1.62), (1.79, s * 1.44)], off=0.003)
+        sb = v.patch(HAIRS, [(1.916, s * 1.30), (1.916, s * 1.62), (1.80, s * 1.62), (1.79, s * 1.44)], off=0.003)
         if sb:
             v.part(sb, 'o_hair', k=0.3, dmax=0.008, sil=False)
     # hidung
@@ -544,15 +549,17 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
     # ---------- rambut depan: jumput pendek di bawah lidah topi ----------
     v.g = 'hair_front'
     top_ = [(1.917, lerp(-1.05, 1.05, i / 10)) for i in range(11)]
-    zz_ = [(1.884, .78), (1.900, .55), (1.878, .30), (1.898, .08), (1.880, -.18), (1.900, -.42), (1.886, -.70), (1.904, -.95)]
+    # revisi 2: poni hanya terlihat DI BAWAH lidah topi (dipotong topi+lidah), ujungnya turun melewati tepi lidah
+    zz_ = [(1.848, .78), (1.864, .55), (1.845, .30), (1.862, .08), (1.846, -.18), (1.864, -.42), (1.850, -.70), (1.866, -.95)]
     fr = v.patch(HEAD, top_ + zz_, off=0.007)
     if fr:
-        v.part(fr, 'o_hair', k=0.3, dmax=0.01, sil=False, r=R_PART)
+        fr_clip = head_poly.buffer(0.012).difference(cap_poly.union(brim))
+        v.part(fr, 'o_hair', k=0.3, dmax=0.01, sil=False, r=R_PART, clip=fr_clip)
         for (z0, ph0) in zz_[1::2]:
-            for run in v.curve(HEAD, [(1.912, ph0 + .05), (z0 + .006, ph0)], 0.009):
+            for run in v.curve(HEAD, [(1.874, ph0 + .03), (z0 + .006, ph0)], 0.009):
                 v.line(run, R_HAIR, PAL['o_hair'][2], taper=(True, True))
     for s in (1, -1):
-        b3 = HAIRS.pt(1.88, s * 1.75, 0.003)
+        b3 = HAIRS.pt(1.915, s * 1.75, 0.003)
         if v.nd(HAIRS, 1.85, s * 1.75) > -0.1:
             t3 = (b3[0] + s * .01, b3[1] - .01, 1.80)
             pts, *_ = leaf(v.pr(b3), v.pr(t3), 0.045, -s * 0.006)

@@ -18,7 +18,7 @@
   "tested": true,
   "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
   "status": "DRAFT — menunggu persetujuan G04",
-  "sha256_mp4": "f879ac8166b0921e478d4cea5ec7d427fdd06862251ec3e1f28c71acef8f66ed"
+  "sha256_mp4": "9464b4ca7c479a95709459d1365788e5b7837d28ffaddd23a9229beb6ace2397"
  },
  {
   "id": "walk_3q",
@@ -39,7 +39,7 @@
   "tested": true,
   "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
   "status": "DRAFT — menunggu persetujuan G04",
-  "sha256_mp4": "9d69bad2a445dcd1901d2403fc28697021cfcab084575a0fcfae19a8cb35c363"
+  "sha256_mp4": "df2df8a5066857402fd62349d9559cd202c81e539e4eb4c3623cc32e1927ff96"
  },
  {
   "id": "pickup_mop",
@@ -60,7 +60,7 @@
   "tested": true,
   "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
   "status": "DRAFT — menunggu persetujuan G04",
-  "sha256_mp4": "87de6bdad5e5b8afdcc60303d72aad4482a6551759c4c57fd52f89c1958c6253"
+  "sha256_mp4": "f542342a46136803f1ef77e2381f0fc2cd1e739d622c82dda24039e54fa206b3"
  },
  {
   "id": "freeze_hands",
@@ -81,7 +81,7 @@
   "tested": true,
   "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
   "status": "DRAFT — menunggu persetujuan G04",
-  "sha256_mp4": "e1b0adb284e6300b8119390223b7cb1bc83777be968d40e317da50f2df8d71d2"
+  "sha256_mp4": "8ff657989fa20b38e1b869bf3129aca8296ce6138fa40c82e840769244f3af45"
  },
  {
   "id": "gravity_hold",
@@ -102,7 +102,7 @@
   "tested": true,
   "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
   "status": "DRAFT — menunggu persetujuan G04",
-  "sha256_mp4": "9f76a90d5406f8286c005e3905973869e5d4cf678e4d2d48eb92ec46d40ba36d"
+  "sha256_mp4": "307ad7c196a997e3bac19cc5936edebb54d9756de1a312095cb0b0cdb08cd290"
  },
  {
   "id": "sit_stand",
@@ -123,7 +123,7 @@
   "tested": true,
   "checks": "validate_g04.py: IK terjangkau, kaki menapak, tidak tembus lantai, durasi 3-8 dtk",
   "status": "DRAFT — menunggu persetujuan G04",
-  "sha256_mp4": "105bbcff5117da7aa00e2aa67b361365fa182fbba0f257734fa73d6946a3cc64"
+  "sha256_mp4": "52a004c9c1e8aee6c509f2cb513ca2fe480be04f116808d89cdce3d6ee243a3a"
  },
  {
   "id": "run",

@@ -474,59 +474,113 @@ def draw_view(name, th, per_group=False):
     v.part(v.silhouette(COAT, 1.505, 0.15), back_mat, k=0.08, hl=False, clip=mask, dmax=0.03)
 
     # ---------- 5. panggul + kaki + sepatu ----------
-    v.g = 'hips'
-    v.part(v.silhouette(PELVIS), 'pants', k=0.15, dmax=0.02)
-    legs = sorted([(+1, v.dp((.085, 0, .5))), (-1, v.dp((-.085, 0, .5)))], key=lambda r: r[1])
-    for s, _ in legs:
-        X = 'L' if s > 0 else 'R'
-        LG = Surf(LEG, dx=s * .085)
-        BT = Surf(BOOT, dx=s * .085)
-        # --- paha (L03: dipisah per segmen untuk rig) ---
-        v.g = f'leg_{X}_thigh'
-        v.part(v.silhouette(LG, 0.95, 0.50), 'pants', k=0.25, dmax=0.025)
-        for ph in (s * 0.6, -s * 0.2):
-            for run in v.curve(LG, [(lerp(.9, .6, i / 8), ph + 0.05 * math.sin(i)) for i in range(9)], 0.002):
-                v.line(run, R_DET, taper=(True, True))
-        pk = v.patch(LG, [(.80, s * 1.10), (.80, s * 1.95), (.655, s * 1.92), (.645, s * 1.13)], off=0.008)
-        if pk:
-            v.part(pk, 'pants', k=0.3, dmax=0.01, sil=False)
-            fl = v.patch(LG, [(.805, s * 1.07), (.805, s * 1.98), (.765, s * 1.96), (.762, s * 1.09)], off=0.013)
-            if fl:
-                v.part(fl, 'pants', k=0.35, dmax=0.008, sil=False)
-        for run in v.curve(LG, [(.61, lerp(-1.5, 1.5, i / 12)) for i in range(13)], 0.006):
-            v.line(run, R_PART)
-        # --- telapak/kaki bot ---
-        v.g = f'leg_{X}_foot'
-        foot3 = []
-        for (yy, zz, ww) in [(-.065, .0, .05), (-.07, .075, .052), (-.02, .10, .056), (.07, .085, .055), (.14, .05, .05), (.17, .02, .045), (.168, .0, .045)]:
-            for sx in (-1, 1):
-                foot3.append(v.pr((s * .079 + sx * ww, yy + .005, zz)))
-        foot = Polygon(foot3).convex_hull
-        sole = foot.intersection(box(-5, -1, 5, 0.022))
-        v.part(list(foot.exterior.coords), 'boot', k=0.25, dmax=0.02)
-        for q in polys_of(sole):
-            v.part(list(q.exterior.coords), 'boot', k=0.2, hl=False, dmax=0.006, r=R_DET)
-        # --- tulang kering: celana bawah + batang bot + pelindung lutut (menutup sendi lutut) ---
-        v.g = f'leg_{X}_shin'
-        v.part(v.silhouette(LG, 0.58, 0.42), 'pants', k=0.25, dmax=0.025)
-        v.part(v.silhouette(BT), 'boot', k=0.25, dmax=0.022)
-        cuffb = v.band(BT, .435, .40, -math.pi, math.pi, off=0.006, nz=3, nf=40)
-        if cuffb:
-            v.part(cuffb, 'boot', k=0.3, dmax=0.008)
-        for i in range(5):
-            z0 = 0.14 + i * 0.05
-            for run in v.curve(BT, [(z0, -0.38), (z0 + 0.018, 0.0), (z0 + 0.036, 0.38)], 0.003):
-                v.line(run, R_DET, P['metal'][1])
-            for run in v.curve(BT, [(z0 + 0.036, -0.38), (z0 + 0.018, 0.0), (z0, 0.38)], 0.003):
-                v.line(run, R_DET, P['metal'][1])
-        for run in v.curve(LG, [(.455, lerp(-1.5, 1.5, i / 12)) for i in range(13)], 0.006):
-            v.line(run, R_PART)
-        kp = v.patch(LG, [(lerp(.60, .465, t), lerp(-.66, .66, u)) for t, u in
-                          [(0, .2), (0, .8), (.25, 1), (.75, .95), (1, .5), (.75, .05), (.25, 0)]], off=0.014)
-        if kp:
-            v.part(kp, 'vest', k=0.3, dmax=0.012)
-            for run in v.curve(LG, [(.535, lerp(-.5, .5, i / 6)) for i in range(7)], 0.017):
-                v.line(run, R_DET)
+    if not per_group:
+        # Lembar desain: kode kaki ASLI L01 (dikunci), tidak diubah.
+        v.g = 'legs'
+        v.part(v.silhouette(PELVIS), 'pants', k=0.15, dmax=0.02)
+        legs = sorted([(+1, v.dp((.085, 0, .5))), (-1, v.dp((-.085, 0, .5)))], key=lambda r: r[1])
+        for s, _ in legs:
+            LG = Surf(LEG, dx=s * .085)
+            BT = Surf(BOOT, dx=s * .085)
+            v.part(v.silhouette(LG), 'pants', k=0.25, dmax=0.025)
+            # lipatan celana
+            for ph in (s * 0.6, -s * 0.2):
+                for run in v.curve(LG, [(lerp(.9, .6, i / 8), ph + 0.05 * math.sin(i)) for i in range(9)], 0.002):
+                    v.line(run, R_DET, taper=(True, True))
+            # kantong kargo di paha luar
+            pk = v.patch(LG, [(.80, s * 1.10), (.80, s * 1.95), (.655, s * 1.92), (.645, s * 1.13)], off=0.008)
+            if pk:
+                v.part(pk, 'pants', k=0.3, dmax=0.01, sil=False)
+                fl = v.patch(LG, [(.805, s * 1.07), (.805, s * 1.98), (.765, s * 1.96), (.762, s * 1.09)], off=0.013)
+                if fl:
+                    v.part(fl, 'pants', k=0.35, dmax=0.008, sil=False)
+            # sepatu bot
+            foot3 = []
+            for (yy, zz, ww) in [(-.065, .0, .05), (-.07, .075, .052), (-.02, .10, .056), (.07, .085, .055), (.14, .05, .05), (.17, .02, .045), (.168, .0, .045)]:
+                for sx in (-1, 1):
+                    foot3.append(v.pr((s * .079 + sx * ww, yy + .005, zz)))
+            foot = Polygon(foot3).convex_hull
+            sole = foot.intersection(box(-5, -1, 5, 0.022))
+            v.part(list(foot.exterior.coords), 'boot', k=0.25, dmax=0.02)
+            for q in polys_of(sole):
+                v.part(list(q.exterior.coords), 'boot', k=0.2, hl=False, dmax=0.006, r=R_DET)
+            v.part(v.silhouette(BT), 'boot', k=0.25, dmax=0.022)
+            cuffb = v.band(BT, .435, .40, -math.pi, math.pi, off=0.006, nz=3, nf=40)
+            if cuffb:
+                v.part(cuffb, 'boot', k=0.3, dmax=0.008)
+            # tali sepatu (silang)
+            for i in range(5):
+                z0 = 0.14 + i * 0.05
+                for run in v.curve(BT, [(z0, -0.38), (z0 + 0.018, 0.0), (z0 + 0.036, 0.38)], 0.003):
+                    v.line(run, R_DET, P['metal'][1])
+                for run in v.curve(BT, [(z0 + 0.036, -0.38), (z0 + 0.018, 0.0), (z0, 0.38)], 0.003):
+                    v.line(run, R_DET, P['metal'][1])
+            # pelindung lutut
+            kp = v.patch(LG, [(lerp(.595, .47, t), lerp(-.62, .62, u)) for t, u in
+                              [(0, .2), (0, .8), (.25, 1), (.75, .95), (1, .5), (.75, .05), (.25, 0)]], off=0.014)
+            if kp:
+                v.part(kp, 'vest', k=0.3, dmax=0.012, sil=False)
+                for run in v.curve(LG, [(.535, lerp(-.5, .5, i / 6)) for i in range(7)], 0.017):
+                    v.line(run, R_DET)
+            for zz in (.61, .455):
+                for run in v.curve(LG, [(zz, lerp(-1.5, 1.5, i / 12)) for i in range(13)], 0.006):
+                    v.line(run, R_PART)
+
+    else:
+        # Ekspor rig (L03): kaki dipecah per segmen. Buka kunci resmi dicatat di LOCKS.md.
+        v.g = 'hips'
+        v.part(v.silhouette(PELVIS), 'pants', k=0.15, dmax=0.02)
+        legs = sorted([(+1, v.dp((.085, 0, .5))), (-1, v.dp((-.085, 0, .5)))], key=lambda r: r[1])
+        for s, _ in legs:
+            X = 'L' if s > 0 else 'R'
+            LG = Surf(LEG, dx=s * .085)
+            BT = Surf(BOOT, dx=s * .085)
+            # --- paha (L03: dipisah per segmen untuk rig) ---
+            v.g = f'leg_{X}_thigh'
+            v.part(v.silhouette(LG, 0.95, 0.50), 'pants', k=0.25, dmax=0.025)
+            for ph in (s * 0.6, -s * 0.2):
+                for run in v.curve(LG, [(lerp(.9, .6, i / 8), ph + 0.05 * math.sin(i)) for i in range(9)], 0.002):
+                    v.line(run, R_DET, taper=(True, True))
+            pk = v.patch(LG, [(.80, s * 1.10), (.80, s * 1.95), (.655, s * 1.92), (.645, s * 1.13)], off=0.008)
+            if pk:
+                v.part(pk, 'pants', k=0.3, dmax=0.01, sil=False)
+                fl = v.patch(LG, [(.805, s * 1.07), (.805, s * 1.98), (.765, s * 1.96), (.762, s * 1.09)], off=0.013)
+                if fl:
+                    v.part(fl, 'pants', k=0.35, dmax=0.008, sil=False)
+            for run in v.curve(LG, [(.61, lerp(-1.5, 1.5, i / 12)) for i in range(13)], 0.006):
+                v.line(run, R_PART)
+            # --- telapak/kaki bot ---
+            v.g = f'leg_{X}_foot'
+            foot3 = []
+            for (yy, zz, ww) in [(-.065, .0, .05), (-.07, .075, .052), (-.02, .10, .056), (.07, .085, .055), (.14, .05, .05), (.17, .02, .045), (.168, .0, .045)]:
+                for sx in (-1, 1):
+                    foot3.append(v.pr((s * .079 + sx * ww, yy + .005, zz)))
+            foot = Polygon(foot3).convex_hull
+            sole = foot.intersection(box(-5, -1, 5, 0.022))
+            v.part(list(foot.exterior.coords), 'boot', k=0.25, dmax=0.02)
+            for q in polys_of(sole):
+                v.part(list(q.exterior.coords), 'boot', k=0.2, hl=False, dmax=0.006, r=R_DET)
+            # --- tulang kering: celana bawah + batang bot + pelindung lutut (menutup sendi lutut) ---
+            v.g = f'leg_{X}_shin'
+            v.part(v.silhouette(LG, 0.58, 0.42), 'pants', k=0.25, dmax=0.025)
+            v.part(v.silhouette(BT), 'boot', k=0.25, dmax=0.022)
+            cuffb = v.band(BT, .435, .40, -math.pi, math.pi, off=0.006, nz=3, nf=40)
+            if cuffb:
+                v.part(cuffb, 'boot', k=0.3, dmax=0.008)
+            for i in range(5):
+                z0 = 0.14 + i * 0.05
+                for run in v.curve(BT, [(z0, -0.38), (z0 + 0.018, 0.0), (z0 + 0.036, 0.38)], 0.003):
+                    v.line(run, R_DET, P['metal'][1])
+                for run in v.curve(BT, [(z0 + 0.036, -0.38), (z0 + 0.018, 0.0), (z0, 0.38)], 0.003):
+                    v.line(run, R_DET, P['metal'][1])
+            for run in v.curve(LG, [(.455, lerp(-1.5, 1.5, i / 12)) for i in range(13)], 0.006):
+                v.line(run, R_PART)
+            kp = v.patch(LG, [(lerp(.595, .47, t), lerp(-.62, .62, u)) for t, u in
+                              [(0, .2), (0, .8), (.25, 1), (.75, .95), (1, .5), (.75, .05), (.25, 0)]], off=0.014)
+            if kp:
+                v.part(kp, 'vest', k=0.3, dmax=0.012, sil=False)
+                for run in v.curve(LG, [(.535, lerp(-.5, .5, i / 6)) for i in range(7)], 0.017):
+                    v.line(run, R_DET)
 
     # ---------- 6. badan: kaos, kalung, rompi, tali silang, sabuk ----------
     v.g = 'torso'

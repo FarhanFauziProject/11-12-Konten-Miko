@@ -1,6 +1,6 @@
 {
  "gate": "G04b",
- "note": "Pemeran pendukung Victoria, Ledger, June, Nell. Dibuat dari kode (cast_geo.py) di atas mesin L01 + gaya C G04; tanpa aset pihak ketiga.",
+ "note": "Pemeran pendukung Victoria, Ledger, June, Nell. Dibuat dari kode (cast_geo.py) di atas mesin L01 + gaya C G04; tanpa aset pihak ketiga. Termasuk 4 klip akting (make_clips_cast.py, engine L03).",
  "third_party_assets": [],
  "engine_unchanged": [
   "L01_character_design/char_geo.py",
@@ -13,6 +13,42 @@
   {
    "path": "work/g04b/cast_geo.py",
    "sha256": "f963ff070dd21c539482598aa66483d8147794efdca0bafdfa3918eb71ed1106"
+  },
+  {
+   "path": "work/g04b/clips/june_count.json",
+   "sha256": "00589a63312ab6d8c08538090ba3fd47acbeefe7a2d0802800221710d3ef5afe"
+  },
+  {
+   "path": "work/g04b/clips/june_count.py",
+   "sha256": "8afa5e1b02ed2325217871555eaee9a52d6aa6e071da7eb46946cdf051b2a7f7"
+  },
+  {
+   "path": "work/g04b/clips/ledger_cuff.json",
+   "sha256": "0e67c9f0742d5f2bde5477a63ee4b1461a050c6eafc77a8c0f619e1478aec25f"
+  },
+  {
+   "path": "work/g04b/clips/ledger_cuff.py",
+   "sha256": "0d6b79349cbbe59b043afeb77f38a6c46998c428d54d1052de70351d46e0d084"
+  },
+  {
+   "path": "work/g04b/clips/nell_shout.json",
+   "sha256": "619171007622d4c635af4eda8e1faf57a9b8d4729c7bc868e51427c4ef681c26"
+  },
+  {
+   "path": "work/g04b/clips/nell_shout.py",
+   "sha256": "776b64ee566a69c537bb5a2287302ea5a542684725358c655842e63b5ad42d07"
+  },
+  {
+   "path": "work/g04b/clips/victoria_public_wave.json",
+   "sha256": "ea5c965ff77ff5ff6af15bee8ac6fd366433ed4e5022d09092592b3e67238a62"
+  },
+  {
+   "path": "work/g04b/clips/victoria_public_wave.py",
+   "sha256": "0c05544aa84477795aa96a7835173b832cbfeef1e1d8f97688c0660f381fc47c"
+  },
+  {
+   "path": "work/g04b/make_clips_cast.py",
+   "sha256": "e6814b10b22f9f8ce213df716820627bf50bd1f5fde835e918cda68bffb44712"
   },
   {
    "path": "work/g04b/out/june_expr.json",
@@ -131,8 +167,56 @@
    "sha256": "c4b3bc4923e9f196be940f920ddd51fa0b306fcca68e9ceca250cb31669218fe"
   },
   {
+   "path": "work/g04b/review/june_count.mp4",
+   "sha256": "42a7051ff038432f88123d20db3ccfa265401566afe657b5b68c5f17c1232025"
+  },
+  {
+   "path": "work/g04b/review/june_count_kontak.png",
+   "sha256": "607489834e83e85a7712d4b0402d4906e3d08dab9799559b2a291dc3415fe055"
+  },
+  {
+   "path": "work/g04b/review/june_count_onion.png",
+   "sha256": "691064a94c7da7f36084ae708267a6ff71fb58cca3a0829b436262fa9ac6f07c"
+  },
+  {
+   "path": "work/g04b/review/ledger_cuff.mp4",
+   "sha256": "561e234645fae3975e2a522ede26a37ccad25b7aa9cbee2a355bfa3db68e0c56"
+  },
+  {
+   "path": "work/g04b/review/ledger_cuff_kontak.png",
+   "sha256": "84f9e222743f098a2dcb302cea81f38cb7db861476bcca088c55caff89a59b16"
+  },
+  {
+   "path": "work/g04b/review/ledger_cuff_onion.png",
+   "sha256": "eee475eaaaa3c39cd36608ea25defbb6d798a2bbf62606cb9e04a73be077b695"
+  },
+  {
+   "path": "work/g04b/review/nell_shout.mp4",
+   "sha256": "7a0ae4105323f53cf9cc9f93c8dd11ed1df73cc969388184aad06af27c825414"
+  },
+  {
+   "path": "work/g04b/review/nell_shout_kontak.png",
+   "sha256": "53b326adc706137bd5229817d9c7626b8a724c5aaf369e8942da5cf476e0c787"
+  },
+  {
+   "path": "work/g04b/review/nell_shout_onion.png",
+   "sha256": "2e0a73933cfd95d969ab6c2bc52fb88dd7a829d721577d8db0e10c0e840b345b"
+  },
+  {
+   "path": "work/g04b/review/victoria_public_wave.mp4",
+   "sha256": "d3fb11276828a43c3868a5f2bc342d8581743b8f19155fa6437d9a3372d5280f"
+  },
+  {
+   "path": "work/g04b/review/victoria_public_wave_kontak.png",
+   "sha256": "be5f1e327cc3c84b550ef803c1b32caaf71d10be3eaa56778da9ade4cae68d1a"
+  },
+  {
+   "path": "work/g04b/review/victoria_public_wave_onion.png",
+   "sha256": "0204bf4e3191496b338470d49f0bd90491b4869a9b800d54a40ebca54d53fa06"
+  },
+  {
    "path": "work/g04b/run_g04b.sh",
-   "sha256": "d79fd7e3d542ddf0e9a58858a1bce61e33fba0d9c06311799ddcc9f48bc797fb"
+   "sha256": "5f383377149b908419dbcabd6ea7ffccc2fccb156f21e809679f49b1eb7e354b"
   },
   {
    "path": "work/g04b/sheets_g04b.py",
@@ -140,7 +224,7 @@
   },
   {
    "path": "work/g04b/validate_g04b.py",
-   "sha256": "36f884aad5de9159ed69b7fc3a647f687e08303dbe14dda02db4fa313df79bf5"
+   "sha256": "32160c472f1e970f762f011f6abf74f1727b9c2418752edccbd3c869ef1489c6"
   }
  ]
 }

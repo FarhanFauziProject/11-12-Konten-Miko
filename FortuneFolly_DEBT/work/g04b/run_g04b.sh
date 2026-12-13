@@ -32,6 +32,15 @@ for pair in "victoria ledger" "june nell"; do
   gp ${1}_expr 6.5 3.4 & gp ${2}_expr 6.5 3.4 & wait
   walk $1 & walk $2 & wait
 done
+# klip akting khas tokoh (rig 40°): data dari make_clips_cast.py, render di engine L03
+python make_clips_cast.py
+act() {
+  "$BLENDER" -b --factory-startup --python $ENGINE -- out/$1_rig_40.json clips/$2.py out/frames/$2 > out/act_$2.log 2>&1
+  rm -f out/frames/$2/$2.blend
+  python ../g04/review_clip.py clips/$2.json out/frames/$2 review "$FFMPEG" > /dev/null
+}
+act victoria victoria_public_wave & act ledger ledger_cuff & wait
+act june june_count & act nell nell_shout & wait
 for k in $CAST; do
   python ../g04/review_clip.py ../g04/clips/walk_side.json out/frames/walk_$k out/rev_$k "$FFMPEG" > /dev/null
 done

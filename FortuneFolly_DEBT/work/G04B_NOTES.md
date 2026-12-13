@@ -30,13 +30,29 @@ Iterasi yang sudah saya perbaiki sendiri sebelum lapor: rambut Victoria/Ledger d
 | Barisan 5 pemeran skala sama (Oliver + 4) | `g04b/review/G04b_barisan_pemeran.png` |
 | Contoh 8 tipe badan | `g04b/review/G04b_contoh_tipe_badan.png` |
 | Uji gerak: klip `walk_side` Oliver di rig tiap tokoh (engine L03) | `g04b/out/rev_<tokoh>/walk_side.mp4`, `_kontak.png`, `_onion.png`; PNG per gambar di `g04b/out/frames/walk_<tokoh>/` |
+| Klip akting khas tokoh (engine L03, rig 40°, on 2s @24): `victoria_public_wave` 60 gbr, `ledger_cuff` 48, `june_count` 56, `nell_shout` 48 | `g04b/review/<klip>.mp4`, `_kontak.png`, `_onion.png`; PNG per gambar `g04b/out/frames/<klip>/`; data klip `g04b/clips/` dari `g04b/make_clips_cast.py` |
 | Rig 40°/90°, sudut, ekspresi (JSON) | `g04b/out/<tokoh>_rig_40.json`, `_rig_90.json`, `_views.json`, `_expr.json` |
 | Manifest SHA256 | `g04b/ASSET_MANIFEST_G04B.json` |
 
-Pipeline ulang: `bash work/g04b/run_g04b.sh` (maks 2 Blender paralel, RAM 16 GB). Validator: `python work/g04b/validate_g04b.py` → **37 PASS, 0 FAIL** (G00–G05 tak berubah, 8 rig × 22 tulang, kaki tidak menembus lantai ≤3.7 px, gaya C diwarisi, generator deterministik, engine utuh).
+Pipeline ulang: `bash work/g04b/run_g04b.sh` (maks 2 Blender paralel, RAM 16 GB). Validator: `python work/g04b/validate_g04b.py` → **53 PASS, 0 FAIL** (G00–G05 tak berubah, 8 rig × 22 tulang, jalan: kaki tidak menembus lantai ≤3.7 px, 4 klip akting: semua target kaki & lengan terjangkau + kaki di lantai 2.7 px + MP4/kontak ada, gaya C diwarisi, generator & klip deterministik, engine utuh).
+
+## Klip akting (setelah "lanjut")
+| Klip | Adegan | Isi gerak |
+|---|---|---|
+| `victoria_public_wave` | OP002 "her smile falters" | antisipasi → lambaian publik 2 siklus (tangan tertinggal 1 gambar) → gelang berbunyi (30) → menunduk lihat gelang (38) → bahu turun, helaan napas |
+| `ledger_cuff` | S04/S08 "He straightens his cuff" | lirik → tangan dekat angkat manset → dua tarikan pendek (22, 26) → dagu naik, kendali kembali |
+| `june_count` | S10 "Forty-three. That's everyone." | clicker diangkat → 6 hitungan (38–43) dengan sentakan ibu jari + angguk → kepala naik "that's everyone" |
+| `nell_shout` | S10 "Power's cut. Brakes are on reserve!" | tarik napas ke belakang → condong maju + menunjuk dengan overshoot → teriak dengan getar kecil → napas berat |
+
+Perbaikan yang saya temukan sendiri dari lembar kontak sebelum lapor:
+- Di sudut 3/4, lengan **R adalah lengan jauh** (digambar di balik badan). Nell dulu menunjuk dari balik rompi, June memegang clicker di balik perut, Ledger dengan tangan yang salah → aksi utama dipindah ke lengan dekat L.
+- Target manset Ledger dulu di luar jangkauan lengan (IK dipaksa diam-diam) → target dipindah, dan `make_clips_cast.py` sekarang mencatat target lengan yang tak sampai (validator menolak).
+- Radio Nell ada di bahu kiri, jadi tak bisa diraih tangan kiri sendiri → lengan jauh diganti ayunan penyeimbang ke belakang.
+- Ekor kuda Victoria hilang ke balik kepala saat menunduk (pegas L03 menariknya) → gravitasi pegas rambut & jubah diperlemah lewat `spring_override` di data klip. Mesin tidak diubah.
 
 ## Batasan (jujur)
-- Gerak yang diuji baru **jalan samping milik Oliver** (bukti rig bekerja), belum akting khas tiap tokoh. Usul setelah desain disetujui: Victoria lambaian publik → senyum runtuh (OP002), Ledger merapikan manset (S04), June menghitung dengan clicker (S10), Nell berteriak + menjatuhkan ganjal (S10).
-- Jubah, ekor kuda, dasi baru ikut tulang induk (belum ada overlap/delay sendiri di klip).
-- Wajah di klip tetap netral (ganti ekspresi per gambar = L04, sama seperti Oliver).
-- Belum diletakkan di set G05.
+- Klip akting baru di sudut 3/4 (40°). Sudut lain dan transisi antarklip belum.
+- Pegas L03 (rambut, jubah, dasi) sudah ikut bergerak di klip, tetapi belum disetel per tokoh selain Victoria.
+- Wajah di klip tetap netral (ganti ekspresi per gambar = L04, sama seperti Oliver). Mulut Nell belum terbuka saat teriak.
+- Tarikan manset Ledger halus; tangan jauhnya sebagian tertutup badan (wajar di 3/4).
+- Belum diletakkan di set G05; belum ada suara.

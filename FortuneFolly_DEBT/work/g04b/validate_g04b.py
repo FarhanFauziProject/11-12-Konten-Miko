@@ -62,6 +62,24 @@ for k in cgeo.CAST:
     mp4 = HERE / 'out' / f'rev_{k}' / 'walk_side.mp4'
     check(mp4.exists() and mp4.stat().st_size > 10_000, f'{k}: MP4 uji gerak ada')
 
+# ---------- 4b. Klip akting (engine L03, rig 40°) ----------
+ACTS = {'victoria': 'victoria_public_wave', 'ledger': 'ledger_cuff', 'june': 'june_count', 'nell': 'nell_shout'}
+for k, name in ACTS.items():
+    m = json.load(open(HERE / 'clips' / f'{name}.json'))
+    check(m['character'] == k and m['rig'] == 40, f'{name}: klip milik {k}, rig 40°')
+    clip = {'n': m['n'], 'hip': m['hip'], 'root': m['root'], 'feet': m['feet'], 'key': m['key']}
+    _, bad = fk.solve_clip({g: tuple(v) for g, v in json.load(open(HERE / 'out' / f'{k}_rig_40.json'))['pivots'].items()}, clip)
+    check(not bad and not m.get('arm_short'), f'{name}: semua target kaki & lengan terjangkau (IK tidak dipaksa)')
+    fdir = HERE / 'out' / 'frames' / name
+    if all((fdir / f'{name}_{d:02d}.png').exists() for d in range(m['n'])):
+        fl = floor(str(fdir), name, m['n'])
+        check(max(fl) <= 4.0 and min(fl) >= -6.0, f'{name}: {m["n"]} gambar, kaki di lantai (maks {max(fl)} px, tertinggi {min(fl)} px)')
+    else:
+        check(False, f'{name}: PNG lengkap di out/frames/{name}')
+    mp4 = HERE / 'review' / f'{name}.mp4'
+    check(mp4.exists() and mp4.stat().st_size > 10_000 and (HERE / 'review' / f'{name}_kontak.png').exists(),
+          f'{name}: MP4 + lembar kontak ada')
+
 # ---------- 5. Lembar review ----------
 from PIL import Image  # noqa: E402
 for p in [f'G04b_{k}_lembar_desain.png' for k in cgeo.CAST] + ['G04b_barisan_pemeran.png']:
@@ -88,7 +106,14 @@ for k in cgeo.CAST:
         okrun &= rc == 0
         if rc == 0 and sha(tmp / name) != sha(HERE / 'out' / name):
             diff.append(name)
-check(okrun, 'generator cast_geo.py jalan ulang tanpa error (16 keluaran)')
+tc = tmp / 'clips'
+rc = subprocess.run([sys.executable, str(HERE / 'make_clips_cast.py')], capture_output=True, env=dict(env, G04B_CLIPS_OUT=str(tc))).returncode
+okrun &= rc == 0
+for name in ACTS.values():
+    for ext in ('py', 'json'):
+        if rc == 0 and sha(tc / f'{name}.{ext}') != sha(HERE / 'clips' / f'{name}.{ext}'):
+            diff.append(f'{name}.{ext}')
+check(okrun, 'generator cast_geo.py + make_clips_cast.py jalan ulang tanpa error (16 JSON + 8 berkas klip)')
 check(okrun and not diff, 'generator deterministik: JSON ulang identik byte dengan yang di-commit' + (f' (beda: {diff})' if diff else ''))
 
 # ---------- 7. Engine & Oliver tidak diubah ----------

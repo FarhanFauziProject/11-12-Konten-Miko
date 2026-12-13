@@ -37,6 +37,17 @@
         "story/WORLD_RULES.md": "3d9d8b72d3f3487f3a609af0b4f0b22d439599cde7f77862b52dc94d3a7c42d4",
         "story/BEAT_TIMELINE.json": "578aa5d1edb3561b8143281fce02dffd91dc9dd88d5e7b81465f1db05efc372f"
       }
+    },
+    "G03": {
+      "approved_by": "Farhan",
+      "note": "G03 revision 2 approved 2026-12-13: timed 9-min English screenplay (12 scenes, 540 s, 519 spoken words, no closing narrator). Inventions 1-7 approved; 41 original borrowers (S07 04:40, S11 07:45); PAID INTERNAL declined because internal servicing account drained by S08 run; conductor renamed Nell; bus stop removed.",
+      "utc": "2026-12-13T06:34:11.389265+00:00",
+      "files": {
+        "story/SCRIPT_TIMED_EN.json": "6c50256bcdcbb3fc91dd77379812d4ee201c36944b4cf1dcc164db6ef4fc4af3",
+        "story/SCREENPLAY_EN.md": "51a62ca6281c7ae278f6ce5b2444b4f1f5f380e70d412a347a9cbf3fb45994e2",
+        "work/G03_NOTES.md": "42837a6fe6f0c6c7e3244194a18906ead35f53bf79c6d81f7f000fc24bd736fc",
+        "work/g03/build_script.py": "75468965d003889a052e9974ac2a0caaa2e26ff964019a61a8f9aecbbdaea003"
+      }
     }
   }
 }

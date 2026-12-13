@@ -26,7 +26,7 @@ def run():
   if not stampfile.exists() and list(out.glob('*.png')):raise ValueError('Existing frames have no input fingerprint')
   dump(stampfile,stamp);jobfile=out/'render_job.json';dump(jobfile,{'profile':profile,'out':str(out),'start':j['start'],'end':j['end']})
   cmd=[a.blender,'-b',str(blend),'--python-exit-code','1','--python',str(worker),'--',str(jobfile)]
-  with open(out/'render.log','a',encoding='utf-8') as log:
+  with open(out/'render.log','a',encoding='utf-8',newline='\n') as log:
    proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace')
    for line in proc.stdout:print(line,end='',flush=True);log.write(line);log.flush()
    if proc.wait()!=0:raise RuntimeError('Blender failed: '+j['id'])

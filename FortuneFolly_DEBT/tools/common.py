@@ -12,7 +12,9 @@ def local(rel):
  return p
 def load(path):return json.loads(Path(path).read_text(encoding='utf-8'))
 def dump(path,obj):
- path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(obj,indent=2),encoding='utf-8');tmp.replace(path)
+ path=Path(path);path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_suffix(path.suffix+'.tmp')
+ with open(tmp,'w',encoding='utf-8',newline='\n') as f:f.write(json.dumps(obj,indent=2))
+ tmp.replace(path)
 def png_ok(path,width=None,height=None):
  try:
   with open(path,'rb') as f:

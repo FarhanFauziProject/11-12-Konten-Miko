@@ -125,7 +125,7 @@
 
 ---
 
-## S04 · 02:00:00–02:45:00 · STREET ON A HILL / EXECUTIVE OFFICE / BANK FAÇADE / BUS STOP — LUNCH HOUR TO EVENING
+## S04 · 02:00:00–02:45:00 · STREET ON A HILL / EXECUTIVE OFFICE / BANK FAÇADE — LUNCH HOUR TO EVENING
 
 *Public rescue attracts cameras; bank advertises him*
 
@@ -157,7 +157,7 @@
 
 `02:33:00` Bank façade. The BORROW YOUR SUPERPOWER billboard flips to Oliver's blurry phone photo: THE TRILLION-DOLLAR JANITOR. DREAM BIGGER. BORROW BIGGER. A ticker: HALDEN CROWN +6%.
 
-`02:40:00` Oliver at the bus stop beneath the billboard pulls his cap lower. Hold.
+`02:40:00` Oliver on the sidewalk in front of the bank, beneath the billboard, pulls his cap lower. Hold.
 
 *Setup:* Ledger introduced: "our largest asset"; Ledger's cuff habit; Power licenses can lapse (truck)  
 *Payoff:* BORROW YOUR SUPERPOWER billboard (OP003); Lunchbox
@@ -250,7 +250,7 @@
 
 **Want:** Find out who moved the debt and who pays it.  
 **Obstacle:** Security, and his own chime.  
-**Turn:** Proof: 41 non-performing hero loans reclassified, moved to STAFF 0417, kept current to stay pledgeable. Signed "L."  
+**Turn:** Proof: 41 non-performing hero loans reclassified, moved to STAFF 0417, kept current to stay pledgeable. Signed "L." The 41 original borrowers were marked settled, their powers lapsed, and nobody told them why.  
 **Financial idea:** Banks pledge loans as collateral to borrow; a loan has to look performing to be eligible. (G01: C24, C09)  
 **End state:** Oliver has the evidence; Ledger knows he has it.
 
@@ -260,7 +260,9 @@
 
 `04:32:00` Archive aisles. Drawer PORTFOLIO H-9. Folder: 41 HERO LOANS — NON-PERFORMING in red, crossed out; a green stamp: RECLASSIFIED: PERFORMING.
 
-`04:40:00` **ON SCREEN:** `CONSOLIDATED → TRANSFERRED UNDER CLAUSE 7.4 → DESIGNATED OBLIGOR: STAFF 0417 | STAFF RECORDS ACKNOWLEDGMENT — PAGE 212 — TAPPED 08:14` Oliver's jaw tightens.
+`04:40:00` **ON SCREEN:** `ORIGINAL BORROWERS (41): MARKED SETTLED — BALANCE $0 — POWERS LAPSED — BORROWER NOT INFORMED` A clipped list of 41 hero names and faded license photos. Oliver recognizes a few from old posters.
+
+`04:44:00` **ON SCREEN:** `CONSOLIDATED → TRANSFERRED UNDER CLAUSE 7.4 → DESIGNATED OBLIGOR: STAFF 0417 | STAFF RECORDS ACKNOWLEDGMENT — PAGE 212 — TAPPED 08:14` Oliver's jaw tightens.
 
 `04:47:00` **ON SCREEN:** `ELIGIBLE AS COLLATERAL FOR CENTRAL FUNDING. KEEP CURRENT VIA INTERNAL SERVICING ACCOUNT. — L.` He photographs every page with his phone.
 
@@ -274,7 +276,7 @@
 
 `05:08:00` **ON SCREEN:** `ACCESS — ARCHIVE B — STAFF 0417` Ledger's office screen pings. Ledger sees it.
 
-*Setup:* Archive access logged to Ledger; Photos of the evidence  
+*Setup:* Archive access logged to Ledger; Photos of the evidence; 41 original borrowers: MARKED SETTLED — NOT INFORMED  
 *Payoff:* Page 212 tapped 08:14 (S02); Clause 7.4 (OP006); PAID — INTERNAL (S03–S06); Janitor keys / invisibility; Chime motif gives him away
 
 ---
@@ -311,9 +313,9 @@
 
 `05:56:00` **LEDGER:** Then you'll be grateful someone pays it. Keep smiling for the cameras.
 
-`06:00:12` Oliver walks out through the lobby. Phones buzz around him. Screens: #IsHaldenCrownBroke trending, a shaky clip of the archive alarm captioned TRILLION-DOLLAR JANITOR SNEAKS INTO VAULT?. A few people start queuing at the ATMs. *SFX: Phones buzzing in overlap.*
+`06:00:12` Oliver walks out through the lobby. Phones buzz around him. Screens: #IsHaldenCrownBroke trending, a shaky clip of the archive alarm captioned TRILLION-DOLLAR JANITOR SNEAKS INTO VAULT?. A few people start queuing at the ATMs. Through the glass wall behind him, a dashboard in Ledger's office: WITHDRAWALS TODAY ↑ and INTERNAL SERVICING ACCOUNT ↓. *SFX: Phones buzzing in overlap.*
 
-*Setup:* Funding stops by noon if it defaults; Transit authority deposits far above protected limit; 9,000 paychecks; #IsHaldenCrownBroke run  
+*Setup:* Funding stops by noon if it defaults; Transit authority deposits far above protected limit; 9,000 paychecks; #IsHaldenCrownBroke run; Run drains the internal servicing account  
 *Payoff:* Eleven days / "the first" (S05); Cuff habit; Archive alarm (S07)
 
 ---
@@ -330,7 +332,7 @@
 
 `06:05:00` The viaduct. A train display: POWER LICENSE SUSPENDED — FUNDING REVIEW. The train stalls; its lights die. The rear car, on a slope, begins creeping toward the broken section, still taped off since the opening. *SFX: Power-down, creaking couplings.*
 
-`06:11:12` **DESI:** Power's cut. Brakes are on reserve! *(On the walkway with Oliver, June and track crew in vests.)*
+`06:11:12` **NELL:** Power's cut. Brakes are on reserve! *(On the walkway with Oliver, June and track crew in vests.)*
 
 `06:15:07` **OLIVER:** Manual doors. Everyone walks. Nobody runs. June, count them.
 
@@ -342,13 +344,13 @@
 
 `06:31:07` **OLIVER:** Confirm.
 
-`06:32:19` Oliver holds the car with gravity, arm shaking. The heavy car lags, then stops. The kid and the old man step out. Desi drops the manual chock.
+`06:32:19` Oliver holds the car with gravity, arm shaking. The heavy car lags, then stops. The kid and the old man step out. Nell drops the manual chock.
 
 `06:36:00` **JUNE:** Forty-three. That's everyone.
 
-`06:39:00` **ON SCREEN:** `PAID — INTERNAL: DECLINED | DUE NOW $2,100,000,000 — DEFAULT IN 72:00:00` Oliver releases; the car settles on the chock. The timer starts. *SFX: Chime, then a flat error tone.*
+`06:39:00` **ON SCREEN:** `PAID — INTERNAL: DECLINED — INTERNAL SERVICING ACCOUNT: INSUFFICIENT FUNDS | DUE NOW $2,100,000,000 — DEFAULT IN 72:00:00` Oliver releases; the car settles on the chock. The timer starts. *SFX: Chime, then a flat error tone.*
 
-`06:42:00` Ledger's office: the same alert. His hand stops halfway to his cuff.
+`06:42:00` Ledger's office: the same alert. Beside it, his dashboard: INTERNAL SERVICING ACCOUNT $0.00, drained by the run (WITHDRAWALS TODAY ↑). His hand stops halfway to his cuff.
 
 `06:46:00` Viaduct. VICTORIA lands beside an exhausted Oliver, late from across town.
 
@@ -357,7 +359,7 @@
 `06:47:19` **OLIVER:** Now it's out in the open.
 
 *Setup:* DEFAULT IN 72:00:00; PAID — INTERNAL: DECLINED  
-*Payoff:* Viaduct broken section (OP001); Heavier objects lag; June counting; Funding stops (S08); Ordinary effort vs power (OP004)
+*Payoff:* Viaduct broken section (OP001); Heavier objects lag; June counting; Funding stops (S08); Run drains the internal servicing account (S08); Ordinary effort vs power (OP004)
 
 ---
 
@@ -412,7 +414,7 @@
 **Financial idea:** Restructuring has costs for everyone: owners' equity written down first, the borrower's credit record noted. (G01: C21, C25, C26, C28)  
 **End state:** Oliver is an ordinary man again, by choice.
 
-`07:45:00` Screens: RESTRUCTURING PLAN — APPROVED UNDER SUPERVISION; SHAREHOLDER EQUITY: WRITTEN DOWN — FIRST LOSS; PORTFOLIO H-9: RESTRUCTURED — 41 BORROWERS NOTIFIED. Ledger hands his badge to two calm Board officers. His cuff stays crooked.
+`07:45:00` Screens: RESTRUCTURING PLAN — APPROVED UNDER SUPERVISION; SHAREHOLDER EQUITY: WRITTEN DOWN — FIRST LOSS; PORTFOLIO H-9: TRANSFER REVERSED — 41 BORROWERS NOTIFIED — LOANS RESTRUCTURED UNDER SUPERVISION. Across the city, a few former heroes from the S07 list open the same letter. Ledger hands his badge to two calm Board officers. His cuff stays crooked.
 
 `07:52:00` Oliver's kitchen. His band counts the balance down. Below $1,000,000,000: GRAVITY OFF; the floating coffee cup drops and he catches it with both hands, surprised by its weight. Below $1,000,000: MAJOR STRENGTH OFF. Passing $100,000: FLIGHT, and for the first and only time he drifts up two centimetres, eyes wide, then settles. $10,000: SPEED OFF. $100: STRENGTH OFF. $0.00: NO ACTIVE POWERS. *SFX: A soft descending tone per threshold; the chime gets quieter each time.*
 
@@ -431,7 +433,7 @@
 `08:22:12` He climbs the stairs of his building. No elevator. Hold.
 
 *Setup:* Band goes in the drawer beside the old notice  
-*Payoff:* Power thresholds (WORLD_RULES); Pip's show (S06); Victoria's real wave vs polished wave; Plain-word contracts (S10); Viaduct repaired; Elevator (S03): he takes the stairs
+*Payoff:* 41 original borrowers (S07); Power thresholds (WORLD_RULES); Pip's show (S06); Victoria's real wave vs polished wave; Plain-word contracts (S10); Viaduct repaired; Elevator (S03): he takes the stairs
 
 ---
 

@@ -1,0 +1,7 @@
+# Keep kit text files byte-stable so SHA256 approval hashes stay valid after checkout
+FortuneFolly_DEBT/**/*.md   text eol=lf
+FortuneFolly_DEBT/**/*.json text eol=lf
+FortuneFolly_DEBT/**/*.py   text eol=lf
+FortuneFolly_DEBT/**/*.txt  text eol=lf
+FortuneFolly_DEBT/**/*.log  text eol=lf
+FortuneFolly_DEBT/**/*.ps1  text eol=lf

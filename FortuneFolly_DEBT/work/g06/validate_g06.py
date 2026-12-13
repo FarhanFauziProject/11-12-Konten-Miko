@@ -2,7 +2,7 @@
 Tanpa Blender: gerbang lama tak berubah, engine & master tak diubah, storyboard.py deterministik,
 9 panel ada & tidak polos, sheet + MP4 30 s/720 frame, VO cocok naskah & muat di jendelanya,
 ada suara di tiap jendela VO dan hening di luar, figuran & klip lengkap."""
-import hashlib, json, subprocess, sys, tempfile, wave, array
+import hashlib, json, re, subprocess, sys, tempfile, wave, array
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = Path(__file__).resolve().parent
@@ -42,9 +42,10 @@ P = json.load(open(HERE / 'sb' / 'panels.json', encoding='utf-8'))
 
 
 def strip(d):
+    """Samakan path absolut: salinan sementara (tmp = .../g06, tmp.parent = .../work) vs path di repo."""
     t = json.dumps(d)
-    for a, b in ((tmp, 'X'), (tmp.parent, 'Y'), (HERE, 'X'), (HERE.parent, 'Y')):
-        t = t.replace(str(a).replace('\\', '/'), b)
+    t = t.replace(str(tmp).replace('\\', '/'), 'W/g06').replace(str(tmp.parent).replace('\\', '/'), 'W')
+    t = re.sub(r'[^"]*FortuneFolly_DEBT/work', 'W', t)
     return json.loads(t)
 
 

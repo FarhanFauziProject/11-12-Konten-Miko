@@ -19,7 +19,7 @@
   },
   {
    "path": "work/g05b/place_cast.py",
-   "sha256": "00a276f385947864249103c77cde6881044e2cd07c0016ee232764e163b56300"
+   "sha256": "84600264d90dbb20d0ef2e50061610164c635235fb0f988fc323130e04042afc"
   },
   {
    "path": "work/g06/audio/G06_S01_scratch_vo.wav",
@@ -27,7 +27,7 @@
   },
   {
    "path": "work/g06/audio/vo_timing.json",
-   "sha256": "a076dc462ce998c38f51719d783be23ef98dd644d4ba5ef497906cd3052a81a9"
+   "sha256": "a2c754664b4c9001e235361a87bd74f4d1f93f8703a03c326b9c19df54d6c160"
   },
   {
    "path": "work/g06/clips/extra_idle.json",
@@ -59,11 +59,11 @@
   },
   {
    "path": "work/g06/compose.py",
-   "sha256": "7082a769467b67ff5b3fcc82db3d374e5cbeb9b5cbfeffdbc31216d5385917da"
+   "sha256": "5cda291971fee11ee19274ae13458745e5d6a6a7bd0f25bf5760c78f901b3185"
   },
   {
    "path": "work/g06/extras.py",
-   "sha256": "01062bc90b9fff02ff14f26d333e9162d330d908287265a7b5ebf5f1ca744a28"
+   "sha256": "504d869bf3b55539f9faf868f7c83436b48f3cabcd1d1625267271a4b61c3e50"
   },
   {
    "path": "work/g06/out/antre1_rig_40.json",
@@ -271,75 +271,75 @@
   },
   {
    "path": "work/g06/sb/OP001a.json",
-   "sha256": "c0a64bcbf440d429feb34635ff97034d46cf857b3fa499f8d40143ff1f8b1f9c"
+   "sha256": "e6ce4e2f56e3fb1dc9af8f0674d114bab81ed7be8f776d3b39267e49a18446f3"
   },
   {
    "path": "work/g06/sb/OP001a.log",
-   "sha256": "9049c5041e5890988f86cb1f7fddf1b6225bc30197c82599cfccfff98688ea6e"
+   "sha256": "62419205799161b0305a8e3dfc423d2ce5ef2628789d6941a0b8f08f617ec30d"
   },
   {
    "path": "work/g06/sb/OP001b.json",
-   "sha256": "357e0c0c1db9b9fb79743450fdf2d79eb0c793ab6c8138fab98659c8e9112be0"
+   "sha256": "0a3c6764303aa177b1d96d17ef76f4ea44450f94d5d218485f1bbed777b91c59"
   },
   {
    "path": "work/g06/sb/OP001b.log",
-   "sha256": "d714dd6e7469c6bb2600d98795784901c51ffd21995f88260f7f0ed617e04276"
+   "sha256": "5e9a3a6394040b54992dcd7fe2a1efae5e24548066c0c8a927a3e395bb55bc8f"
   },
   {
    "path": "work/g06/sb/OP002.json",
-   "sha256": "2faf24ea532a686e65a89203624424c43e7c38f9273168b638f3468da20b4a28"
+   "sha256": "91fe3477455bb462c1294dd09f996f07c84613314e8c332ed2bf792e1ab21376"
   },
   {
    "path": "work/g06/sb/OP002.log",
-   "sha256": "e4bb023c89e090d0e4d7ed20c5a3f3c5025b56cd964ff408d60525558b28c344"
+   "sha256": "fd7de1a658c24bf6d00b74188fa709dbd220bd6bee369dc0befdb5d540fb959c"
   },
   {
    "path": "work/g06/sb/OP003.json",
-   "sha256": "5cd6c8b45463e334c428ff24e40307a8dff1298dce481d227e7eee489b6f09a0"
+   "sha256": "1d39026d6e5dcb9c998fe43a5b60e6421e8208154984e73671dc4feddd8add30"
   },
   {
    "path": "work/g06/sb/OP003.log",
-   "sha256": "5293873d0c499f614d082de69ce0e1f4326af1243b4017fbf82d9b15866426ec"
+   "sha256": "0a1f15f9094418f18c2296266c9c1ebcef465b66fbb8572e7a6d6261c12cbb3c"
   },
   {
    "path": "work/g06/sb/OP004.json",
-   "sha256": "976f870d00fd8d1c8101f5d0d4d60a1b8d559b90cb8dced4960613fe5efea2af"
+   "sha256": "26ee6d4afb328a87ec17a7e0a16b82f8b58b846c39fe53d8030d2df072c8d8d3"
   },
   {
    "path": "work/g06/sb/OP004.log",
-   "sha256": "b237c7bc068c28c66e03179f5a432a8ab7a3f5c3ecfc94a9bb130c29398fc511"
+   "sha256": "1284d66dd04af598defa416d73ec59dd3c916e14c83423f739b6431e0e620ce5"
   },
   {
    "path": "work/g06/sb/OP005.json",
-   "sha256": "a5c640492c32fe2ba50ffbfe5aa58aafa9a9e97dd6a0641f2c31a8839a4534c5"
+   "sha256": "c488d1441432d690e5bb48f75bd2d858e8fa0b21b74ecd9553a4c8004a3564e3"
   },
   {
    "path": "work/g06/sb/OP005.log",
-   "sha256": "500efc22415e33cec09b84f63f602cabdde568d6a23a518f0ae66794e106a8c7"
+   "sha256": "80a8a0178fccb1ae5d7ca38e9fbfe5d737421b031a8b46da887c52f2e52c7e6d"
   },
   {
    "path": "work/g06/sb/OP006.log",
-   "sha256": "9931a36b690d006a275ec68a08b12dd496bacde85c6d7d42df9a5704f134b27c"
+   "sha256": "f137b1df558fc0f5a8c887ac6c71f9830083b30a140b74bc789a6126d8e57600"
   },
   {
    "path": "work/g06/sb/OP007.json",
-   "sha256": "9b9d5bbbabb9f21f69d6be6eca009d8e6ec12bd61486175197f12349e229230f"
+   "sha256": "90f7ba21de0fe69deb86565fb67e1e84d0aead7fc8c73d4a2e215becefa33d98"
   },
   {
    "path": "work/g06/sb/OP007.log",
-   "sha256": "da801b03bdc15099e6473b5fb306d9b4c8ae9ef783e48f3e272a8d9ead154052"
+   "sha256": "cbab37c48fe87eaf66dcb7139f8fe365f3bd3ecb079a82ed61629a067c2067ce"
   },
   {
    "path": "work/g06/sb/OP008.json",
-   "sha256": "c008f4f1bc383f2e8461e3c55a33613a02267e4424906040d3643a4037f2aa42"
+   "sha256": "5d624f17b1a3f84922be9ac50b800fdea0ecdcf3d2c03a054dfbe9b35c783771"
   },
   {
    "path": "work/g06/sb/OP008.log",
-   "sha256": "450c656699a9b014b0e444921bb7108468db768205746a0f48e0db8787217dda"
+   "sha256": "79d7b20074d157caa47e953661f28b75e1231be7c10d536da1b33fc03da81490"
   },
   {
    "path": "work/g06/sb/panels.json",
-   "sha256": "7d4df61432d6a01f86a6b1397aa234c93cb43511f1a706e139ab9c4e21e41571"
+   "sha256": "e20106dcf3d16bd98f4910f116d4a4e21abea432c4fccd6a979c2432e5833854"
   },
   {
    "path": "work/g06/storyboard.py",
@@ -347,7 +347,7 @@
   },
   {
    "path": "work/g06/validate_g06.py",
-   "sha256": "2b919bd39c054ed939f4732e405022888edac8df9c6e79929f50442e31be9965"
+   "sha256": "59a1299525a5070b79f4d4d3ce2623dd2af22638b35e4ece3a990847fc51b211"
   },
   {
    "path": "work/g06/vo.py",

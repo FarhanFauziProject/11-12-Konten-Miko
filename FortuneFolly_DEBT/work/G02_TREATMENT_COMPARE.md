@@ -27,4 +27,4 @@ Skor 1–5, penilaian subjektif saya dari `story/TREATMENTS.md`, `STORY_BIBLE.md
 - Biaya per pemakaian vs bunga harus tampil sebagai 2 entri ledger terpisah (WORLD_RULES) → perlu shot khusus (S05).
 
 ## G01 (riset keuangan)
-BELUM SELESAI. Agen riset dihentikan atas permintaan Farhan sebelum melapor. Belum ada klaim terverifikasi dengan URL sumber. Harus dikerjakan sebelum G03.
+Draf ada di `G01_FINANCE_RESEARCH.md` (2026-12-13, menunggu persetujuan). Dampak ke treatment A: transfer utang ke Oliver tanpa persetujuan = novasi (di dunia nyata butuh persetujuan), jadi klausul darurat harus jelas fiktif. Eksposur ±$1T ke satu peminjam melanggar batas nyata (12 CFR 32, Basel LEX), cocok dipakai sebagai bukti pelanggaran Ledger. Simpanan terjamin FDIC jangan digambarkan hilang.

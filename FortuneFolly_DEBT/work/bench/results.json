@@ -1,0 +1,514 @@
+{
+  "gp_closeup_eevee540": {
+    "returncode": 0,
+    "wall_s": 7.2,
+    "load_s": 0.005,
+    "frames": [
+      [
+        1,
+        3.868
+      ],
+      [
+        7,
+        0.272
+      ],
+      [
+        13,
+        0.248
+      ]
+    ],
+    "mean_s_per_frame": 1.463,
+    "vram_base_mib": 1399,
+    "vram_peak_mib": 2602,
+    "vram_delta_mib": 1203,
+    "gpu_devices": null,
+    "errors": []
+  },
+  "gp_closeup_optix1080": {
+    "returncode": 0,
+    "wall_s": 30.0,
+    "load_s": 1.033,
+    "frames": [
+      [
+        1,
+        10.829
+      ],
+      [
+        7,
+        7.648
+      ],
+      [
+        13,
+        7.343
+      ]
+    ],
+    "mean_s_per_frame": 8.607,
+    "vram_base_mib": 1399,
+    "vram_peak_mib": 2419,
+    "vram_delta_mib": 1020,
+    "gpu_devices": "[('NVIDIA GeForce RTX 4050 Laptop GPU', 'CUDA', False), ('AMD Ryzen 7 7735HS', 'CPU', False), ('NVIDIA GeForce RTX 4050 Laptop GPU', 'OPTIX', True), ('AMD Radeon(TM) 680M', 'HIP', False)]",
+    "errors": []
+  },
+  "gp_closeup_eevee1080": {
+    "returncode": 0,
+    "wall_s": 5.1,
+    "load_s": 0.001,
+    "frames": [
+      [
+        1,
+        1.103
+      ],
+      [
+        7,
+        0.351
+      ],
+      [
+        13,
+        0.347
+      ]
+    ],
+    "mean_s_per_frame": 0.6,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 2608,
+    "vram_delta_mib": 1226,
+    "gpu_devices": null,
+    "errors": []
+  },
+  "gp_closeup_cuda1080": {
+    "returncode": 0,
+    "wall_s": 26.7,
+    "load_s": 0.461,
+    "frames": [
+      [
+        1,
+        7.968
+      ],
+      [
+        7,
+        7.913
+      ],
+      [
+        13,
+        7.425
+      ]
+    ],
+    "mean_s_per_frame": 7.769,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 2402,
+    "vram_delta_mib": 1020,
+    "gpu_devices": "[('NVIDIA GeForce RTX 4050 Laptop GPU', 'CUDA', True), ('AMD Ryzen 7 7735HS', 'CPU', False), ('NVIDIA GeForce RTX 4050 Laptop GPU', 'OPTIX', False), ('AMD Radeon(TM) 680M', 'HIP', False)]",
+    "errors": []
+  },
+  "city_eevee540": {
+    "returncode": 0,
+    "wall_s": 23.6,
+    "load_s": 14.905,
+    "frames": [
+      [
+        1,
+        3.831
+      ],
+      [
+        12,
+        0.862
+      ],
+      [
+        24,
+        0.86
+      ]
+    ],
+    "mean_s_per_frame": 1.851,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 2600,
+    "vram_delta_mib": 1218,
+    "gpu_devices": null,
+    "errors": []
+  },
+  "city_eevee1080": {
+    "returncode": 0,
+    "wall_s": 21.9,
+    "load_s": 12.66,
+    "frames": [
+      [
+        1,
+        2.676
+      ],
+      [
+        12,
+        1.697
+      ],
+      [
+        24,
+        1.869
+      ]
+    ],
+    "mean_s_per_frame": 2.081,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 2919,
+    "vram_delta_mib": 1537,
+    "gpu_devices": null,
+    "errors": [
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (4046 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (4060 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (4056 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (4054 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (4055 / 2048)"
+    ]
+  },
+  "city_optix1080": {
+    "returncode": 0,
+    "wall_s": 53.0,
+    "load_s": 13.768,
+    "frames": [
+      [
+        1,
+        12.723
+      ],
+      [
+        12,
+        11.829
+      ],
+      [
+        24,
+        11.997
+      ]
+    ],
+    "mean_s_per_frame": 12.183,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 2466,
+    "vram_delta_mib": 1084,
+    "gpu_devices": "[('NVIDIA GeForce RTX 4050 Laptop GPU', 'CUDA', False), ('AMD Ryzen 7 7735HS', 'CPU', False), ('NVIDIA GeForce RTX 4050 Laptop GPU', 'OPTIX', True), ('AMD Radeon(TM) 680M', 'HIP', False)]",
+    "errors": []
+  },
+  "fx_eevee540": {
+    "returncode": 0,
+    "wall_s": 5.8,
+    "load_s": 0.117,
+    "frames": [
+      [
+        3,
+        1.526
+      ],
+      [
+        12,
+        0.679
+      ],
+      [
+        24,
+        0.647
+      ]
+    ],
+    "mean_s_per_frame": 0.951,
+    "vram_base_mib": 1374,
+    "vram_peak_mib": 2610,
+    "vram_delta_mib": 1236,
+    "gpu_devices": null,
+    "errors": []
+  },
+  "fx_eevee1080": {
+    "returncode": 0,
+    "wall_s": 7.8,
+    "load_s": 0.113,
+    "frames": [
+      [
+        3,
+        2.055
+      ],
+      [
+        12,
+        1.324
+      ],
+      [
+        24,
+        1.409
+      ]
+    ],
+    "mean_s_per_frame": 1.596,
+    "vram_base_mib": 1374,
+    "vram_peak_mib": 2987,
+    "vram_delta_mib": 1613,
+    "gpu_devices": null,
+    "errors": [
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (2611 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (2602 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (2608 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (2609 / 2048)",
+      "Error: Shadow buffer full, may result in missing shadows and lower performance. (2607 / 2048)"
+    ]
+  },
+  "fx_optix1080": {
+    "returncode": 0,
+    "wall_s": 55.8,
+    "load_s": 0.697,
+    "frames": [
+      [
+        3,
+        16.023
+      ],
+      [
+        12,
+        18.071
+      ],
+      [
+        24,
+        17.786
+      ]
+    ],
+    "mean_s_per_frame": 17.293,
+    "vram_base_mib": 1374,
+    "vram_peak_mib": 2666,
+    "vram_delta_mib": 1292,
+    "gpu_devices": "[('NVIDIA GeForce RTX 4050 Laptop GPU', 'CUDA', False), ('AMD Ryzen 7 7735HS', 'CPU', False), ('NVIDIA GeForce RTX 4050 Laptop GPU', 'OPTIX', True), ('AMD Radeon(TM) 680M', 'HIP', False)]",
+    "errors": []
+  },
+  "seq_dash_eevee1080": {
+    "returncode": 0,
+    "wall_s": 13.9,
+    "load_s": 0.001,
+    "frames": [
+      [
+        1,
+        1.001
+      ],
+      [
+        2,
+        0.31
+      ],
+      [
+        3,
+        0.311
+      ],
+      [
+        4,
+        0.34
+      ],
+      [
+        5,
+        0.34
+      ],
+      [
+        6,
+        0.357
+      ],
+      [
+        7,
+        0.354
+      ],
+      [
+        8,
+        0.365
+      ],
+      [
+        9,
+        0.35
+      ],
+      [
+        10,
+        0.359
+      ],
+      [
+        11,
+        0.375
+      ],
+      [
+        12,
+        0.366
+      ],
+      [
+        13,
+        0.39
+      ],
+      [
+        14,
+        0.375
+      ],
+      [
+        15,
+        0.381
+      ],
+      [
+        16,
+        0.392
+      ],
+      [
+        17,
+        0.393
+      ],
+      [
+        18,
+        0.399
+      ],
+      [
+        19,
+        0.389
+      ],
+      [
+        20,
+        0.392
+      ],
+      [
+        21,
+        0.4
+      ],
+      [
+        22,
+        0.392
+      ],
+      [
+        23,
+        0.402
+      ],
+      [
+        24,
+        0.371
+      ],
+      [
+        25,
+        0.375
+      ],
+      [
+        26,
+        0.378
+      ],
+      [
+        27,
+        0.387
+      ],
+      [
+        28,
+        0.379
+      ]
+    ],
+    "mean_s_per_frame": 0.394,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 2915,
+    "vram_delta_mib": 1533,
+    "gpu_devices": null,
+    "errors": []
+  },
+  "seq_dash_optix1080": {
+    "returncode": 0,
+    "wall_s": 218.6,
+    "load_s": 0.627,
+    "frames": [
+      [
+        1,
+        8.935
+      ],
+      [
+        2,
+        7.228
+      ],
+      [
+        3,
+        7.433
+      ],
+      [
+        4,
+        7.752
+      ],
+      [
+        5,
+        7.408
+      ],
+      [
+        6,
+        7.78
+      ],
+      [
+        7,
+        8.231
+      ],
+      [
+        8,
+        7.037
+      ],
+      [
+        9,
+        8.206
+      ],
+      [
+        10,
+        7.661
+      ],
+      [
+        11,
+        7.324
+      ],
+      [
+        12,
+        8.02
+      ],
+      [
+        13,
+        7.562
+      ],
+      [
+        14,
+        7.083
+      ],
+      [
+        15,
+        7.924
+      ],
+      [
+        16,
+        7.047
+      ],
+      [
+        17,
+        7.96
+      ],
+      [
+        18,
+        7.659
+      ],
+      [
+        19,
+        7.654
+      ],
+      [
+        20,
+        7.633
+      ],
+      [
+        21,
+        7.666
+      ],
+      [
+        22,
+        7.11
+      ],
+      [
+        23,
+        7.831
+      ],
+      [
+        24,
+        7.912
+      ],
+      [
+        25,
+        6.947
+      ],
+      [
+        26,
+        7.809
+      ],
+      [
+        27,
+        7.892
+      ],
+      [
+        28,
+        7.584
+      ]
+    ],
+    "mean_s_per_frame": 7.653,
+    "vram_base_mib": 1382,
+    "vram_peak_mib": 3804,
+    "vram_delta_mib": 2422,
+    "gpu_devices": "[('NVIDIA GeForce RTX 4050 Laptop GPU', 'CUDA', False), ('AMD Ryzen 7 7735HS', 'CPU', False), ('NVIDIA GeForce RTX 4050 Laptop GPU', 'OPTIX', True), ('AMD Radeon(TM) 680M', 'HIP', False)]",
+    "errors": []
+  }
+}

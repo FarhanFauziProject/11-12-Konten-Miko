@@ -1,0 +1,14 @@
+00:02.281  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\L03_motion\frames\punch\punch.blend"
+BlenderMCP addon registered
+GPU_DEVICES [('NVIDIA GeForce RTX 4050 Laptop GPU', 'CUDA', False), ('AMD Ryzen 7 7735HS', 'CPU', False), ('NVIDIA GeForce RTX 4050 Laptop GPU', 'OPTIX', True), ('AMD Radeon(TM) 680M', 'HIP', False)]
+LOAD_SECONDS 1.033 ENGINE CYCLES
+00:14.156  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\out\gp_closeup_optix1080\v001\000001.png'
+FRAME 1 SECONDS 10.829
+00:21.813  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\out\gp_closeup_optix1080\v001\000007.png'
+FRAME 7 SECONDS 7.648
+00:29.156  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\out\gp_closeup_optix1080\v001\000013.png'
+FRAME 13 SECONDS 7.343
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

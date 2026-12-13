@@ -1,0 +1,10 @@
+gp_closeup_eevee1080 {"returncode": 0, "mean_s_per_frame": 0.6, "load_s": 0.001, "vram_delta_mib": 1226, "errors": []}
+gp_closeup_cuda1080 {"returncode": 0, "mean_s_per_frame": 7.769, "load_s": 0.461, "vram_delta_mib": 1020, "errors": []}
+city_eevee540 {"returncode": 0, "mean_s_per_frame": 1.851, "load_s": 14.905, "vram_delta_mib": 1218, "errors": []}
+city_eevee1080 {"returncode": 0, "mean_s_per_frame": 2.081, "load_s": 12.66, "vram_delta_mib": 1537, "errors": ["Error: Shadow buffer full, may result in missing shadows and lower performance. (4046 / 2048)", "Error: Shadow buffer full, may result in missing shadows and lower performance. (4060 / 2048)", "Error: Shadow buffer full, may result in missing shadows and lower performance. (4056 / 2048)", "Error: Shadow buffer full, may result in missing shadows and lower performance. (4054 / 2048)", "Error: Shadow buffer full, may result in missing shadows and lower performance. (4055 / 2048)"]}
+city_optix1080 {"returncode": 0, "mean_s_per_frame": 12.183, "load_s": 13.768, "vram_delta_mib": 1084, "errors": []}
+fx_eevee540 {"returncode": 0, "mean_s_per_frame": 1.068, "load_s": 0.134, "vram_delta_mib": 1231, "errors": []}
+fx_eevee1080 {"returncode": 0, "mean_s_per_frame": 1.375, "load_s": 0.111, "vram_delta_mib": 1613, "errors": []}
+fx_optix1080 {"returncode": 0, "mean_s_per_frame": 12.948, "load_s": 0.608, "vram_delta_mib": 1262, "errors": []}
+seq_dash_eevee1080 {"returncode": 0, "mean_s_per_frame": 0.394, "load_s": 0.001, "vram_delta_mib": 1533, "errors": []}
+seq_dash_optix1080 {"returncode": 0, "mean_s_per_frame": 7.653, "load_s": 0.627, "vram_delta_mib": 2422, "errors": []}

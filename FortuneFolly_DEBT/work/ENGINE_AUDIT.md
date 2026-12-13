@@ -46,6 +46,23 @@ Engine lain di repo: branch lama `claude/new-session-cglb6w` berisi Ricks Clips 
 7. **Tool kit:** `render_queue.py` harus dijalankan tanpa `python -I` (impor `common` dari folder skrip). Smoke scene berhasil dibuat di Blender 5.3.1; render smoke dihentikan atas permintaan Farhan sebelum selesai → belum ada bukti PNG.
 8. **Bug terbuka engine:** batang hitam tipis lepas di depan kaki saat jongkok (klip land, L03).
 
+## 3b. Bukti dari laptop (2026-12-13)
+Host: laptop Farhan, Windows 11, Blender 5.3.0 (build 2026-11-10, hash 02f0899d78e3) di `C:/Program Files/Blender Foundation/Blender 5.3/blender.exe`, terhubung lewat Blender MCP. `config/local.json` sudah diarahkan ke sini.
+| Hal | Temuan laptop | Bukti |
+|---|---|---|
+| Versi Blender | **5.3.0** (cloud: 5.3.1). Beda patch | `tools/probe.py` rc 0 |
+| GPU | RTX 4050 Laptop 6 GB, driver 617.71; viewport Vulkan di RTX 4050; Cycles melihat OPTIX + CUDA | probe, `nvidia-smi`, `gpu.platform`, log `GPU_DEVICES` |
+| Grease Pencil | GP v3 (`bpy.data.grease_pencils`, tipe objek `GREASEPENCIL`) | MCP |
+| Engine jalan di laptop | `rig_anim.py rig_34_v2.json clips/punch.py` → rc 0, 8.3 dtk, 12 PNG + .blend + meta. `punch_meta.json` **identik**; PNG tidak byte-identik tapi selisih piksel <0.02% (hanya tepi anti-alias, maks 56/255) | `work/bench/engine_repro/punch_abs/`, `work/bench/pixdiff.py` |
+| Rig di file engine (dibuka via MCP, salinan laptop) | Armature `rig` 22 tulang (`hips`, 3 segmen per kaki, `torso`, 3 segmen per lengan, `coat_back/front`, `collar_back/front`, `head`, `hair_back/front`, `scarf_tail`); 22 objek GP, semua parent ke tulang; layer `use_lights=False`; action berslot (`rigAction`); 24 fps, EEVEE, Standard, film transparan | MCP + `look` (kamera & 6 frame gerak) |
+| Dependensi Python | Blender Python 3.13.13: numpy ada, **shapely & PIL tidak ada**. Python sistem: PIL + numpy ada, **shapely tidak ada** → `L01_character_design/char_geo.py` (generator karakter) **tidak bisa jalan di laptop** sampai shapely dipasang. Rig/animasi/render tidak butuh shapely | MCP, `python -c` |
+| Bug baru | `rig_anim.py` dengan `out_dir` **relatif** di Windows: .blend + meta tersimpan, tapi **12 PNG tidak tertulis** dan tanpa error (path render relatif ditafsirkan Blender beda dari `os.path`). Dengan path absolut, normal. Engine tidak diubah. Solusi: selalu pakai path absolut, atau perbaikan kecil di engine dengan izin | `work/bench/engine_repro/log.txt` vs `log_abs.txt` |
+| Kamera engine | Ortho persegi 768×768. Dirender 16:9 → kepala & kaki terpotong | `work/bench/out/gp_closeup_optix1080/` |
+| Hal untuk dicek Farhan | Tanda putih kecil berbentuk "x" di atas kepala karakter, terlihat di semua render. Desain atau artefak? | render bench & `look` |
+| Benchmark GPU | Lihat `GPU_BENCHMARK_RESULTS.md`. Ringkas: EEVEE 1080p 0.35 dtk/frame (GP) – 1.8 dtk (stres kota); Cycles OptiX 7.5–18 dtk; untuk GP murni EEVEE = Cycles piksel per piksel | `work/bench/results.json` |
+
+Status kesenjangan §3 poin 6–7 diperbarui: GPU kini terverifikasi; benchmark EEVEE/Cycles sudah ada (diagnostik). Smoke render kit (`render_queue.py`) masih belum dijalankan; benchmark memakai skrip sendiri dengan logika setara `render_in_blender.py`.
+
 ## 4. Yang perlu diputuskan Farhan
 - Engine untuk DEBT: pakai engine Grease Pencil karakter-tes (perlu dibangun: wajah, prop, dunia, kamera, multi-sudut), atau engine lain?
 - FPS: 24 on 2s (gaya engine) atau 30 (kit)?

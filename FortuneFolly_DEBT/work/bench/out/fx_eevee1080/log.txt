@@ -1,0 +1,45 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+LOAD_SECONDS 0.113 ENGINE BLENDER_EEVEE
+00:04.234  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\out\fx_eevee1080\v001\000003.png'
+FRAME 3 SECONDS 2.055
+00:05.563  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\out\fx_eevee1080\v001\000012.png'
+FRAME 12 SECONDS 1.324
+00:06.969  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\out\fx_eevee1080\v001\000024.png'
+FRAME 24 SECONDS 1.409
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2611 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2602 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2608 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2609 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2607 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2612 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2593 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2601 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2598 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2607 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2615 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2599 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2618 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2604 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2599 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2612 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2610 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2603 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2605 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2606 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2621 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2607 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2608 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2604 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2610 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2600 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2605 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2607 / 2048)
+Error: Shadow buffer full, may result in missing shadows and lower performance. (2601 / 2048)
+
+Blender quit
+C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\bench_scene.py:40: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\bench\bench_scene.py:90: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  fog = bpy.context.object; fm = bpy.data.materials.new('fog'); fm.use_nodes = True

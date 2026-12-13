@@ -1,3 +1,6 @@
 *.blend1
 __pycache__/
 karakter-tes-lengkap.zip
+
+# Diagnostic benchmark renders (large; reproducible with work/bench/run_bench.py)
+FortuneFolly_DEBT/work/bench/out/*/v001/

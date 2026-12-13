@@ -1,6 +1,14 @@
-# G04 — Karakter & gerak: Oliver + roster H-9 (draf revisi 2, MENUNGGU PERSETUJUAN Farhan)
+# G04 — Karakter & gerak: Oliver + roster H-9 (draf revisi 3, MENUNGGU PERSETUJUAN Farhan)
 
 Tanggal: 2026-12-13. Host: laptop Farhan, Blender 5.3.0, EEVEE. Semua dibuat dengan engine Grease Pencil yang ada; **engine tidak diubah** (`char_geo.py`, `rig_anim.py`, `gp_lib.py`, dicek validator).
+
+## REVISI 3 — shading gaya C: cel shade lebar + rim light senja (2026-12-13, Farhan: "characternya kurang apa ya, bersinar atau shade gitu kaya miko if" → tes A/B/C → "C LOCK")
+Bukti tes: `test_shade/banding_ABC.png` (Oliver di set lobi G05, kamera OP004, gambar 1/45/75; A flat, B cel+rim tipis, C backlight senja).
+- `oliver_geo.py` meng-override `part()` (L01 `char_geo.py` tetap tidak diubah): bayangan bentuk = poligon dikurangi salinannya yang digeser ke arah lampu (lebar 0.24, batas 0.7× ukuran bagian), rim = irisan 0.04 di sisi lampu, warna `#FFB46A` 90%.
+- Rim hanya di siluet luar (`finish_rim`): dibuang bila tepat di luar tepinya (ke arah lampu) ada bagian lain — tidak ada lagi garis oranye di tengah kaki/lipatan jas.
+- Arah lampu default (0.85, 0.55) = belakang-kanan atas (lobi & viaduk senja). Per lokasi: `OLIVER_LIGHT="lx,lz" python oliver_geo.py rig ...`.
+- Semua klip, lembar desain, ekspresi dirender ulang dengan `run_g04.sh`; gerak (klip) tidak berubah.
+- Konsekuensi: G04 dibuka ulang; preview lobi G05 dirender ulang dengan Oliver gaya C.
 
 ## REVISI 2 — pass prinsip animasi + rambut (2026-12-13, Farhan: "masih jelekk animasinya" -> "Semuanya, perbaiki semua"; contoh kaget+jalan disetujui "ok")
 Diagnosis dari lembar kontak: pose banyak yang beku kaku (gravity_hold gambar 12–39 hampir identik), tanpa antisipasi/overshoot/settle, jalan datar.

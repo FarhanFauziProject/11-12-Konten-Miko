@@ -142,6 +142,12 @@
    "in_git": false
   },
   {
+   "file": "work/g05/blend/G05_lobby_master_v003.blend",
+   "bytes": 113219038,
+   "sha256": "4bfbb1f1271726f73a407947715b9f9dea0e66e1705cb17b9fa9b00b55e09193",
+   "in_git": false
+  },
+  {
    "file": "work/g05/blend/G05_viaduk_master_v001.blend",
    "bytes": 51221328,
    "sha256": "5cf9cd1d0bd7ea762e7d1ae6d3e5211d9e6346dbb31098343cd1c0074d10b2ef",

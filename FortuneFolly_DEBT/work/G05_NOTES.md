@@ -10,6 +10,9 @@ Cakupan sesuai keputusan Farhan: peta dunia semua lokasi (`G05_WORLD_BIBLE.md`),
 | OP004–008 | Lobby | The Bank Hall (Veterock) | Oliver 2D (klip pickup_mop) di set, bayangan kontak beranimasi, lampu senja belakang + isian lavender, DoF f/1.8, kabut tipis (skill hd-2d-style) |
 | OP006 | Back office | office_interior (Cedric_Grimault) | skala inci→meter, 5.198 objek digabung jadi 1, monitor hero + layar log `EMERGENCY TRANSFER — CLAUSE 7.4 — TARGET: STAFF 0417 / OLIVER` (teks persis dari naskah), operator di luar frame |
 
+## Pembaruan: Oliver gaya shading C (ikut G04 revisi 3)
+Setelah Farhan mengunci gaya C ("C LOCK"), Oliver di master lobi ditukar dengan versi G04 revisi 3 (`g05/swap_oliver.py`: data GP diganti di tempat, 23/23 objek termasuk salinan bayangan) → **`G05_lobby_master_v003.blend`**. Preview OP004 f001/f045/f075 dan lembar kontak dirender ulang dari v003 (GPU, ±9 dtk/frame). Rim senja oranye di sisi belakang-kanan cocok dengan lampu kunci lobi. Perbandingan A/B/C: `test_shade/banding_ABC.png`.
+
 ## Temuan teknis
 - **Grease Pencil tidak memberi bayangan di EEVEE**, juga lewat plane berisi PNG alpha (bayangan transparan dari image sequence tidak keluar). Solusi: salinan Oliver (data GP & aksi yang sama) diberi Tint hitam + Opacity 0.6 lalu "direbahkan" ke lantai dengan matriks proyeksi arah lampu (`matrix_parent_inverse`). Bayangan ikut animasi. Syarat: lampu kunci dari depan/belakang (karakter itu kartu datar; lampu dari samping membuat bayangan jadi garis).
 - Volume di world membuat render hitam total di set besar (viaduk) → kabut dipindah ke compositing (belum dikerjakan).
@@ -32,4 +35,4 @@ Zip/glTF Sketchfab (total ±200 MB, satu zip 96 MB) dan master `.blend` (28–11
 - Preview = still per lokasi + 3 frame lobi; belum klip gerak kamera.
 
 ## Validator
-`python work/g05/validate_g05.py` → cek G00–G04 tak berubah, world bible, manifest & lisensi, kredit, reproduksi tekstur byte-per-byte, teks on-screen = naskah, preview 1080p tidak polos, Oliver bergerak di set, hash master (bila ada lokal), gitignore.
+`python work/g05/validate_g05.py` → cek G00–G03 tak berubah (G04 dibuka ulang untuk revisi 3 → dicatat, bukan gagal), world bible, manifest & lisensi, kredit, reproduksi tekstur byte-per-byte, teks on-screen = naskah, preview 1080p tidak polos, Oliver bergerak di set, hash master (bila ada lokal), gitignore.

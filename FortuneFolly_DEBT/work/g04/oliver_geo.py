@@ -56,6 +56,84 @@ class View(_View):
         t = t * t * (3 - 2 * t)
         s = 1 + (HS - 1) * t
         return _View.pr(self, (x * s, y * s, NZ + (z - NZ) * s - NECK_DROP * t))
+
+    # ===== REVISI 3 (2026-12-13, gaya C dikunci Farhan): cel shade lebar + rim light senja =====
+    # Bayangan bentuk = poligon dikurangi salinannya yang digeser ke arah lampu; rim = irisan tipis di sisi lampu,
+    # dipotong ke siluet luar (lihat finish_rim). Arah lampu bisa diganti per lokasi: env OLIVER_LIGHT="lx,lz".
+    def part(self, pts, mat, k=0.2, hl=True, r=cg.R_PART, clip=None, sil=True, cast=None, dmax=0.03):
+        if not pts or len(pts) < 3:
+            return None
+        g = Polygon(pts).buffer(0)
+        if clip is not None:
+            g = g.intersection(clip)
+        out = []
+        self._pid = getattr(self, '_pid', 0) + 1
+        lx, lz = LIGHT
+        for poly in polys_of(g):
+            if poly.area < 1e-6:
+                continue
+            base, sh, hi = cg.P[mat]
+            i0 = len(self.ops)
+            self.fill(list(poly.exterior.coords), base)
+            x0, z0, x1, z1 = poly.bounds
+            d = max(0.008, min(SHD_D * (dmax / 0.03) ** 0.5, SHD_K * min(x1 - x0, z1 - z0)))
+            shade = poly.difference(translate(poly, lx * d, lz * d))
+            if cast is not None:
+                shade = shade.union(poly.intersection(cast))
+            for q in polys_of(shade):
+                if q.area > 2e-7:
+                    self.fill(list(q.exterior.coords), sh)
+            rw = min(RIM_W, 0.3 * min(x1 - x0, z1 - z0))
+            rim = poly.difference(translate(poly, -lx * rw, -lz * rw))
+            rc = _mix(hi or base, RIM_COL, RIM_MIX)
+            for q in polys_of(rim):
+                if q.area > 2e-7:
+                    self.fill(list(q.exterior.coords), rc)
+                    self.ops[-1]['_rim'] = rw
+            self.line(list(poly.exterior.coords), r, INK, cyc=True)
+            for op in self.ops[i0:]:
+                op['_pid'] = self._pid
+            if sil:
+                self.sil.append(poly)
+                self.gsil.setdefault(self.g, []).append(poly)
+            out.append(poly)
+        return unary_union(out) if out else None
+
+
+LIGHT = tuple(float(a) for a in os.environ.get('OLIVER_LIGHT', '0.85,0.55').split(','))
+LIGHT = (LIGHT[0] / math.hypot(*LIGHT), LIGHT[1] / math.hypot(*LIGHT))
+SHD_D, SHD_K = 0.24, 0.7          # lebar bayangan bentuk (satuan karakter), batas relatif ukuran bagian
+RIM_W, RIM_COL, RIM_MIX = 0.04, "#FFB46A", 0.9   # rim senja
+
+
+def _mix(c1, c2, t):
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+def finish_rim(v, gap=0.004):
+    """Rim hanya di siluet luar: bagian rim dibuang bila tepat di luar tepinya (ke arah lampu) ada bagian lain."""
+    lx, lz = LIGHT
+    fills = [(op.get('_pid'), Polygon(op['pts']).buffer(0)) for op in v.ops if op['t'] == 'fill' and len(op['pts']) >= 3]
+    new = []
+    for op in v.ops:
+        if op.get('_rim'):
+            pid, s_ = op['_pid'], op['_rim'] + gap
+            rim = Polygon(op['pts']).buffer(0)
+            out = translate(rim, lx * s_, lz * s_)
+            others = unary_union([p for q, p in fills if q != pid and p.is_valid and p.intersects(out)])
+            g = rim.difference(translate(out.intersection(others), -lx * s_, -lz * s_).buffer(gap)) if not others.is_empty else rim
+            for q in polys_of(g):
+                if q.area > 2e-7:
+                    new.append({'t': 'fill', 'pts': [[round(x, 5), round(z, 5)] for x, z in q.exterior.coords],
+                                'col': op['col'], 'g': op['g']})
+            continue
+        new.append({k: val for k, val in op.items() if not k.startswith('_')})
+    v.ops = new
+    return v
+
+
 BROW = "#3A2820"
 PEN = "#2F5FA8"
 
@@ -566,7 +644,7 @@ def draw_view(name, th, per_group=False, expr=None, band=True, head_only=False):
             v.part(pts, 'o_hair', k=0.3, dmax=0.008, sil=False)
 
     v.outline()
-    return v
+    return finish_rim(v)
 
 
 PIVOTS = None

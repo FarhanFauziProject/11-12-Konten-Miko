@@ -15,6 +15,9 @@ from gp_lib import Canvas, setup_scene
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 src, clip_path, outdir = argv[0], argv[1], argv[2]
+# Path absolut: path render relatif di Blender tidak ditafsirkan sama dengan os.path
+# (di Windows PNG pernah tidak tersimpan tanpa error).
+src, clip_path, outdir = (os.path.abspath(x) for x in (src, clip_path, outdir))
 os.makedirs(outdir, exist_ok=True)
 R = json.load(open(src))
 CLIP = runpy.run_path(clip_path)['CLIP']
@@ -217,6 +220,9 @@ for d in range(N):
     sc.frame_set(1 + 2 * d)
     sc.render.filepath = os.path.join(outdir, f"{NAME}_{d:02d}.png")
     bpy.ops.render.render(write_still=True)
+    png = sc.render.filepath
+    if not os.path.isfile(png) or os.path.getsize(png) == 0:
+        raise RuntimeError(f"PNG tidak tersimpan: {png}")
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(outdir, f'{NAME}.blend'))
 px_per_unit = RES / ORTHO * S   # px per satuan karakter
 meta = {'clip': NAME, 'n': N, 'fps': 12, 'loop': loop, 'events': {str(k): v for k, v in CLIP.get('events', {}).items()},

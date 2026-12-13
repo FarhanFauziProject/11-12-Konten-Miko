@@ -1,3 +1,42 @@
 {
-  "gates": {}
+  "gates": {
+    "G00": {
+      "approved_by": "Farhan",
+      "note": "G00 engine audit approved 2026-12-13. Antenna mark = design. Smoke test render_queue run once. FPS 24 on 2s, EEVEE preview+final, shadow_pool 2048. shapely installed; rig_anim.py fix (abspath + hard error) outside kit root, see ENGINE_AUDIT 3c.",
+      "utc": "2026-12-13T00:28:36.284973+00:00",
+      "files": {
+        "work/ENGINE_AUDIT.md": "eee4d6e36f0458154716b00b220742c3cfdabb44f18d4a9d76502390b73f51ec",
+        "work/GPU_BENCHMARK_RESULTS.md": "67b955d879aea956d8e75dd677980607208d3d0d4c2604219520b86514d7576c",
+        "work/bench/results.json": "8ee919158cb494d9a0148ac5dfd734b5eb06f800df39d5d2a65ad673b784514b",
+        "work/DECISIONS_2026-12-13.md": "100f68ef6ecca094fd6a4bbba0b4e884317148364a3162bf99f742db4caa6cb4",
+        "config/local.json": "2dbb3ffd745eecff6e73074e795153ae2d607da6f4a1d0367d9e233a9942be4b",
+        "config/render_profiles.json": "337e709645c32145d6571762acf6a17ab28c245ce370faa9c28ea51b57faeb1d",
+        "tools/render_in_blender.py": "aa039ae4f2c7db599ad39bfe466658b42284145f2acf7d16cd6ad234b5b19462",
+        "work/smoke_render/v001/preview/render.log": "122a571218ebc6cf722778e6f076ad6f301fe8561f4a85f15b58f8fa94f1676a",
+        "work/smoke_render/v001/preview/inputs.json": "4595b0b1ded78bce12667572d4b8017faca4497f75f9a7550c9031753f97e0d7"
+      }
+    },
+    "G01": {
+      "approved_by": "Farhan",
+      "note": "G01 finance research approved 2026-12-13. Unverified C08, C12b, C46 not used. Open-question answers recorded in G01 doc and DECISIONS.",
+      "utc": "2026-12-13T00:28:37.574659+00:00",
+      "files": {
+        "work/G01_FINANCE_RESEARCH.md": "c30e0acb9653b7436f1ef6168276691de7b8f6f30d1741ea8f4bc427f70fb296",
+        "work/DECISIONS_2026-12-13.md": "100f68ef6ecca094fd6a4bbba0b4e884317148364a3162bf99f742db4caa6cb4"
+      }
+    },
+    "G02": {
+      "approved_by": "Farhan",
+      "note": "Treatment A selected 2026-12-13 with revisions: Ledger motive = move failing hero loan to new debtor so it books performing and stays pledgeable; default threat = frozen city services, bank funding cut, social-media run, large business deposits at risk (small depositors safe); T cap seeded in S05.",
+      "utc": "2026-12-13T00:28:37.992542+00:00",
+      "files": {
+        "work/G02_TREATMENT_COMPARE.md": "de90c192d19924b7fbf0eca02eddf761d1bdcd4a9c37eb98667500c18ec9631c",
+        "work/DECISIONS_2026-12-13.md": "100f68ef6ecca094fd6a4bbba0b4e884317148364a3162bf99f742db4caa6cb4",
+        "story/TREATMENTS.md": "3ebafdcfdc045f96749a64701537d5fed2c996670036b1d261d28a13e5616e15",
+        "story/STORY_BIBLE.md": "92867f01fde8e2a19d75c9a818ade7cc24ee4b30b3f0ab85804f092cea839c04",
+        "story/WORLD_RULES.md": "9c2f6fa2a556df227bbfda7bcd9b44cae45bb95286543695978457b972622cd9",
+        "story/BEAT_TIMELINE.json": "0d24cf1dd09837e270d6ba17a5500be6facde429d5e68f97336da0fb190bd9fa"
+      }
+    }
+  }
 }

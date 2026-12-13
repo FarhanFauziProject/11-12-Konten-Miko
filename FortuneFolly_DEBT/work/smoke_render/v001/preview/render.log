@@ -1,0 +1,13 @@
+00:03.235  blend            | Read blend: "C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\smoke.blend"
+BlenderMCP addon registered
+SHADOW_POOL 2048
+00:04.656  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\smoke_render\v001\preview\000001.partial.png'
+FRAME 1 SECONDS 1.401
+00:05.000  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\smoke_render\v001\preview\000002.partial.png'
+FRAME 2 SECONDS 0.338
+00:05.328  render           | Saved: 'C:\Users\fauzi\11-12-konten-miko\FortuneFolly_DEBT\work\smoke_render\v001\preview\000003.partial.png'
+FRAME 3 SECONDS 0.327
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

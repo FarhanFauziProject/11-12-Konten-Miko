@@ -1,5 +1,5 @@
 {
-  "fps": 30,
+  "fps": 24,
   "events": [
     {
       "shot": "OP003",
@@ -16,15 +16,24 @@
       "shot": "OP007",
       "event": "gravity_anomaly",
       "local_frames": {
+        "paper_lift": 9,
+        "keys_lift": 21,
+        "coffee_lift": 33,
+        "oliver_gaze": 37,
+        "nearby_customer_reacts": 45,
+        "heavier_prop_shift": 57
+      },
+      "seed": 102,
+      "note": "Draft beats; actual timing validated visually.",
+      "local_frames_30fps_original": {
         "paper_lift": 12,
         "keys_lift": 27,
         "coffee_lift": 42,
         "oliver_gaze": 48,
         "nearby_customer_reacts": 57,
         "heavier_prop_shift": 72
-      },
-      "seed": 102,
-      "note": "Draft beats; actual timing validated visually."
+      }
     }
-  ]
+  ],
+  "timing_note": "Dikonversi dari 30 fps (x0.8) lalu dibulatkan ke frame ganjil terdekat (gambar berganti on 2s: 1,3,5,...). Validasi visual tetap wajib."
 }

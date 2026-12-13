@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "config/smoke_jobs.json": "eb2f9e64933d4a521d9bdc23e9a2408ae82b0cded3c2c953f3e185e1cc4c257a",
+    "config/render_profiles.json": "337e709645c32145d6571762acf6a17ab28c245ce370faa9c28ea51b57faeb1d",
+    "tools/render_in_blender.py": "aa039ae4f2c7db599ad39bfe466658b42284145f2acf7d16cd6ad234b5b19462",
+    "tools/common.py": "1355ffcabcd0109dae434c4046bdd516d37285f71f09c501ab2f5bdc8f353266",
+    "work/smoke.blend": "784d41393ccd11375dc30f7959567b50250d0ea29c208f68c4e5e9f236ef1ffa"
+  },
+  "job": {
+    "id": "SMOKE",
+    "blend": "work/smoke.blend",
+    "start": 1,
+    "end": 3,
+    "output": "work/smoke_render/v001",
+    "dependencies": []
+  },
+  "profile": {
+    "engine": "EEVEE",
+    "width": 960,
+    "height": 540,
+    "fps": 24,
+    "samples": 32,
+    "shadow_pool_size": "2048"
+  }
+}

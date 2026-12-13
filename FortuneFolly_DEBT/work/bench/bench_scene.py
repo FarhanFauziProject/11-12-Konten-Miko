@@ -9,7 +9,7 @@ from pathlib import Path
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:]
-scene_kind, profile, out_dir, frames_arg = argv
+scene_kind, profile, out_dir, frames_arg = argv[:4]
 ENGINE_BLEND = Path(__file__).resolve().parents[3] / 'L03_motion/frames/punch/punch.blend'
 
 def parse_frames(a):
@@ -127,6 +127,8 @@ P = {
 if P['engine'] == 'EEVEE':
     s.render.engine = 'BLENDER_EEVEE'
     s.eevee.taa_render_samples = P['samples']
+    if len(argv) > 4:  # optional shadow pool test
+        s.eevee.shadow_pool_size = argv[4]; print('SHADOW_POOL', s.eevee.shadow_pool_size, flush=True)
 else:
     try:
         s.render.engine = 'CYCLES'

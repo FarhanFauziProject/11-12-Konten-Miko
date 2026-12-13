@@ -1,4 +1,10 @@
-# G02 — Perbandingan 3 treatment (draf, belum disetujui)
+# G02 — Perbandingan 3 treatment
+
+**KEPUTUSAN Farhan 2026-12-13: Treatment A DIPILIH, dengan revisi:**
+- Motif Ledger: memindahkan pinjaman hero yang macet ke debitur baru supaya tercatat lancar dan tetap bisa dijaminkan.
+- Ancaman gagal bayar: layanan kota beku, pendanaan bank putus, rush di media sosial, simpanan besar milik bisnis berisiko (deposan kecil aman).
+- Batas aman tepat $1T (tagihan yang menembus langsung jatuh tempo), ditanam di S05.
+Detail: `DECISIONS_2026-12-13.md`.
 
 Skor 1–5, penilaian subjektif saya dari `story/TREATMENTS.md`, `STORY_BIBLE.md`, `WORLD_RULES.md`, `BEAT_TIMELINE.json`. Farhan yang memutuskan.
 

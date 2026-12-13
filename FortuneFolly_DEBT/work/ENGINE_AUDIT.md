@@ -63,7 +63,20 @@ Host: laptop Farhan, Windows 11, Blender 5.3.0 (build 2026-11-10, hash 02f0899d7
 
 Status kesenjangan §3 poin 6–7 diperbarui: GPU kini terverifikasi; benchmark EEVEE/Cycles sudah ada (diagnostik). Smoke render kit (`render_queue.py`) masih belum dijalankan; benchmark memakai skrip sendiri dengan logika setara `render_in_blender.py`.
 
-## 4. Yang perlu diputuskan Farhan
+## 3c. Smoke test kit + perbaikan setelah keputusan (2026-12-13)
+| Hal | Hasil | Bukti |
+|---|---|---|
+| `tools/smoke_scene.py` | rc 0, `work/smoke.blend` dibuat | `work/smoke_scene.log` |
+| `render_queue.py --profile preview` (dry run) | rc 0 | – |
+| `render_queue.py ... --execute` | **COMPLETE SMOKE**: 3 PNG 960×540 valid (frame 1.40 / 0.34 / 0.33 dtk), total 7.5 dtk, `SHADOW_POOL 2048` diterapkan. Dijalankan dengan `python` biasa (bukan `python -I`) | `work/smoke_render/v001/preview/` (`render.log`, `inputs.json`) |
+| `render_profiles.json` | preview & final = EEVEE 24 fps, shadow_pool_size 2048; worker `render_in_blender.py` menerapkan `shadow_pool_size` bila ada di profil | – |
+| shapely | 2.2.0 terpasang di Python sistem → `char_geo.py` kini bisa jalan di laptop | `python -c "import shapely"` |
+| `rig_anim.py` diperbaiki | Semua path argumen di-`abspath`; setelah tiap render, file PNG dicek dan `RuntimeError` kalau tidak ada/kosong. Tes dengan `out_dir` relatif: 12 PNG tersimpan, piksel identik (selisih 0) dengan run path absolut sebelumnya | `work/bench/engine_repro/punch_fix_rel/` |
+| Tanda "x" di kepala | Dikonfirmasi Farhan: 2 helai antena, sesuai desain | `DECISIONS_2026-12-13.md` |
+
+Status: **G00 DISETUJUI Farhan 2026-12-13.** Keputusan di `DECISIONS_2026-12-13.md`.
+
+## 4. Yang perlu diputuskan Farhan (sudah diputuskan 2026-12-13, lihat DECISIONS)
 - Engine untuk DEBT: pakai engine Grease Pencil karakter-tes (perlu dibangun: wajah, prop, dunia, kamera, multi-sudut), atau engine lain?
 - FPS: 24 on 2s (gaya engine) atau 30 (kit)?
 - Host produksi: sesi cloud (CPU, lambat) atau laptop (GPU)?

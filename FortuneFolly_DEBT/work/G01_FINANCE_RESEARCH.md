@@ -1,6 +1,6 @@
-# G01 — Riset fakta keuangan (draf, menunggu persetujuan Farhan)
+# G01 — Riset fakta keuangan (DISETUJUI Farhan 2026-12-13)
 
-> **STATUS: G01 — draf, menunggu persetujuan Farhan.** Dokumen ini belum disetujui. Tidak ada keputusan cerita yang diambil di sini.
+> **STATUS: G01 DISETUJUI Farhan 2026-12-13.** Klaim C08, C12b, C46 (tidak terverifikasi) **tidak dipakai**. Jawaban pertanyaan terbuka ada di bagian paling bawah dan di `DECISIONS_2026-12-13.md`.
 
 - Tanggal akses semua sumber: **2026-12-13**
 - Konteks yang dibaca: `story/FINANCE_RESEARCH.md`, `WORLD_RULES.md`, `TREATMENTS.md`, `STORY_BIBLE.md`, `BEAT_TIMELINE.json`, `work/G02_TREATMENT_COMPARE.md` (treatment A direkomendasikan, belum disetujui).
@@ -170,3 +170,12 @@ Bagian yang **didukung** sumber: utang = aset bank (C01), risiko konsentrasi (C1
 5. **Pengawas independen:** mau dimodelkan longgar dari peran receiver/penjamin (C41) atau dibuat sepenuhnya fiktif dan abstrak?
 6. **Detail teknis di layar:** apakah angka batas 15%/25% (C12, C14) boleh muncul sebagai teks dokumen di S07/S10, atau cukup visual "MELEBIHI BATAS" tanpa angka?
 7. **Kutipan resmi yang belum terbuka:** perlukah saya coba lagi eCFR (C12b) dan investor.gov (C08) dari jaringan lain sebelum G03, atau cukup Cornell LII + CFPB?
+
+## Jawaban Farhan (2026-12-13)
+1. Kota fiktif yang memakai dolar, tanpa nama lembaga nyata (FDIC/OCC/Basel tidak disebut di layar; dipakai hanya sebagai rujukan analogi).
+2. Bunga dihitung harian, dikapitalisasi bulanan.
+3. Batas aman tepat $1T. Tagihan yang menembus batas langsung jatuh tempo. Ditanam di S05.
+4. Deposan kecil aman. Yang berisiko: simpanan besar milik bisnis.
+5. Pengawas fiktif dan abstrak.
+6. Di layar cukup "OVER LIMIT", tanpa angka 15%/25%.
+7. Cornell LII + CFPB cukup.

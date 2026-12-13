@@ -1,0 +1,13 @@
+{
+  "profile": {
+    "engine": "EEVEE",
+    "width": 960,
+    "height": 540,
+    "fps": 24,
+    "samples": 32,
+    "shadow_pool_size": "2048"
+  },
+  "out": "C:\\Users\\fauzi\\11-12-konten-miko\\FortuneFolly_DEBT\\work\\smoke_render\\v001\\preview",
+  "start": 1,
+  "end": 3
+}

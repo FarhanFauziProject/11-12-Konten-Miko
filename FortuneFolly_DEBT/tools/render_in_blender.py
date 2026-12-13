@@ -9,6 +9,7 @@ if p['engine']=='EEVEE':
  ids=[x.identifier for x in s.render.bl_rna.properties['engine'].enum_items]
  s.render.engine='BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in ids else 'BLENDER_EEVEE'
  if hasattr(s,'eevee') and hasattr(s.eevee,'taa_render_samples'):s.eevee.taa_render_samples=p['samples']
+ if 'shadow_pool_size' in p:s.eevee.shadow_pool_size=p['shadow_pool_size'];print('SHADOW_POOL',s.eevee.shadow_pool_size,flush=True)
 elif p['engine']=='CYCLES':
  s.render.engine='CYCLES';s.cycles.samples=p['samples'];s.cycles.use_denoising=True
  prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type=p['device'];prefs.refresh_devices() if hasattr(prefs,'refresh_devices') else prefs.get_devices()

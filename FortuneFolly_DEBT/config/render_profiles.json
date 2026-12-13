@@ -3,15 +3,16 @@
     "engine": "EEVEE",
     "width": 960,
     "height": 540,
-    "fps": 30,
-    "samples": 32
+    "fps": 24,
+    "samples": 32,
+    "shadow_pool_size": "2048"
   },
   "final": {
-    "engine": "CYCLES",
-    "device": "OPTIX",
+    "engine": "EEVEE",
     "width": 1920,
     "height": 1080,
-    "fps": 30,
-    "samples": 64
+    "fps": 24,
+    "samples": 64,
+    "shadow_pool_size": "2048"
   }
 }

@@ -1,4 +1,4 @@
-# Opening animatic draft — 900 frames @ 30 fps
+# Opening animatic draft — 720 frames @ 24 fps (animation on 2s)
 
 ## OP001 | 00–04s | City rail viaduct
 Camera: wide 28mm, slow push.

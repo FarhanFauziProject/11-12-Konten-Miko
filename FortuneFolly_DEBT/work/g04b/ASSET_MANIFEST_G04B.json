@@ -1,0 +1,134 @@
+{
+ "gate": "G04b",
+ "note": "Pemeran pendukung Victoria, Ledger, June, Nell. Dibuat dari kode (cast_geo.py) di atas mesin L01 + gaya C G04; tanpa aset pihak ketiga.",
+ "third_party_assets": [],
+ "engine_unchanged": [
+  "L01_character_design/char_geo.py",
+  "L03_motion/rig_anim.py",
+  "tools/gp_lib.py",
+  "tools/gp_from_json.py",
+  "FortuneFolly_DEBT/work/g04/oliver_geo.py"
+ ],
+ "files": [
+  {
+   "path": "work/g04b/cast_geo.py",
+   "sha256": "20ebdb478231f7df6346902a0a017dec54ffcb64683f5c86153894d786e11742"
+  },
+  {
+   "path": "work/g04b/out/june_expr.json",
+   "sha256": "38fb7f2a82fda45479f741761cfeb52111c501d74b8e41e26bcaee1bc3d658b6"
+  },
+  {
+   "path": "work/g04b/out/june_rig_40.json",
+   "sha256": "ebaab2b4b51ee11219fae9b492386deee434bca11a9fef39e915f62a7c4e0e3c"
+  },
+  {
+   "path": "work/g04b/out/june_rig_90.json",
+   "sha256": "450b1a28a18e101d8342d5a4e163666d46e0103d3260c2d292583d19715bc9f7"
+  },
+  {
+   "path": "work/g04b/out/june_views.json",
+   "sha256": "8b3fb331c495d8fe56f516b73251303e854f6850323844db90463f4bd56742bd"
+  },
+  {
+   "path": "work/g04b/out/ledger_expr.json",
+   "sha256": "caaec699c55a48da31d02631d8f1565368c81a799bc7c3f883ea646ffcbaea2d"
+  },
+  {
+   "path": "work/g04b/out/ledger_rig_40.json",
+   "sha256": "95b7f72224e42c4f15d1c36af30c1b88d283fe16be1bf26d320e3da6f73b47a3"
+  },
+  {
+   "path": "work/g04b/out/ledger_rig_90.json",
+   "sha256": "b45bfc2a67079597e1c7f03a43dd1c2f960e1de22ebe1570905d52487b975fa1"
+  },
+  {
+   "path": "work/g04b/out/ledger_views.json",
+   "sha256": "b147beaa662c8bbbe47988c209b15845a46b91962b5a1f3ae325a2a7ed7d5ac8"
+  },
+  {
+   "path": "work/g04b/out/lineup.json",
+   "sha256": "e368b036459dfa0840c01bb888f72a5f606b6c0c1fec2c62b6d07a7086150474"
+  },
+  {
+   "path": "work/g04b/out/nell_expr.json",
+   "sha256": "561bf6a9bdacdbdae3dc3dfcc066a55b44cdfeddbedeb57cdef82874fca60373"
+  },
+  {
+   "path": "work/g04b/out/nell_rig_40.json",
+   "sha256": "29fe430d6c119382754a6006205b0f9dcb779cff8ec9457e613c9604264f7a10"
+  },
+  {
+   "path": "work/g04b/out/nell_rig_90.json",
+   "sha256": "014545510a50c794a31809685ab21849c5cae91fcb2a607cd5c05bdfbb05f015"
+  },
+  {
+   "path": "work/g04b/out/nell_views.json",
+   "sha256": "0cc4f2699fb546aff5863594c77fef9c8766761bcc8e9788dc07f893a73af98b"
+  },
+  {
+   "path": "work/g04b/out/rev_june/walk_side.mp4",
+   "sha256": "a25e353dd2f82b34f47e609874838ea59719c825d4ffc9648ec7ee9a29eeffcd"
+  },
+  {
+   "path": "work/g04b/out/rev_ledger/walk_side.mp4",
+   "sha256": "6aa44d45850877da5e8d1eb1d53e8f03399045f7d9eaa7754dcb24c65f767584"
+  },
+  {
+   "path": "work/g04b/out/rev_nell/walk_side.mp4",
+   "sha256": "448b38fdef1f7cd358ec0682f2e8bb4bdff4b8cf6afe5939b1165dcd62e433ba"
+  },
+  {
+   "path": "work/g04b/out/rev_victoria/walk_side.mp4",
+   "sha256": "1f883c3739eecadc410249cee19b4eee7c89eb0693355bea9dc9b840f4e1db39"
+  },
+  {
+   "path": "work/g04b/out/victoria_expr.json",
+   "sha256": "a3421c667ac29a4f7d431f685ae18132e2ee9b2fa520586f3c4f07cbbae51c91"
+  },
+  {
+   "path": "work/g04b/out/victoria_rig_40.json",
+   "sha256": "7d6ba003faa797c9dd043b8f9e3f5db2dc5dd02343081ee9fec6cb44c2716033"
+  },
+  {
+   "path": "work/g04b/out/victoria_rig_90.json",
+   "sha256": "f6e97aa9e728cb714a41c8b34a43da1ee6ec6b64b6b7ca99f891b24e4980691d"
+  },
+  {
+   "path": "work/g04b/out/victoria_views.json",
+   "sha256": "af9ad447d513c25b939bad7d88a94915ae57d54f42600d1b35a4283d1c9f3ba0"
+  },
+  {
+   "path": "work/g04b/review/G04b_barisan_pemeran.png",
+   "sha256": "f66097c1799b50a160ddbdba7847e3213a82af09a610324bdd8460cdec91ff62"
+  },
+  {
+   "path": "work/g04b/review/G04b_june_lembar_desain.png",
+   "sha256": "163f561972ea0f5ad65e142374f264e36434ca5f8aead9772ed591e8f661a1fa"
+  },
+  {
+   "path": "work/g04b/review/G04b_ledger_lembar_desain.png",
+   "sha256": "da838f522fdf14c4f7c46ab510bcc55933bc7149d7377d5e55a128ed1d9d3572"
+  },
+  {
+   "path": "work/g04b/review/G04b_nell_lembar_desain.png",
+   "sha256": "ce065dfc87619553a8cde0dff71d2b4547102973b595bee5ec86abe52a08cbe8"
+  },
+  {
+   "path": "work/g04b/review/G04b_victoria_lembar_desain.png",
+   "sha256": "8cc63f7b3290085a1b9b20662cc11a41be15067b3999955c80dcc8e417a71f8e"
+  },
+  {
+   "path": "work/g04b/run_g04b.sh",
+   "sha256": "adb00e76590eb39d4fcd5e2faf9e345a193b491e70137cd6fe4bb47c23d651b9"
+  },
+  {
+   "path": "work/g04b/sheets_g04b.py",
+   "sha256": "39ffe58b7a11c9819406d9d89bbc27484f12dacbcac56f33e30ca7ae5672405d"
+  },
+  {
+   "path": "work/g04b/validate_g04b.py",
+   "sha256": "36f884aad5de9159ed69b7fc3a647f687e08303dbe14dda02db4fa313df79bf5"
+  }
+ ]
+}

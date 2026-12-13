@@ -4,3 +4,8 @@ karakter-tes-lengkap.zip
 
 # Diagnostic benchmark renders (large; reproducible with work/bench/run_bench.py)
 FortuneFolly_DEBT/work/bench/out/*/v001/
+
+# G05: biner besar (>100 MB / berlisensi pihak ketiga) tidak di-commit; SHA256 + sumber unduhan ada di work/g05/ASSET_MANIFEST_G05.json
+FortuneFolly_DEBT/assets/models/sketchfab/
+FortuneFolly_DEBT/work/g05/blend/
+FortuneFolly_DEBT/work/_autosave_backup/

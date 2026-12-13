@@ -1,0 +1,151 @@
+{
+ "gate": "G05",
+ "policy": "hanya CC0 / CC-BY-4.0; tanpa merek/logo nyata; biner besar tidak di-commit (hash dicatat)",
+ "assets": [
+  {
+   "id": "classic_facade_01",
+   "title": "Building facade [01]",
+   "source_url": "https://sketchfab.com/3d-models/building-facade-01-42437cce649a4a3b99393a67932d1d5a",
+   "author": "Rodrik (https://sketchfab.com/rodrigosecofiastre)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "credit_line": "This work is based on \"Building facade [01]\" (https://sketchfab.com/3d-models/building-facade-01-42437cce649a4a3b99393a67932d1d5a) by Rodrik (https://sketchfab.com/rodrigosecofiastre) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "zip": "assets/models/sketchfab/classic_facade_01/classic_facade_01_gltf.zip",
+   "zip_bytes": 9728479,
+   "zip_sha256": "964a627c74edbee15b5e5851f379b62ca161f4ff038fad61f9f726f75790a9e6",
+   "gltf_sha256": "15e317dd918815528179d281a5dd8e482ec3b9a45673a8d67c5e9bb1e5a56a87",
+   "bin_sha256": "fa3e123773f1cbfd18bcbd70d82c5ed522af1ed9b3c61b6e461c1b2a3b62d699",
+   "downloaded": "2026-12-13",
+   "used_in": "eksterior bank (OP003)",
+   "usage_note": "fasad bank HALDEN CROWN + tetangga (instance); material diganti palet G05",
+   "in_git": false,
+   "reacquire": "unduh glTF dari source_url (akun Sketchfab, gratis) lalu cocokkan zip_sha256"
+  },
+  {
+   "id": "concrete_girder_bridges",
+   "title": "Concrete Girder Beam Bridges/Tunnels [Free]",
+   "source_url": "https://sketchfab.com/3d-models/concrete-girder-beam-bridgestunnels-free-1c5d6642796843c198b94124518b9f04",
+   "author": "Jotrain (https://sketchfab.com/Jotrain)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "credit_line": "This work is based on \"Concrete Girder Beam Bridges/Tunnels [Free]\" (https://sketchfab.com/3d-models/concrete-girder-beam-bridgestunnels-free-1c5d6642796843c198b94124518b9f04) by Jotrain (https://sketchfab.com/Jotrain) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "zip": "assets/models/sketchfab/concrete_girder_bridges/concrete_girder_bridges_gltf.zip",
+   "zip_bytes": 13920229,
+   "zip_sha256": "8e5912330b334faa96a17779fcf7b6717a9c809a2bf7b3461d28599bbf6dc838",
+   "gltf_sha256": "a39be661cb049f297444902741da33364c1517ef32ba40dd9238a05e1c380042",
+   "bin_sha256": "ae884f449fb9d55da76d1d61df4cb7182e584e4c5610e2d2ddd04a13dd603f2c",
+   "downloaded": "2026-12-13",
+   "used_in": "viaduk (OP001)",
+   "usage_note": "pilar + bentang beton modular, skala 0.5; satu bentang dipotong jadi patah; terowongan tidak dipakai",
+   "in_git": false,
+   "reacquire": "unduh glTF dari source_url (akun Sketchfab, gratis) lalu cocokkan zip_sha256"
+  },
+  {
+   "id": "office_interior",
+   "title": "office_interior",
+   "source_url": "https://sketchfab.com/3d-models/office-interior-faf77bafd5cd4dd080fefcfb91645d5a",
+   "author": "Cedric_Grimault (https://sketchfab.com/Cedric_Grimault)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "credit_line": "This work is based on \"office_interior\" (https://sketchfab.com/3d-models/office-interior-faf77bafd5cd4dd080fefcfb91645d5a) by Cedric_Grimault (https://sketchfab.com/Cedric_Grimault) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "zip": "assets/models/sketchfab/office_interior/office_interior_gltf.zip",
+   "zip_bytes": 19424933,
+   "zip_sha256": "c075cc68cd18e421a2b01ca0b8827e805112a5255b9227d2c3029d82a35213a7",
+   "gltf_sha256": "46df6bede3eca355d501d88572a9ccb5caac4033407a6284fe3aef5663ad717f",
+   "bin_sha256": "5dd8ddb6adcfcbdb660e73aea3eb0e34e4181192186e432bbc036ede2f0f8426",
+   "downloaded": "2026-12-13",
+   "used_in": "back office (OP006)",
+   "usage_note": "ruang log transfer; skala inci -> meter, objek digabung",
+   "in_git": false,
+   "reacquire": "unduh glTF dari source_url (akun Sketchfab, gratis) lalu cocokkan zip_sha256"
+  },
+  {
+   "id": "the_bank_hall",
+   "title": "The Bank Hall",
+   "source_url": "https://sketchfab.com/3d-models/the-bank-hall-7ff86c154ac843c48c4b0ec0149d4321",
+   "author": "Veterock (https://sketchfab.com/windofglass)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "credit_line": "This work is based on \"The Bank Hall\" (https://sketchfab.com/3d-models/the-bank-hall-7ff86c154ac843c48c4b0ec0149d4321) by Veterock (https://sketchfab.com/windofglass) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "zip": "assets/models/sketchfab/the_bank_hall/the_bank_hall_gltf.zip",
+   "zip_bytes": 96341059,
+   "zip_sha256": "a7b42b03db8f223c436ddc8239f94eb54e35a0ef89cb1884325e15eafa234746",
+   "gltf_sha256": "ac978f69b4bdb1ff0c7219cdd04be4c763168f726297c5b9cc29bf12cd4e2a9c",
+   "bin_sha256": "9e4432893c75bcc8bf7347a718037248b9b56165e867b7a2913ab2c15d5b6154",
+   "downloaded": "2026-12-13",
+   "used_in": "lobby (OP004–OP008)",
+   "usage_note": "set utama lobi; bendera nyata disembunyikan",
+   "in_git": false,
+   "reacquire": "unduh glTF dari source_url (akun Sketchfab, gratis) lalu cocokkan zip_sha256"
+  },
+  {
+   "id": "train_low_poly",
+   "title": "Train (low Poly)",
+   "source_url": "https://sketchfab.com/3d-models/train-low-poly-6a923ccf018b4f529732a0690664977e",
+   "author": "YanaBelaya (https://sketchfab.com/YanaBelaya)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "credit_line": "This work is based on \"Train (low Poly)\" (https://sketchfab.com/3d-models/train-low-poly-6a923ccf018b4f529732a0690664977e) by YanaBelaya (https://sketchfab.com/YanaBelaya) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "zip": "assets/models/sketchfab/train_low_poly/train_low_poly_gltf.zip",
+   "zip_bytes": 48525184,
+   "zip_sha256": "d966ed40b715d02228e7f3ad8f4f463160cf0e0ea51f3cf3ef22015fbc3c9b4a",
+   "gltf_sha256": "384392d0fdb20b5dd930a681427dbaa9faa6832d5b38a0da68467fefb2515b9d",
+   "bin_sha256": "1767a499d8ee017b413030699a53b03978a9d382bcbe1e2162b47b37ba3839b5",
+   "downloaded": "2026-12-13",
+   "used_in": "viaduk (OP001)",
+   "usage_note": "gerbong kereta di bentang patah; ground plane bawaan dibuang",
+   "in_git": false,
+   "reacquire": "unduh glTF dari source_url (akun Sketchfab, gratis) lalu cocokkan zip_sha256"
+  }
+ ],
+ "generated_textures": [
+  {
+   "file": "work/g05/textures/billboard_borrow_superpower.png",
+   "sha256": "6f46ee81201d9c2fc0cc5d04762c2f049529f8a0bf562d9d8dce5ba708cbbed0",
+   "license": "original (dibuat oleh make_signs.py)"
+  },
+  {
+   "file": "work/g05/textures/layar_log_transfer_op006.png",
+   "sha256": "9a23c9867b84ccd1c1ef717869bfe8a14e25c0ecd9cda0ed4bc0285a42c73449",
+   "license": "original (dibuat oleh make_signs.py)"
+  },
+  {
+   "file": "work/g05/textures/papan_nama_halden_crown.png",
+   "sha256": "2d496c748a479c11a2d63254d84e71c7b4892178411c157e053ad466af13731f",
+   "license": "original (dibuat oleh make_signs.py)"
+  }
+ ],
+ "master_blends": [
+  {
+   "file": "work/g05/blend/G05_backoffice_master_v001.blend",
+   "bytes": 32493128,
+   "sha256": "46d120dba95cad57546610757777a59a51fa519b34e3eb2d05a9ce2ef3f367f0",
+   "in_git": false
+  },
+  {
+   "file": "work/g05/blend/G05_backoffice_master_v002.blend",
+   "bytes": 32497233,
+   "sha256": "dec6ac8efbdc63e47a675a3d5e4f7dbea0d619ecd102257320a2413e8c5ad83d",
+   "in_git": false
+  },
+  {
+   "file": "work/g05/blend/G05_eksterior_master_v001.blend",
+   "bytes": 28444436,
+   "sha256": "38c81969b50252a070243ce19b2250f943b82413cb8b6b07be99d5936df19edb",
+   "in_git": false
+  },
+  {
+   "file": "work/g05/blend/G05_lobby_master_v001.blend",
+   "bytes": 113213169,
+   "sha256": "9a396cf57f19b63db2993089e577352c63344d470671cf62f79e6955826f9b5d",
+   "in_git": false
+  },
+  {
+   "file": "work/g05/blend/G05_lobby_master_v002.blend",
+   "bytes": 113214083,
+   "sha256": "abcfd74c0dddfc2a8e57d94c4c66089716b426d0931eb5f3e352bdb911607f32",
+   "in_git": false
+  },
+  {
+   "file": "work/g05/blend/G05_viaduk_master_v001.blend",
+   "bytes": 51221328,
+   "sha256": "5cf9cd1d0bd7ea762e7d1ae6d3e5211d9e6346dbb31098343cd1c0074d10b2ef",
+   "in_git": false
+  }
+ ]
+}

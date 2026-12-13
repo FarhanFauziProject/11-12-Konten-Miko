@@ -1,0 +1,70 @@
+{
+ "shadow_dir": [
+  -0.299,
+  -1.296,
+  -1.0
+ ],
+ "shadow_opacity": 0.5,
+ "cam": {
+  "name": "cam_OP008",
+  "pos": [
+   -2.35,
+   -26.6,
+   7.3
+  ],
+  "yaw_deg": 14.04,
+  "pitch_deg": 9.53,
+  "lens": 45,
+  "fstop": 2.0,
+  "focus": "OLIVER_root"
+ },
+ "cast": [],
+ "props": [
+  {
+   "kind": "box",
+   "name": "pel_tongkat",
+   "size": [
+    0.035,
+    0.035,
+    1.35
+   ],
+   "color": "#C9A26A",
+   "loc": [
+    -3.15,
+    -23.9,
+    8.55
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ]
+  },
+  {
+   "kind": "box",
+   "name": "pel_kepala",
+   "size": [
+    0.34,
+    0.12,
+    0.14
+   ],
+   "color": "#D9D6CC",
+   "loc": [
+    -3.46,
+    -23.9,
+    7.97
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ]
+  }
+ ],
+ "scene": "G05_lobby",
+ "frames": [
+  1,
+  120
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/blend/G06_OP008.blend"
+}

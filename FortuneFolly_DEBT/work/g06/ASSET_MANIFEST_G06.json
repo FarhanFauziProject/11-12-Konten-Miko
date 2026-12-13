@@ -1,0 +1,357 @@
+{
+ "gate": "G06",
+ "note": "Storyboard S01 opening 30 s (OP001-OP008) dari set G05 + tokoh L03 + figuran baru (extras.py), VO sementara SAPI offline. DRAF.",
+ "third_party_assets": [],
+ "tts": "Windows SAPI Microsoft David/Zira Desktop (offline, bawaan OS), scratch only",
+ "engine_unchanged": [
+  "L01_character_design/char_geo.py",
+  "L03_motion/rig_anim.py",
+  "tools/gp_lib.py",
+  "tools/gp_from_json.py",
+  "FortuneFolly_DEBT/work/g04/oliver_geo.py",
+  "FortuneFolly_DEBT/work/g04b/cast_geo.py",
+  "FortuneFolly_DEBT/work/g04b/make_clips_cast.py"
+ ],
+ "files": [
+  {
+   "path": "work/G06_NOTES.md",
+   "sha256": "721985ecb566e15a03b4401f1bdf091e282bf9530f5f753b6a7be4fb5adcbeaa"
+  },
+  {
+   "path": "work/g05b/place_cast.py",
+   "sha256": "00a276f385947864249103c77cde6881044e2cd07c0016ee232764e163b56300"
+  },
+  {
+   "path": "work/g06/audio/G06_S01_scratch_vo.wav",
+   "sha256": "97fedc26b2535be40fdc1061dcded997326cba9b4a78e2d24a72656d103ffb0d"
+  },
+  {
+   "path": "work/g06/audio/vo_timing.json",
+   "sha256": "a076dc462ce998c38f51719d783be23ef98dd644d4ba5ef497906cd3052a81a9"
+  },
+  {
+   "path": "work/g06/clips/extra_idle.json",
+   "sha256": "8344862a42cf7b17038fb11aecdc83b84e6d3ed5c20e6a60b7d2e65ca2bc95bd"
+  },
+  {
+   "path": "work/g06/clips/extra_idle.py",
+   "sha256": "2b07a89a45dcafcf568fd4d488e0d503f434c4ff56c13f90f1e580d56bb6eb10"
+  },
+  {
+   "path": "work/g06/clips/nasabah_levitate.json",
+   "sha256": "90bc362b24b261982249cf836aeaf92725000fb04986d54d3d23604c60149c01"
+  },
+  {
+   "path": "work/g06/clips/nasabah_levitate.py",
+   "sha256": "127e3a698490ea0ae88b89ba5eb6942256a6bfb51a368bac8deeb2dc75c986ff"
+  },
+  {
+   "path": "work/g06/clips/victoria_brace.json",
+   "sha256": "6606e169ad01e71328fdc3b0c74e3338ac9eda7ab45fac3d068d7af353b0a1ac"
+  },
+  {
+   "path": "work/g06/clips/victoria_brace.py",
+   "sha256": "64bc76e9795b85782643d6f85bea5bf071557899587ddf7e1a66290d37e3897d"
+  },
+  {
+   "path": "work/g06/clips_g06.py",
+   "sha256": "94116029bd4e97ec6a6b9cc80a420a87a479d7fc825f61f79e38664e9926d4ce"
+  },
+  {
+   "path": "work/g06/compose.py",
+   "sha256": "7082a769467b67ff5b3fcc82db3d374e5cbeb9b5cbfeffdbc31216d5385917da"
+  },
+  {
+   "path": "work/g06/extras.py",
+   "sha256": "01062bc90b9fff02ff14f26d333e9162d330d908287265a7b5ebf5f1ca744a28"
+  },
+  {
+   "path": "work/g06/out/antre1_rig_40.json",
+   "sha256": "918fbddf5b8394b8e8c43ba3ab3529be0605eb412f5dc265e6026c6c465613da"
+  },
+  {
+   "path": "work/g06/out/antre2_rig_40.json",
+   "sha256": "ab7ad25ea0035121088b1a4e801669f7707176c0dd77314fc6246d0b81a0dde4"
+  },
+  {
+   "path": "work/g06/out/antre3_rig_40.json",
+   "sha256": "39b40939ccdbbb5c53a89ea8de7b3c0c4d06e1632d4e122d083e1553e2c13264"
+  },
+  {
+   "path": "work/g06/out/antre4_rig_40.json",
+   "sha256": "8110de6b4d5eb2005278476f6099aeed0365d49b41b7bfb5afc1511135cbd528"
+  },
+  {
+   "path": "work/g06/out/figuran_lineup.json",
+   "sha256": "f20cf2e0d1ecef87a26da56459270a74f5900c09ff250865e32b3b9c87387fc1"
+  },
+  {
+   "path": "work/g06/out/nasabah_rig_200.json",
+   "sha256": "8208f463ce24504c134a93db87c6d2c2af8ccc80e676663bac83da1f134a98a8"
+  },
+  {
+   "path": "work/g06/out/nasabah_rig_40.json",
+   "sha256": "e0732f0072ddf29a154d8d2a462a6ff61531c9b9ba9921687225b07eb48e4587"
+  },
+  {
+   "path": "work/g06/preview/G06_figuran.png",
+   "sha256": "9105368d498c33cf7a1a96f3bd76108980f8021f7e3662f663501ff519aef42e"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP001a.png",
+   "sha256": "9b6a86107186b3d85db3acad65993e60a30eae8703abc213180319c0c1752066"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP001b.png",
+   "sha256": "f300913bc478e6dbbc79af3ce6be31a27f2fcd1f557828dbe9d0c34a79e2dfee"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP002.png",
+   "sha256": "077bc379466d75711661d9d257b42b37ca8fa116744aa0c5b1f498345cad6e5f"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP003.png",
+   "sha256": "9210d30ce547e7dfa66086b4a98ce89ea700c8cfbddf212b1377f54a41d5a033"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP004.png",
+   "sha256": "6788e8f9fec58c93cbd0d038b1dbdd99f1fef0c1dd88564a4584994fd87941dc"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP005.png",
+   "sha256": "bf2ddc046ad05347974d0f7dbde3154d7ba9406c98b661b8129f52d6cb28069e"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP006.png",
+   "sha256": "8e3dc999bfbfbe5a9c53cbb1a94552db72864fd501af331554047b90a896b5ae"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP007.png",
+   "sha256": "7b7b2203b812fe9e4713c78cb453c41d0bb49103d62498927d4489cb928f4701"
+  },
+  {
+   "path": "work/g06/preview/G06_panel_OP008.png",
+   "sha256": "60a00dc769fdada5ce5f67b412b92fa6dcb129a003eaa09e22d2b93c0b47fa9b"
+  },
+  {
+   "path": "work/g06/preview/G06_storyboard_S01.mp4",
+   "sha256": "6b3f80971677b0d7b4ffa9bb48dd5e6667f2d43c84d18bf73cc184d4d20d8ba5"
+  },
+  {
+   "path": "work/g06/preview/G06_storyboard_S01.png",
+   "sha256": "08ec7f5bf4071b663892a9c79e0ce0df166a29bf6a1149984eddc439f90a697e"
+  },
+  {
+   "path": "work/g06/preview/clip_antre1_idle/extra_idle.mp4",
+   "sha256": "556a4a31f3c07abebccf80903587fc40bd71678b8703254119cfd6858e632a98"
+  },
+  {
+   "path": "work/g06/preview/clip_antre1_idle/extra_idle_kontak.png",
+   "sha256": "9653a524564ad5791bbf4352d69d20bad0676ec55c9352d7329a7bc87e86fde7"
+  },
+  {
+   "path": "work/g06/preview/clip_antre1_idle/extra_idle_onion.png",
+   "sha256": "417bdcd04bae944b007c8d3b1d1443ff8f7bcc7e2cc12e08ab7e70735a7419a3"
+  },
+  {
+   "path": "work/g06/preview/clip_antre2_idle/extra_idle.mp4",
+   "sha256": "8e4ff05b6599e2967758a69e8f1e22fcff75680f4f034142f20f5164992c3a58"
+  },
+  {
+   "path": "work/g06/preview/clip_antre2_idle/extra_idle_kontak.png",
+   "sha256": "7e5acc450b3335fef2ec5d6853aa1544d6ad12ae664aa339a5aeb06097408140"
+  },
+  {
+   "path": "work/g06/preview/clip_antre2_idle/extra_idle_onion.png",
+   "sha256": "a11b65a170254487d5048472b62cb2762b3f7d29022da3f41335aa153d74c642"
+  },
+  {
+   "path": "work/g06/preview/clip_antre3_idle/extra_idle.mp4",
+   "sha256": "2a6373c1448458035d3d12337bdf47336130a6cf2c029162503a2e8c4d86a151"
+  },
+  {
+   "path": "work/g06/preview/clip_antre3_idle/extra_idle_kontak.png",
+   "sha256": "756a766a86b5cc728d6c40f170ee6ae9c3b6b2b01eab6b444e570a29e888a46d"
+  },
+  {
+   "path": "work/g06/preview/clip_antre3_idle/extra_idle_onion.png",
+   "sha256": "cafc60c6a29a30689db2dc92a7998c32f0a73c69b54a49fdaef99c22f4cda408"
+  },
+  {
+   "path": "work/g06/preview/clip_antre4_idle/extra_idle.mp4",
+   "sha256": "bbddd98d58d48285fa81f9d08d51393d34b68e445bcbb15f51c9a001e60e53a7"
+  },
+  {
+   "path": "work/g06/preview/clip_antre4_idle/extra_idle_kontak.png",
+   "sha256": "62ced0fe8018de50d697457dbe209b3449dcdf3904c5cacc00fe40fadf6f11dd"
+  },
+  {
+   "path": "work/g06/preview/clip_antre4_idle/extra_idle_onion.png",
+   "sha256": "f12270d93deadc4d828678c0bc37e46e513d0e6e44784696489901569af3083f"
+  },
+  {
+   "path": "work/g06/preview/clip_nasabah_levitate/nasabah_levitate.mp4",
+   "sha256": "86f1d4225ff4a5cc356603a5322769259a4f845591f3b0b4eee523b2303b96b0"
+  },
+  {
+   "path": "work/g06/preview/clip_nasabah_levitate/nasabah_levitate_kontak.png",
+   "sha256": "282ed98951ba480264d43e3f332dfde9a42c837d3df3ad248d66dbd6090ab0ea"
+  },
+  {
+   "path": "work/g06/preview/clip_nasabah_levitate/nasabah_levitate_onion.png",
+   "sha256": "20e071250a553e9731d191740653522164b0ba6a6c851512c61c161ab7f5e640"
+  },
+  {
+   "path": "work/g06/preview/clip_nasabah_punggung/extra_idle.mp4",
+   "sha256": "17f838fec7669d4d498480b8aa5552a808359f1b69f21c859db945d4faf40e50"
+  },
+  {
+   "path": "work/g06/preview/clip_nasabah_punggung/extra_idle_kontak.png",
+   "sha256": "78350347a4f45b8b45812a48706dc5a623519c3865629458a1243118540bce7e"
+  },
+  {
+   "path": "work/g06/preview/clip_nasabah_punggung/extra_idle_onion.png",
+   "sha256": "379b0699d49788a4a7626450d39e32a2d1805e4ad231fc40f5ade54d11e05237"
+  },
+  {
+   "path": "work/g06/preview/clip_victoria_brace/victoria_brace.mp4",
+   "sha256": "1e8fd7980a9d1354fb7edb0d4c8af6a85e18eb0721f93abc8668ef49712acdff"
+  },
+  {
+   "path": "work/g06/preview/clip_victoria_brace/victoria_brace_kontak.png",
+   "sha256": "befea558d1fca806552075977f8ac266ae76e4732ba07a2922961362cfd15fac"
+  },
+  {
+   "path": "work/g06/preview/clip_victoria_brace/victoria_brace_onion.png",
+   "sha256": "c570ffa1e5c1110a23e6c9a27af57689fbe5ce921526b85b8a6ac0d1932efabf"
+  },
+  {
+   "path": "work/g06/preview/sb_OP001a.png",
+   "sha256": "8edb12f50335ab49bc874c130cd74c7a28f01a2a722b6b87556269f24d4a40da"
+  },
+  {
+   "path": "work/g06/preview/sb_OP001b.png",
+   "sha256": "4c7da7ca9ca6d4a5bc900ba1a08d04cde249a1f37694eb57ff97f1f5379062b8"
+  },
+  {
+   "path": "work/g06/preview/sb_OP002.png",
+   "sha256": "d6a187cc23136722fa316b33dea9afd8d259148fac77d3403914bab6463adbc4"
+  },
+  {
+   "path": "work/g06/preview/sb_OP003.png",
+   "sha256": "04f660d9156f93275605233093890c155109998322b7ccdd198e4fbe5b1a375c"
+  },
+  {
+   "path": "work/g06/preview/sb_OP004.png",
+   "sha256": "1340ee9120d29f5ac9ec886d507d890ce495f46c4eb36f04d6b925344eedf473"
+  },
+  {
+   "path": "work/g06/preview/sb_OP005.png",
+   "sha256": "40f2c8698944840ea9acb8fa0ac4b784147ea5a0bb303f53922a34140c3fce3e"
+  },
+  {
+   "path": "work/g06/preview/sb_OP006.png",
+   "sha256": "61a9a28b2bde459d101d3fb12adc72fb068481b36078106b0c7665bca11606bc"
+  },
+  {
+   "path": "work/g06/preview/sb_OP007.png",
+   "sha256": "aaac48f60adf0fecb6dbbd530c78cb808767f761b88559907277b3eb005cf695"
+  },
+  {
+   "path": "work/g06/preview/sb_OP008.png",
+   "sha256": "09066e709f6bab58f32cb40fee60609d251d7cec55dc4c6d39ab1f0b52a60e57"
+  },
+  {
+   "path": "work/g06/run_clips.sh",
+   "sha256": "6456e0b08da0205f6e0f27cb04360760326ba241301db47d3e3e5c723e24ac14"
+  },
+  {
+   "path": "work/g06/run_storyboard.sh",
+   "sha256": "b7aafcd11355356f6b6d16673984778b2debde0cf682169f492f83f8ee9e0ef1"
+  },
+  {
+   "path": "work/g06/sb/OP001a.json",
+   "sha256": "c0a64bcbf440d429feb34635ff97034d46cf857b3fa499f8d40143ff1f8b1f9c"
+  },
+  {
+   "path": "work/g06/sb/OP001a.log",
+   "sha256": "9049c5041e5890988f86cb1f7fddf1b6225bc30197c82599cfccfff98688ea6e"
+  },
+  {
+   "path": "work/g06/sb/OP001b.json",
+   "sha256": "357e0c0c1db9b9fb79743450fdf2d79eb0c793ab6c8138fab98659c8e9112be0"
+  },
+  {
+   "path": "work/g06/sb/OP001b.log",
+   "sha256": "d714dd6e7469c6bb2600d98795784901c51ffd21995f88260f7f0ed617e04276"
+  },
+  {
+   "path": "work/g06/sb/OP002.json",
+   "sha256": "2faf24ea532a686e65a89203624424c43e7c38f9273168b638f3468da20b4a28"
+  },
+  {
+   "path": "work/g06/sb/OP002.log",
+   "sha256": "e4bb023c89e090d0e4d7ed20c5a3f3c5025b56cd964ff408d60525558b28c344"
+  },
+  {
+   "path": "work/g06/sb/OP003.json",
+   "sha256": "5cd6c8b45463e334c428ff24e40307a8dff1298dce481d227e7eee489b6f09a0"
+  },
+  {
+   "path": "work/g06/sb/OP003.log",
+   "sha256": "5293873d0c499f614d082de69ce0e1f4326af1243b4017fbf82d9b15866426ec"
+  },
+  {
+   "path": "work/g06/sb/OP004.json",
+   "sha256": "976f870d00fd8d1c8101f5d0d4d60a1b8d559b90cb8dced4960613fe5efea2af"
+  },
+  {
+   "path": "work/g06/sb/OP004.log",
+   "sha256": "b237c7bc068c28c66e03179f5a432a8ab7a3f5c3ecfc94a9bb130c29398fc511"
+  },
+  {
+   "path": "work/g06/sb/OP005.json",
+   "sha256": "a5c640492c32fe2ba50ffbfe5aa58aafa9a9e97dd6a0641f2c31a8839a4534c5"
+  },
+  {
+   "path": "work/g06/sb/OP005.log",
+   "sha256": "500efc22415e33cec09b84f63f602cabdde568d6a23a518f0ae66794e106a8c7"
+  },
+  {
+   "path": "work/g06/sb/OP006.log",
+   "sha256": "9931a36b690d006a275ec68a08b12dd496bacde85c6d7d42df9a5704f134b27c"
+  },
+  {
+   "path": "work/g06/sb/OP007.json",
+   "sha256": "9b9d5bbbabb9f21f69d6be6eca009d8e6ec12bd61486175197f12349e229230f"
+  },
+  {
+   "path": "work/g06/sb/OP007.log",
+   "sha256": "da801b03bdc15099e6473b5fb306d9b4c8ae9ef783e48f3e272a8d9ead154052"
+  },
+  {
+   "path": "work/g06/sb/OP008.json",
+   "sha256": "c008f4f1bc383f2e8461e3c55a33613a02267e4424906040d3643a4037f2aa42"
+  },
+  {
+   "path": "work/g06/sb/OP008.log",
+   "sha256": "450c656699a9b014b0e444921bb7108468db768205746a0f48e0db8787217dda"
+  },
+  {
+   "path": "work/g06/sb/panels.json",
+   "sha256": "7d4df61432d6a01f86a6b1397aa234c93cb43511f1a706e139ab9c4e21e41571"
+  },
+  {
+   "path": "work/g06/storyboard.py",
+   "sha256": "d66783b07b8940bb978c497e23bb1d643ca3ced07ddcdf7e11de0c5d44276161"
+  },
+  {
+   "path": "work/g06/validate_g06.py",
+   "sha256": "2b919bd39c054ed939f4732e405022888edac8df9c6e79929f50442e31be9965"
+  },
+  {
+   "path": "work/g06/vo.py",
+   "sha256": "943c43aef3282f011220a6a8a0445e238aad273efe9703a2ef53ab2847c273e5"
+  }
+ ]
+}

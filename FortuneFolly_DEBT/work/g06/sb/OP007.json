@@ -1,0 +1,157 @@
+{
+ "shadow_dir": [
+  -0.299,
+  -1.296,
+  -1.0
+ ],
+ "shadow_opacity": 0.5,
+ "cam": {
+  "name": "cam_OP007",
+  "pos": [
+   -1.6,
+   -29.5,
+   7.15
+  ],
+  "yaw_deg": 13.98,
+  "pitch_deg": -4.0,
+  "lens": 35,
+  "fstop": 2.8,
+  "focus": "OLIVER_root"
+ },
+ "cast": [
+  {
+   "name": "antre1",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/antre1_idle.blend",
+   "clip": "idle",
+   "pos": [
+    -0.4,
+    -21.4,
+    6.0
+   ],
+   "yaw_deg": 13.98,
+   "offset": -5
+  }
+ ],
+ "props": [
+  {
+   "kind": "plane",
+   "name": "kertas_0",
+   "size": [
+    0.21,
+    0.297,
+    1
+   ],
+   "color": "#F2EEE4",
+   "loc": [
+    -2.2,
+    -23.2,
+    7.6
+   ],
+   "rot": [
+    70,
+    10,
+    20
+   ]
+  },
+  {
+   "kind": "plane",
+   "name": "kertas_1",
+   "size": [
+    0.21,
+    0.297,
+    1
+   ],
+   "color": "#F2EEE4",
+   "loc": [
+    -3.9,
+    -23.0,
+    8.1
+   ],
+   "rot": [
+    60,
+    -25,
+    -10
+   ]
+  },
+  {
+   "kind": "plane",
+   "name": "kertas_2",
+   "size": [
+    0.21,
+    0.297,
+    1
+   ],
+   "color": "#F2EEE4",
+   "loc": [
+    -1.4,
+    -22.6,
+    8.6
+   ],
+   "rot": [
+    80,
+    30,
+    45
+   ]
+  },
+  {
+   "kind": "plane",
+   "name": "kertas_3",
+   "size": [
+    0.21,
+    0.297,
+    1
+   ],
+   "color": "#F2EEE4",
+   "loc": [
+    -4.4,
+    -22.4,
+    7.3
+   ],
+   "rot": [
+    50,
+    5,
+    70
+   ]
+  },
+  {
+   "kind": "box",
+   "name": "kunci",
+   "size": [
+    0.09,
+    0.02,
+    0.05
+   ],
+   "color": "#E1B850",
+   "loc": [
+    -2.6,
+    -23.6,
+    7.05
+   ],
+   "rot": [
+    0,
+    30,
+    15
+   ],
+   "emit": 0.3
+  },
+  {
+   "kind": "sphere",
+   "name": "tetes_kopi",
+   "size": [
+    0.035
+   ],
+   "color": "#4A2E1E",
+   "loc": [
+    -3.6,
+    -23.7,
+    7.25
+   ]
+  }
+ ],
+ "scene": "G05_lobby",
+ "frames": [
+  1,
+  120
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/blend/G06_OP007.blend"
+}

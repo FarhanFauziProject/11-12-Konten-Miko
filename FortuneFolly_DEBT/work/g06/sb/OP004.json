@@ -1,0 +1,62 @@
+{
+ "shadow_dir": [
+  -0.299,
+  -1.296,
+  -1.0
+ ],
+ "shadow_opacity": 0.5,
+ "cam": {
+  "name": "cam_OP004",
+  "pos": [
+   -1.6,
+   -29.5,
+   7.15
+  ],
+  "yaw_deg": 13.98,
+  "pitch_deg": -4.0,
+  "lens": 35,
+  "fstop": 2.8,
+  "focus": "OLIVER_root"
+ },
+ "cast": [
+  {
+   "name": "nasabah",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/nasabah_levitate.blend",
+   "clip": "levitate",
+   "pos": [
+    -1.0,
+    -22.6,
+    6.0
+   ],
+   "yaw_deg": 13.98
+  }
+ ],
+ "props": [
+  {
+   "kind": "box",
+   "name": "koper_melayang",
+   "size": [
+    0.46,
+    0.13,
+    0.33
+   ],
+   "color": "#5A3A22",
+   "attach": {
+    "char": "nasabah",
+    "bone": "arm_L_hand",
+    "frame": 45,
+    "offset": [
+     0.0,
+     0.0,
+     0.34
+    ]
+   }
+  }
+ ],
+ "scene": "G05_lobby",
+ "frames": [
+  1,
+  120
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/blend/G06_OP004.blend"
+}

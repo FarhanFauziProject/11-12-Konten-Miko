@@ -1,0 +1,99 @@
+{
+ "note": "SCRATCH VO (offline Windows SAPI), replace with real VO",
+ "fps": 24,
+ "sample_rate": 48000,
+ "duration_s": 30.0,
+ "lines": [
+  {
+   "shot": "OP001",
+   "speaker": "NARRATOR",
+   "voice": "Microsoft David Desktop",
+   "line": "In this world, power wasn't earned through training.",
+   "frame_start": 13,
+   "frame_end_script": 91,
+   "frame_end_actual": 82,
+   "window_s": 3.292,
+   "dur_s": 2.933,
+   "rate": 0,
+   "fits": true
+  },
+  {
+   "shot": "OP002",
+   "speaker": "NARRATOR",
+   "voice": "Microsoft David Desktop",
+   "line": "It was borrowed.",
+   "frame_start": 116,
+   "frame_end_script": 149,
+   "frame_end_actual": 136,
+   "window_s": 1.417,
+   "dur_s": 0.869,
+   "rate": 0,
+   "fits": true
+  },
+  {
+   "shot": "OP003",
+   "speaker": "NARRATOR",
+   "voice": "Microsoft David Desktop",
+   "line": "The more you owed, the stronger you became.",
+   "frame_start": 181,
+   "frame_end_script": 252,
+   "frame_end_actual": 241,
+   "window_s": 3.0,
+   "dur_s": 2.538,
+   "rate": 0,
+   "fits": true
+  },
+  {
+   "shot": "OP004",
+   "speaker": "NARRATOR",
+   "voice": "Microsoft David Desktop",
+   "line": "Oliver owed nothing.",
+   "frame_start": 301,
+   "frame_end_script": 336,
+   "frame_end_actual": 326,
+   "window_s": 1.5,
+   "dur_s": 1.095,
+   "rate": 0,
+   "fits": true
+  },
+  {
+   "shot": "OP005",
+   "speaker": "CUSTOMER",
+   "voice": "Microsoft Zira Desktop",
+   "line": "Could you move?",
+   "frame_start": 385,
+   "frame_end_script": 413,
+   "frame_end_actual": 402,
+   "window_s": 1.208,
+   "dur_s": 0.753,
+   "rate": 0,
+   "fits": true
+  },
+  {
+   "shot": "OP006",
+   "speaker": "NARRATOR",
+   "voice": "Microsoft David Desktop",
+   "line": "Until one Tuesday morning…",
+   "frame_start": 481,
+   "frame_end_script": 540,
+   "frame_end_actual": 516,
+   "window_s": 2.5,
+   "dur_s": 1.498,
+   "rate": 0,
+   "fits": true
+  },
+  {
+   "shot": "OP008",
+   "speaker": "NARRATOR",
+   "voice": "Microsoft David Desktop",
+   "line": "…he became the most powerful man alive.",
+   "frame_start": 651,
+   "frame_end_script": 715,
+   "frame_end_actual": 701,
+   "window_s": 2.708,
+   "dur_s": 2.136,
+   "rate": 0,
+   "fits": true
+  }
+ ]
+}

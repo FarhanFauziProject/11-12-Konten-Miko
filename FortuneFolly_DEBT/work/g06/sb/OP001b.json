@@ -1,0 +1,43 @@
+{
+ "render_method": {
+  "aiStandardSurface3SG": "DITHERED"
+ },
+ "shadow_dir": [
+  0.12,
+  -0.93,
+  -0.35
+ ],
+ "cam": {
+  "name": "cam_OP001b",
+  "pos": [
+   -13.0,
+   112.0,
+   22.5
+  ],
+  "yaw_deg": -48.5,
+  "pitch_deg": -4.28,
+  "lens": 28,
+  "fstop": 4.0,
+  "focus": "victoria"
+ },
+ "cast": [
+  {
+   "name": "victoria",
+   "clip_blend": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/src/victoria_brace.blend",
+   "clip": "brace",
+   "pos": [
+    0.0,
+    127.8,
+    19.3
+   ],
+   "yaw_deg": -48.5,
+   "shadow": false
+  }
+ ],
+ "scene": "G05_viaduk",
+ "frames": [
+  1,
+  120
+ ],
+ "out": "C:/Users/fauzi/11-12-konten-miko/FortuneFolly_DEBT/work/g06/blend/G06_OP001b.blend"
+}

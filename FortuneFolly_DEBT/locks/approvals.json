@@ -51,8 +51,8 @@
     },
     "G04": {
       "approved_by": "Farhan",
-      "note": "G04 revision 3 approved 2026-12-13 (commit 2d4ea5b, owner: 'GAS BRO STUJU'): shading style C locked; 21 G04 files unchanged. + G04b supporting cast approved 2026-12-13 (commit 4238964, owner: 'setuju'): Victoria, Ledger, June, Nell on style C, 22-bone rigs, walk test + 4 acting clips; recorded under G04 because approve.py knows only G00-G14. Re-recorded 2026-12-14 (owner: 'iya aku setuju'): 3 G04b text files (G04B_NOTES.md, g04b/make_clips_cast.py, g04b/validate_g04b.py) had been hashed as CRLF working copies; normalized to LF = git HEAD, 0 lone CR, content unchanged. Same 62-file list.",
-      "utc": "2026-12-13T17:49:29.859137+00:00",
+      "note": "G04 revision 3 approved 2026-12-13 (commit 2d4ea5b, owner: 'GAS BRO STUJU'): shading style C locked; 21 G04 files unchanged. + G04b supporting cast approved 2026-12-13 (commit 4238964, owner: 'setuju'): Victoria, Ledger, June, Nell on style C, 22-bone rigs, walk test + 4 acting clips; recorded under G04 because approve.py knows only G00-G14. Re-recorded 2026-12-14 (owner: 'iya aku setuju' for 3 files, then 'lanjut' for run_g04b.sh): 4 G04b text files (G04B_NOTES.md, g04b/make_clips_cast.py, g04b/validate_g04b.py, g04b/run_g04b.sh) had been hashed as CRLF working copies; normalized to LF = git HEAD, 0 lone CR, content unchanged. Same 62-file list.",
+      "utc": "2026-12-13T18:06:37.464398+00:00",
       "files": {
         "work/G04_NOTES.md": "ba7c83263c3dbb520b49bc4cf8d6be7b83e0e72a6b00b33141322a907b46b685",
         "work/g04/oliver_geo.py": "2112ba3617cd77054665c196a94b01b4e7386bbfb4054af3566128086b1a2b1f",
@@ -81,7 +81,7 @@
         "work/g04b/make_clips_cast.py": "702440e88d97f5e804a72cf475c37457f8b9cb25a88a6ddb8774fbc26485999a",
         "work/g04b/sheets_g04b.py": "39ffe58b7a11c9819406d9d89bbc27484f12dacbcac56f33e30ca7ae5672405d",
         "work/g04b/validate_g04b.py": "c08529f55194c257355f453f631e46a69e5b4cf1caa0473c2e831a92a06bad11",
-        "work/g04b/run_g04b.sh": "5f383377149b908419dbcabd6ea7ffccc2fccb156f21e809679f49b1eb7e354b",
+        "work/g04b/run_g04b.sh": "913095b5538d16536f56d24897dfc951caed279512a5b016b11170dd78d01016",
         "work/g04b/review/G04b_victoria_lembar_desain.png": "c4b3bc4923e9f196be940f920ddd51fa0b306fcca68e9ceca250cb31669218fe",
         "work/g04b/out/victoria_rig_40.json": "3752220502ab32b7dc7aab6b250487b754702db115fdfcc0d09902834ca4e781",
         "work/g04b/out/victoria_rig_90.json": "778a35e1567450d7c101481f1668f7fdaa151a225c8953c4667af4c42e2f40b6",
